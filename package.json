@@ -1,0 +1,26 @@
+{
+  "name": "susla-ui",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "author": "Sumant Katti",
+  "main": "index.js",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:school": "turbo run --filter=school dev",
+    "dev:ui": "turbo run --filter=@core/ui dev",
+    "build": "turbo run build",
+    "build:school": "turbo run --filter=@core/ui build && turbo run --filter=school build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check"
+  },
+  "devDependencies": {
+    "turbo": "^2.6.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "packageManager": "pnpm@10.20.0"
+}
