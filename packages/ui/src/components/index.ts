@@ -5,6 +5,14 @@ export * from "./ui/field";
 export * from "./ui/label";
 export * from "./ui/separator";
 export * from "./ui/input";
+export * from "./ui/input-group";
+export * from "./ui/empty";
+export * from "./ui/navigation-menu";
+export * from "./ui/dropdown-menu";
+export * from "./ui/badge";
+export * from "./ui/avatar";
+export * from "./ui/textarea";
 
 // Logical Components
 export * from "./login";
+export * from "./error";

@@ -1,9 +1,9 @@
-import { BaseLayout, SuspenseWrap } from "@core/ui";
+import { BaseLayout, NotFoundPage, SuspenseWrap } from "@core/ui";
 import { createBrowserRouter } from "react-router-dom";
 import { lazy } from "react";
+import studentsRouter from "./modules/student/router";
 
 const HomePage = lazy(() => import("./pages/home"));
-const LoginPage = lazy(() => import("./pages/login"));
 
 const router = createBrowserRouter([
   {
@@ -14,9 +14,12 @@ const router = createBrowserRouter([
         index: true,
         element: SuspenseWrap(HomePage, true),
       },
+
+      studentsRouter, // Students routes
+
       {
-        path: "login",
-        element: SuspenseWrap(LoginPage, true),
+        path: "*",
+        element: <NotFoundPage />,
       },
     ],
   },

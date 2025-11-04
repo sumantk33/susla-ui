@@ -1,0 +1,22 @@
+import { PAGE_ROUTES } from "@/config/routes";
+import { SuspenseWrap } from "@core/ui";
+import { lazy } from "react";
+import { redirect } from "react-router-dom";
+
+const LoginPage = lazy(() => import("./pages/login"));
+
+const studentsRouter = {
+  path: "/school",
+  children: [
+    {
+      index: true,
+      loader: () => redirect(PAGE_ROUTES.STUDENT_LOGIN),
+    },
+    {
+      path: "login",
+      element: SuspenseWrap(LoginPage, true),
+    },
+  ],
+};
+
+export default studentsRouter;
