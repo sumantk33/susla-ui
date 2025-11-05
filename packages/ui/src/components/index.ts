@@ -16,3 +16,6 @@ export * from "./ui/textarea";
 // Logical Components
 export * from "./login";
 export * from "./error";
+
+// Animation components
+export * from "./animation";
