@@ -13,6 +13,11 @@ export * from "./ui/badge";
 export * from "./ui/avatar";
 export * from "./ui/textarea";
 
+// Atomic component variants
+export * from "./ui/badge/badge-variants";
+export * from "./ui/button/button-variants";
+export * from "./ui/navigation-menu/navigation-menu-variants";
+
 // Logical Components
 export * from "./login";
 export * from "./error";
