@@ -8,7 +8,7 @@ const Login = () => {
   return (
     <main className="relative md:h-screen md:overflow-hidden lg:grid lg:grid-cols-2">
       <div className="relative hidden h-full flex-col border-r bg-secondary p-10 lg:flex dark:bg-secondary/20">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-background" />
         <AppLogo className="mr-auto h-5" />
         <div className="absolute inset-0">
           <FloatingPaths position={1} />

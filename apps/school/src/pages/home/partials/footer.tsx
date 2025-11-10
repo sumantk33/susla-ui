@@ -32,9 +32,7 @@ export default function FooterSection() {
   return (
     <footer className="py-16 md:py-32">
       <div className="mx-auto max-w-5xl px-6">
-        <Link to="/" aria-label="go home" className="mx-auto block size-fit">
-          <AppLogo className="h-5" />
-        </Link>
+        <AppLogo aria-label="go home" className="h-5 mx-auto block size-fit" />
 
         <div className="my-8 flex flex-wrap justify-center gap-6 text-sm">
           {links.map((link, index) => (

@@ -15,6 +15,7 @@ import {
 
 import { AppLogo } from "@/assets/logo";
 import { Link } from "react-router-dom";
+import { PAGE_ROUTES } from "@/config/routes";
 
 export type NavigationSection = {
   title: string;
@@ -32,9 +33,7 @@ const Header = ({ navigationData, className }: HeaderProps) => {
       className={cn("bg-background sticky top-0 z-50 h-16 border-b", className)}
     >
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <Link to="#">
-          <AppLogo className="h-5" />
-        </Link>
+        <AppLogo className="h-5" />
 
         {/* Navigation */}
         <NavigationMenu className="max-md:hidden">
@@ -54,7 +53,7 @@ const Header = ({ navigationData, className }: HeaderProps) => {
 
         {/* Login Button */}
         <Button className="rounded-lg max-md:hidden" asChild>
-          <Link to="/">Login</Link>
+          <Link to={PAGE_ROUTES.STUDENT_LOGIN}>Login</Link>
         </Button>
 
         {/* Navigation for small screens */}
