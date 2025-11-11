@@ -19,8 +19,8 @@ export * from "./ui/button/button-variants";
 export * from "./ui/navigation-menu/navigation-menu-variants";
 
 // Logical Components
-export * from "./login";
 export * from "./error";
+export * from "./login";
 
 // Animation components
 export * from "./animation";

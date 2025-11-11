@@ -1,6 +1,7 @@
 import { MenuIcon } from "lucide-react";
 
 import {
+  AppLogo,
   Button,
   cn,
   DropdownMenu,
@@ -13,7 +14,6 @@ import {
   NavigationMenuList,
 } from "@core/ui";
 
-import { AppLogo } from "@/assets/logo";
 import { Link } from "react-router-dom";
 import { PAGE_ROUTES } from "@/config/routes";
 

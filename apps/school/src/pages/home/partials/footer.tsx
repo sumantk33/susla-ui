@@ -1,4 +1,4 @@
-import { AppLogo } from "@/assets/logo";
+import { AppLogo } from "@core/ui";
 import { Link } from "react-router-dom";
 
 const links = [

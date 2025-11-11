@@ -10,4 +10,7 @@ export * from "./layouts";
 // Export HOC
 export * from "./HOC";
 
+// Export Assets
+export * from "./assets";
+
 export { cn } from "./lib/utils";
