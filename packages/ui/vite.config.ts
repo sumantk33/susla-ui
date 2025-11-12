@@ -32,19 +32,28 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, "src/index.ts"),
       name: "CoreUI",
-      fileName: (format) => `index.${format === "es" ? "mjs" : "js"}`,
-      formats: ["es", "cjs"],
+      formats: ["es"],
     },
     cssCodeSplit: false,
+    minify: false, // Preserve code structure for better tree shaking
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime", "react-router-dom"],
+      external: [
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        "react-router-dom",
+        /^@radix-ui\/.*/,
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react",
+        "motion",
+      ],
       output: {
-        globals: {
-          react: "React",
-          "react-dom": "ReactDOM",
-          "react/jsx-runtime": "react/jsx-runtime",
-          "react-router-dom": "ReactRouterDOM",
-        },
+        preserveModules: true, // Preserve module structure for tree shaking
+        preserveModulesRoot: "src",
+        exports: "named", // Use named exports for better tree shaking
+        entryFileNames: "[name].mjs",
         assetFileNames: (assetInfo) => {
           if (assetInfo.name && assetInfo.name.endsWith(".css")) {
             return "index.css";

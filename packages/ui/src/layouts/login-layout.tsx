@@ -5,9 +5,9 @@ import {
   InputGroupInput,
   Button,
   FloatingPaths,
+  AppLogo,
 } from "@core/ui";
 import { Link } from "react-router-dom";
-import { AppLogo } from "@/assets";
 
 interface LoginLayoutProps {
   subtitle?: string;
