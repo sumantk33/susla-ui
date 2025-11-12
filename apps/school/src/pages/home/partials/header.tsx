@@ -59,7 +59,7 @@ const Header = ({ navigationData, className }: HeaderProps) => {
         {/* Navigation for small screens */}
         <div className="flex gap-4 md:hidden">
           <Button className="rounded-lg" asChild>
-            <Link to="/">Login</Link>
+            <Link to={PAGE_ROUTES.STUDENT_LOGIN}>Login</Link>
           </Button>
 
           <DropdownMenu>

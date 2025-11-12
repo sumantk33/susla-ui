@@ -12,6 +12,7 @@ export * from "./ui/dropdown-menu";
 export * from "./ui/badge";
 export * from "./ui/avatar";
 export * from "./ui/textarea";
+export * from "./ui/empty-state";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";
