@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router-dom";
 import { lazy } from "react";
 import studentsRouter from "./modules/student/router";
 import teachersRouter from "./modules/teacher/router";
+import adminsRouter from "./modules/admin/router";
 
 const HomePage = lazy(() => import("./pages/home"));
 
@@ -16,8 +17,9 @@ const router = createBrowserRouter([
         element: SuspenseWrap(HomePage, true),
       },
 
-      studentsRouter, // Students routes
-      teachersRouter, // Teachers routes
+      studentsRouter, // Student's routes
+      teachersRouter, // Teacher's routes
+      adminsRouter, // Admin's routes
 
       {
         path: "*",
