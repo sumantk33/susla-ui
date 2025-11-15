@@ -41,7 +41,7 @@ export const LoginLayout = (props: LoginLayoutProps) => {
           </Link>
         </Button>
         <div className="mx-auto space-y-4 sm:w-sm">
-          <AppLogo className="h-5 lg:hidden" />
+          <AppLogo className="h-5 lg:hidden mx-auto mb-10" />
           <div className="flex flex-col space-y-1">
             <h1 className="font-bold text-2xl tracking-wide">Sign In</h1>
             <p className="text-base text-muted-foreground">{subtitle}</p>

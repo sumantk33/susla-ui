@@ -7,7 +7,7 @@ import { StudentBaseLayout } from "./layout";
 const LoginPage = lazy(() => import("./pages/login"));
 
 const studentsRouter = {
-  path: "/school",
+  path: "/student",
   element: <StudentBaseLayout />,
   children: [
     {

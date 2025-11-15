@@ -1,18 +1,18 @@
+import { AppLogo } from "@/assets";
 import { cn } from "@/lib/utils";
-import { Download } from "lucide-react";
 
 const LogoLoader = ({ className = "" }: { className?: string }) => {
   return (
     <div
       className={cn(
-        "relative min-h-20 min-w-20 h-full w-full flex items-center justify-center",
+        "relative min-h-30 min-w-30 h-full w-full flex items-center justify-center",
         className
       )}
     >
-      <Download />
+      <AppLogo className="h-5" />
       <svg
         aria-hidden="true"
-        className="w-20 h-20 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600 absolute"
+        className="w-30 h-30 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600 absolute"
         viewBox="0 0 100 101"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

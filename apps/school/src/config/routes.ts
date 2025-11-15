@@ -1,6 +1,8 @@
 export const PAGE_ROUTES = {
   LANDING: "/",
-  STUDENT_LOGIN: "/school/login",
+
+  // Students
+  STUDENT_LOGIN: "/student/login",
 
   // Teachers
   TEACHER_LOGIN: "/teacher/login",

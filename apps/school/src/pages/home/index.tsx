@@ -25,6 +25,9 @@ const navigationData: NavigationSection[] = [
 const HomePage = () => {
   return (
     <div className="relative">
+      <title>Susla</title>
+      <meta name="author" content="Susla" />
+      <meta name="keywords" content={"Susla, School Management"} />
       <Header navigationData={navigationData} />
 
       <HeroSection />
