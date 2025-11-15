@@ -13,6 +13,13 @@ export * from "./ui/badge";
 export * from "./ui/avatar";
 export * from "./ui/textarea";
 export * from "./ui/empty-state";
+export * from "./ui/sheet";
+export * from "./ui/tooltip";
+export * from "./ui/sidebar";
+export * from "./ui/skeleton";
+export * from "./ui/collapsible";
+export * from "./ui/breadcrumb";
+export * from "./ui/sidebar-partials";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";

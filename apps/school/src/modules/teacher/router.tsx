@@ -12,7 +12,7 @@ const teachersRouter = {
   children: [
     {
       index: true,
-      loader: () => redirect(PAGE_ROUTES.TEACHER_LOGIN),
+      loader: () => redirect(PAGE_ROUTES.TEACHER.LOGIN),
     },
     {
       path: "login",

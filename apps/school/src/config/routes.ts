@@ -2,11 +2,19 @@ export const PAGE_ROUTES = {
   LANDING: "/",
 
   // Students
-  STUDENT_LOGIN: "/student/login",
+  STUDENT: {
+    LOGIN: "/student/login",
+  },
 
   // Teachers
-  TEACHER_LOGIN: "/teacher/login",
+  TEACHER: {
+    LOGIN: "/teacher/login",
+  },
 
   // Admins
-  ADMIN_LOGIN: "/admin/login",
-} as Record<string, string>;
+  ADMIN: {
+    LOGIN: "/admin/login",
+    DASHBOARD: "/admin/dashboard",
+    STUDENTS_ADD: "/admin/dashboard/students/add",
+  },
+} as const;
