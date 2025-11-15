@@ -20,6 +20,7 @@ export * from "./ui/skeleton";
 export * from "./ui/collapsible";
 export * from "./ui/breadcrumb";
 export * from "./ui/sidebar-partials";
+export * from "./ui/typography";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";
