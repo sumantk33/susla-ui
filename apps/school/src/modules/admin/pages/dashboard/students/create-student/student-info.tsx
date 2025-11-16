@@ -134,12 +134,26 @@ const StudentInfo = (props: StudentInfoProps) => {
             </FieldLabel>
             <Textarea id="corr_address" placeholder="" required />
           </Field>
-          <Field>
-            <FieldLabel htmlFor="place_of_birth" isRequired>
-              Place of Birth
+          <FieldGroup>
+            <FieldLabel htmlFor="perm_address" isRequired>
+              Permanent Address
             </FieldLabel>
-            <Textarea id="place_of_birth" placeholder="" required />
-          </Field>
+            <Textarea
+              id="perm_address"
+              placeholder=""
+              disabled={isAddressCloned}
+            />
+            <div className="flex items-start gap-3 mt-2">
+              <Checkbox
+                id="perm_address_toggle"
+                checked={isAddressCloned}
+                onCheckedChange={handleAddressCheckChange}
+              />
+              <Label htmlFor="perm_address_toggle">
+                Same as Correspondence Address
+              </Label>
+            </div>
+          </FieldGroup>
         </FieldGroup>
         <FieldGroup>
           <FieldGroup className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -236,26 +250,12 @@ const StudentInfo = (props: StudentInfoProps) => {
               <Input id="sub_caste" placeholder="" />
             </Field>
           </FieldGroup>
-          <FieldGroup>
-            <FieldLabel htmlFor="perm_address" isRequired>
-              Permanent Address
+          <Field>
+            <FieldLabel htmlFor="place_of_birth" isRequired>
+              Place of Birth
             </FieldLabel>
-            <Textarea
-              id="perm_address"
-              placeholder=""
-              disabled={isAddressCloned}
-            />
-            <div className="flex items-start gap-3 mt-2">
-              <Checkbox
-                id="perm_address_toggle"
-                checked={isAddressCloned}
-                onCheckedChange={handleAddressCheckChange}
-              />
-              <Label htmlFor="perm_address_toggle">
-                Same as Correspondence Address
-              </Label>
-            </div>
-          </FieldGroup>
+            <Textarea id="place_of_birth" placeholder="" required />
+          </Field>
         </FieldGroup>
       </FieldGroup>
     </FieldSet>
