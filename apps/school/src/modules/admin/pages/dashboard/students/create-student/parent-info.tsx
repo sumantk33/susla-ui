@@ -99,7 +99,7 @@ const ParentInfo = () => {
           <FieldGroup className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="father_aadhar_no">
-                Father's Aadhar Name
+                Father's Aadhar Number
               </FieldLabel>
               <Input id="father_aadhar_no" placeholder="" />
             </Field>
@@ -180,7 +180,7 @@ const ParentInfo = () => {
           <FieldGroup className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor="mother_aadhar_no">
-                Mother's Aadhar Name
+                Mother's Aadhar Number
               </FieldLabel>
               <Input id="mother_aadhar_no" placeholder="" />
             </Field>

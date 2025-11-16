@@ -42,7 +42,7 @@ const SiblingInfo = () => {
             <FieldLabel htmlFor="2nd_sibling_usn">
               Second Sibling's USN
             </FieldLabel>
-            <Input id="2nd_sibling_usn" placeholder="Doe" />
+            <Input id="2nd_sibling_usn" placeholder="" />
           </Field>
         </FieldGroup>
       </FieldGroup>

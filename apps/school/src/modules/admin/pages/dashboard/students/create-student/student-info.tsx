@@ -107,10 +107,27 @@ const StudentInfo = (props: StudentInfoProps) => {
               </Select>
             </Field>
           </div>
-          <Field>
-            <FieldLabel htmlFor="aadhar">Aadhar Number</FieldLabel>
-            <Input id="aadhar" placeholder="" required />
-          </Field>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Field>
+              <FieldLabel htmlFor="aadhar">Aadhar Number</FieldLabel>
+              <Input id="aadhar" placeholder="" required />
+            </Field>
+            <Field>
+              <div className="flex gap-2">
+                <FieldLabel htmlFor="eid">EID Number</FieldLabel>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="h-3 w-3" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    If Aadhaar number doesn't exist for the student.
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+              <Input id="eid" placeholder="" required />
+            </Field>
+          </div>
+
           <Field>
             <FieldLabel htmlFor="corr_address" isRequired>
               Correspondence Address
@@ -135,18 +152,16 @@ const StudentInfo = (props: StudentInfoProps) => {
                   <SelectValue placeholder="10" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="1">1</SelectItem>
-                  <SelectItem value="2">2</SelectItem>
-                  <SelectItem value="3">3</SelectItem>
-                  <SelectItem value="4">4</SelectItem>
-                  <SelectItem value="5">5</SelectItem>
-                  <SelectItem value="6">6</SelectItem>
-                  <SelectItem value="7">7</SelectItem>
-                  <SelectItem value="8">8</SelectItem>
-                  <SelectItem value="9">9</SelectItem>
                   <SelectItem value="10">10</SelectItem>
-                  <SelectItem value="11">11</SelectItem>
-                  <SelectItem value="12">12</SelectItem>
+                  <SelectItem value="9">9</SelectItem>
+                  <SelectItem value="8">8</SelectItem>
+                  <SelectItem value="7">7</SelectItem>
+                  <SelectItem value="6">6</SelectItem>
+                  <SelectItem value="5">5</SelectItem>
+                  <SelectItem value="4">4</SelectItem>
+                  <SelectItem value="3">3</SelectItem>
+                  <SelectItem value="2">2</SelectItem>
+                  <SelectItem value="1">1</SelectItem>
                 </SelectContent>
               </Select>
               <FieldDescription>
@@ -206,20 +221,18 @@ const StudentInfo = (props: StudentInfoProps) => {
               </FieldLabel>
               <CountryDropdown id="country" />
             </Field>
-          </FieldGroup>
-          <FieldGroup>
-            <div className="flex gap-2">
-              <FieldLabel htmlFor="eid">EID Number</FieldLabel>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Info className="h-3 w-3" />
-                </TooltipTrigger>
-                <TooltipContent>
-                  If Aadhaar number doesn't exist for the student.
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            <Input id="eid" placeholder="" required />
+            <Field>
+              <FieldLabel htmlFor="religion">Religion</FieldLabel>
+              <Input id="religion" placeholder="" required />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="caste">Caste</FieldLabel>
+              <Input id="caste" placeholder="" required />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="sub_caste">Sub Caste</FieldLabel>
+              <Input id="sub_caste" placeholder="" required />
+            </Field>
           </FieldGroup>
           <FieldGroup>
             <FieldLabel htmlFor="perm_address" isRequired>
