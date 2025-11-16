@@ -18,23 +18,47 @@ import {
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import { Typography } from "../typography";
+import { Link, useLocation } from "react-router-dom";
+
+interface NavBarItem {
+  title: string;
+  url: string;
+}
+
+interface NavBarContent {
+  title: string;
+  url: string;
+  icon?: LucideIcon;
+  isActive?: boolean;
+  items?: NavBarItem[];
+}
 
 interface SidebarMainProps {
-  items: {
-    title: string;
-    url: string;
-    icon?: LucideIcon;
-    isActive?: boolean;
-    items?: {
-      title: string;
-      url: string;
-    }[];
-  }[];
+  items: NavBarContent[];
   title: string;
+}
+
+const isNavBarContentOpen = (url: string, pathname: string) =>
+  pathname.includes(url);
+
+function SidebarCollapsibleItem({ item }: { item: NavBarItem }) {
+  const { pathname } = useLocation();
+
+  return (
+    <SidebarMenuSubItem key={item.title}>
+      <SidebarMenuSubButton asChild isActive={pathname === item.url}>
+        <Link to={item.url}>
+          <span>{item.title}</span>
+        </Link>
+      </SidebarMenuSubButton>
+    </SidebarMenuSubItem>
+  );
 }
 
 export function SidebarMain(props: SidebarMainProps) {
   const { items, title } = props;
+  const { pathname } = useLocation();
+
   return (
     <SidebarGroup>
       <SidebarGroupLabel>{title}</SidebarGroupLabel>
@@ -43,7 +67,7 @@ export function SidebarMain(props: SidebarMainProps) {
           <Collapsible
             key={item.title}
             asChild
-            defaultOpen={item.isActive}
+            defaultOpen={isNavBarContentOpen(item.url, pathname)}
             className="group/collapsible"
           >
             <SidebarMenuItem>
@@ -57,13 +81,10 @@ export function SidebarMain(props: SidebarMainProps) {
               <CollapsibleContent>
                 <SidebarMenuSub>
                   {item.items?.map((subItem) => (
-                    <SidebarMenuSubItem key={subItem.title}>
-                      <SidebarMenuSubButton asChild>
-                        <a href={subItem.url}>
-                          <span>{subItem.title}</span>
-                        </a>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
+                    <SidebarCollapsibleItem
+                      item={subItem}
+                      key={subItem.title}
+                    />
                   ))}
                 </SidebarMenuSub>
               </CollapsibleContent>

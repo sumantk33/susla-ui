@@ -30,11 +30,17 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <Typography.h3 className={className}>{props.children}</Typography.h3>;
+  return (
+    <Typography.h3 className={cn("mb-3", className)}>
+      {props.children}
+    </Typography.h3>
+  );
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return <Typography.p className={className}>{props.children}</Typography.p>;
+  return (
+    <Typography.muted className={className}>{props.children}</Typography.muted>
+  );
 }
 
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {

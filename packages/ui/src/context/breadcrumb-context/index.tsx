@@ -22,7 +22,6 @@ function BreadCrumbProvider(props: BreadCrumbsCtxProps) {
   const [crumbs, setCrumbs] = useState<Crumb[] | null>(null);
 
   const updateCrumbs = useCallback((_crumbs: Crumb[]) => {
-    console.log("updating", _crumbs);
     setCrumbs(_crumbs);
   }, []);
 

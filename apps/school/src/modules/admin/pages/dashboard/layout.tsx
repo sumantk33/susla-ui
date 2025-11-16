@@ -18,15 +18,38 @@ import {
   SidebarUser,
   Sidebar,
   BreadCrumbProvider,
+  Button,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
   // useBreadCrumbs,
 } from "@core/ui";
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import { adminSidebarConfig } from "./config";
+import { ChevronDown, Target } from "lucide-react";
+import { PAGE_ROUTES } from "@/config/routes";
+
+function QuickAccess() {
+  return (
+    <>
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button>
+            <Target />
+            Quick actions
+            <ChevronDown />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="p-1">
+          <Link to={PAGE_ROUTES.ADMIN.STUDENTS}>Create student</Link>
+        </PopoverContent>
+      </Popover>
+    </>
+  );
+}
 
 const AdminDashboardLayout = () => {
   // const { crumbs } = useBreadCrumbs();
-
-  // console.log("first", crumbs);
 
   return (
     <BreadCrumbProvider>
@@ -49,7 +72,7 @@ const AdminDashboardLayout = () => {
         </Sidebar>
         <SidebarInset>
           <section className="flex-1 py-0 px-3 overflow-auto bg-(--dashboard-bg-color) flex flex-col gap-0 ease-in-out delay-150">
-            <header className="container mx-auto flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+            <header className="container mx-auto flex h-16 shrink-0 items-center justify-between gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
               <div className="flex items-center gap-2 px-4">
                 <SidebarTrigger className="-ml-1" />
                 <Separator
@@ -80,6 +103,7 @@ const AdminDashboardLayout = () => {
                   </BreadcrumbList>
                 </Breadcrumb>
               </div>
+              <QuickAccess />
             </header>
             <div className="container mx-auto h-full">
               <Outlet />

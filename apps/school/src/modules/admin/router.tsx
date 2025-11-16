@@ -7,6 +7,9 @@ import { AdminBaseLayout } from "./layout";
 const LoginPage = lazy(() => import("./pages/login"));
 const DashboardLayout = lazy(() => import("./pages/dashboard/layout"));
 
+const StudentsView = lazy(
+  () => import("./pages/dashboard/students/view-students")
+);
 const StudentsCreate = lazy(
   () => import("./pages/dashboard/students/create-student")
 );
@@ -29,20 +32,15 @@ const adminsRouter = {
       children: [
         {
           index: true,
-          loader: () => redirect(PAGE_ROUTES.ADMIN.STUDENTS_ADD),
+          loader: () => redirect(PAGE_ROUTES.ADMIN.STUDENTS),
         },
         {
           path: "students",
-          children: [
-            {
-              index: true,
-              loader: () => redirect(PAGE_ROUTES.ADMIN.STUDENTS_ADD),
-            },
-            {
-              path: "add",
-              element: SuspenseWrap(StudentsCreate, false),
-            },
-          ],
+          element: SuspenseWrap(StudentsView, false),
+        },
+        {
+          path: "students/add",
+          element: SuspenseWrap(StudentsCreate, false),
         },
       ],
     },

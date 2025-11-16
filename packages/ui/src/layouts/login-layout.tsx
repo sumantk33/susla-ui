@@ -74,19 +74,19 @@ export const LoginLayout = (props: LoginLayoutProps) => {
           </form>
           <p className="mt-8 text-muted-foreground text-sm">
             By clicking continue, you agree to our{" "}
-            <a
+            <Link
               className="underline underline-offset-4 hover:text-primary"
-              href="#"
+              to="#"
             >
               Terms of Service
-            </a>{" "}
+            </Link>{" "}
             and{" "}
-            <a
+            <Link
               className="underline underline-offset-4 hover:text-primary"
-              href="#"
+              to="#"
             >
               Privacy Policy
-            </a>
+            </Link>
             .
           </p>
         </div>

@@ -15,6 +15,7 @@ export const PAGE_ROUTES = {
   ADMIN: {
     LOGIN: "/admin/login",
     DASHBOARD: "/admin/dashboard",
+
     STUDENTS: "/admin/dashboard/students",
     STUDENTS_ADD: "/admin/dashboard/students/add",
   },

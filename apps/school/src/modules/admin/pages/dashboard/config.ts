@@ -1,3 +1,4 @@
+import { PAGE_ROUTES } from "@/config/routes";
 import {
   FolderDown,
   Megaphone,
@@ -10,16 +11,16 @@ const adminSidebarConfig = {
   academics: [
     {
       title: "Students",
-      url: "#",
+      url: PAGE_ROUTES.ADMIN.STUDENTS,
       icon: Users,
       items: [
         {
-          title: "Add student",
-          url: "#",
+          title: "View students",
+          url: PAGE_ROUTES.ADMIN.STUDENTS,
         },
         {
-          title: "View student",
-          url: "#",
+          title: "Add student",
+          url: PAGE_ROUTES.ADMIN.STUDENTS_ADD,
         },
       ],
     },
