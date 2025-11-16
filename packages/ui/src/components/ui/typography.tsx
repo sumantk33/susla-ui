@@ -64,9 +64,7 @@ function TypographyH4(props: TypograpyProps) {
 
 function TypographyP(props: TypograpyProps) {
   const { className, children } = props;
-  return (
-    <p className={cn("leading-7 not-first:mt-6", className)}>{children}</p>
-  );
+  return <p className={cn("leading-7", className)}>{children}</p>;
 }
 
 function TypographyBlockquote(props: TypograpyProps) {

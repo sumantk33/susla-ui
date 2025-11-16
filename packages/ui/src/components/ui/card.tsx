@@ -1,13 +1,14 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { Typography } from "./typography";
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border border-slate-300 py-4 px-6 shadow-sm",
+        "bg-card text-card-foreground flex flex-col rounded-xl border border-slate-300 py-4 px-6 shadow-sm",
         className
       )}
       {...props}
@@ -29,26 +30,11 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-title"
-      className={cn(
-        "leading-none font-semibold text-xl tracking-tight",
-        className
-      )}
-      {...props}
-    />
-  );
+  return <Typography.h3 className={className}>{props.children}</Typography.h3>;
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-description"
-      className={cn("text-muted-foreground text-sm", className)}
-      {...props}
-    />
-  );
+  return <Typography.p className={className}>{props.children}</Typography.p>;
 }
 
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {

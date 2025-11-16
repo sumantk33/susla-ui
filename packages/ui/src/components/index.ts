@@ -21,6 +21,11 @@ export * from "./ui/collapsible";
 export * from "./ui/breadcrumb";
 export * from "./ui/sidebar-partials";
 export * from "./ui/typography";
+export * from "./ui/select";
+export * from "./ui/checkbox";
+export * from "./ui/popover";
+export * from "./ui/calendar";
+export * from "./ui/date-picker";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";
