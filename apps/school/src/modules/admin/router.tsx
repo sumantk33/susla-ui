@@ -5,6 +5,14 @@ import { redirect } from "react-router-dom";
 import { AdminBaseLayout } from "./layout";
 
 const LoginPage = lazy(() => import("./pages/login"));
+const DashboardLayout = lazy(() => import("./pages/dashboard/layout"));
+
+const StudentsView = lazy(
+  () => import("./pages/dashboard/students/view-students")
+);
+const StudentsCreate = lazy(
+  () => import("./pages/dashboard/students/create-student")
+);
 
 const adminsRouter = {
   path: "/admin",
@@ -12,11 +20,29 @@ const adminsRouter = {
   children: [
     {
       index: true,
-      loader: () => redirect(PAGE_ROUTES.ADMIN_LOGIN),
+      loader: () => redirect(PAGE_ROUTES.ADMIN.LOGIN),
     },
     {
       path: "login",
       element: SuspenseWrap(LoginPage, true),
+    },
+    {
+      path: "dashboard",
+      element: SuspenseWrap(DashboardLayout, true),
+      children: [
+        {
+          index: true,
+          loader: () => redirect(PAGE_ROUTES.ADMIN.STUDENTS),
+        },
+        {
+          path: "students",
+          element: SuspenseWrap(StudentsView, false),
+        },
+        {
+          path: "students/add",
+          element: SuspenseWrap(StudentsCreate, false),
+        },
+      ],
     },
   ],
 };

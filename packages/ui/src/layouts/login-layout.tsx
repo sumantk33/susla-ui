@@ -1,12 +1,12 @@
 import { AtSignIcon, ChevronLeftIcon } from "lucide-react";
+import { Button } from "../components/ui/button";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-  Button,
-  FloatingPaths,
-  AppLogo,
-} from "@core/ui";
+} from "../components/ui/input-group";
+import { FloatingPaths } from "../components/login";
+import { AppLogo } from "../assets/logo";
 import { Link } from "react-router-dom";
 
 interface LoginLayoutProps {
@@ -17,7 +17,7 @@ export const LoginLayout = (props: LoginLayoutProps) => {
   const { subtitle = "login to access your dashboard." } = props;
   return (
     <main className="relative md:h-screen md:overflow-hidden lg:grid lg:grid-cols-2">
-      <div className="relative hidden h-full flex-col border-r bg-secondary p-10 lg:flex dark:bg-secondary/20">
+      <div className="relative flex flex-col h-full border-r bg-secondary p-10 dark:bg-secondary/20">
         <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-background" />
         <AppLogo className="mr-auto h-5 z-99" />
         <div className="absolute inset-0">
@@ -74,19 +74,19 @@ export const LoginLayout = (props: LoginLayoutProps) => {
           </form>
           <p className="mt-8 text-muted-foreground text-sm">
             By clicking continue, you agree to our{" "}
-            <a
+            <Link
               className="underline underline-offset-4 hover:text-primary"
-              href="#"
+              to="#"
             >
               Terms of Service
-            </a>{" "}
+            </Link>{" "}
             and{" "}
-            <a
+            <Link
               className="underline underline-offset-4 hover:text-primary"
-              href="#"
+              to="#"
             >
               Privacy Policy
-            </a>
+            </Link>
             .
           </p>
         </div>
