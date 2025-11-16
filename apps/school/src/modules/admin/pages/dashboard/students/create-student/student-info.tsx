@@ -222,16 +222,18 @@ const StudentInfo = (props: StudentInfoProps) => {
               <CountryDropdown id="country" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="religion">Religion</FieldLabel>
+              <FieldLabel htmlFor="religion" isRequired>
+                Religion
+              </FieldLabel>
               <Input id="religion" placeholder="" required />
             </Field>
             <Field>
               <FieldLabel htmlFor="caste">Caste</FieldLabel>
-              <Input id="caste" placeholder="" required />
+              <Input id="caste" placeholder="" />
             </Field>
             <Field>
               <FieldLabel htmlFor="sub_caste">Sub Caste</FieldLabel>
-              <Input id="sub_caste" placeholder="" required />
+              <Input id="sub_caste" placeholder="" />
             </Field>
           </FieldGroup>
           <FieldGroup>
@@ -241,7 +243,6 @@ const StudentInfo = (props: StudentInfoProps) => {
             <Textarea
               id="perm_address"
               placeholder=""
-              required
               disabled={isAddressCloned}
             />
             <div className="flex items-start gap-3 mt-2">
