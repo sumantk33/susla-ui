@@ -47,7 +47,7 @@ const studentOnboardSchema = z.object({
   permanentAddress: z.string().min(1),
   class: z.enum(CLASS_ENUMS),
   bloodGroup: z.enum(BLOOD_GROUP_ENUMS),
-  email: z.email("Invalid email format"),
+  email: z.email(),
   phoneNumber: z.number().optional(),
   religion: z.string().min(1),
   caste: z.string(),
@@ -57,7 +57,7 @@ const studentOnboardSchema = z.object({
   // Parents Info
   fatherFirstName: z.string().min(1),
   fatherLastName: z.string().min(1),
-  fatherEmail: z.email("Invalid email format"),
+  fatherEmail: z.email(),
   fatherPhoneNumber: z.number().optional(),
   fatherAadharNumber: z.string(),
   fatherPan: z.string(),
@@ -67,7 +67,7 @@ const studentOnboardSchema = z.object({
 
   motherFirstName: z.string().min(1),
   motherLastName: z.string().min(1),
-  motherEmail: z.email("Invalid email format"),
+  motherEmail: z.email().optional(),
   motherPhoneNumber: z.number().optional(),
   motherAadharNumber: z.string(),
   motherPan: z.string(),

@@ -17,6 +17,7 @@ export type FormControlProps = {
   tooltip?: string;
   placeholder?: string;
   inputAddon?: ReactNode;
+  endAdornment?: ReactNode;
 };
 
 type FormBaseProps = FormControlProps & {

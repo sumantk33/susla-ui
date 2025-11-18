@@ -107,7 +107,12 @@ const StudentsCreate = () => {
 
   return (
     <Card>
-      <form>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          form.handleSubmit();
+        }}
+      >
         <FieldGroup>
           {/** Student Information Starts */}
           <FieldSet>
@@ -126,6 +131,7 @@ const StudentsCreate = () => {
                       isRequired
                       tooltip="USN refers to Unique Student Number"
                       placeholder="26KE067"
+                      endAdornment={<Button>Generate</Button>}
                     />
                   )}
                 </form.AppField>
