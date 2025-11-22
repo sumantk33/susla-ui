@@ -1,20 +1,17 @@
-import { AtSignIcon, ChevronLeftIcon } from "lucide-react";
+import { ChevronLeftIcon } from "lucide-react";
 import { Button } from "../components/ui/button";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "../components/ui/input-group";
 import { FloatingPaths } from "../components/login";
 import { AppLogo } from "../assets/logo";
 import { Link } from "react-router-dom";
+import type { ReactNode } from "react";
 
 interface LoginLayoutProps {
   subtitle?: string;
+  children: ReactNode;
 }
 
 export const LoginLayout = (props: LoginLayoutProps) => {
-  const { subtitle = "login to access your dashboard." } = props;
+  const { subtitle = "login to access your dashboard.", children } = props;
   return (
     <main className="relative md:h-screen md:overflow-hidden lg:grid lg:grid-cols-2">
       <div className="relative flex flex-col h-full border-r bg-secondary p-10 dark:bg-secondary/20">
@@ -47,31 +44,7 @@ export const LoginLayout = (props: LoginLayoutProps) => {
             <p className="text-base text-muted-foreground">{subtitle}</p>
           </div>
 
-          <form className="space-y-2">
-            <p className="text-start text-muted-foreground text-xs">
-              Enter your email address to sign in
-            </p>
-            <InputGroup>
-              <InputGroupInput
-                placeholder="your.email@gmail.com"
-                type="email"
-              />
-              <InputGroupAddon>
-                <AtSignIcon />
-              </InputGroupAddon>
-            </InputGroup>
-
-            <p className="text-start text-muted-foreground text-xs">
-              Enter your password
-            </p>
-            <InputGroup>
-              <InputGroupInput placeholder="********" type="password" />
-            </InputGroup>
-
-            <Button className="w-full mt-4" type="button">
-              Login
-            </Button>
-          </form>
+          {children}
           <p className="mt-8 text-muted-foreground text-sm">
             By clicking continue, you agree to our{" "}
             <Link

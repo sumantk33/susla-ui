@@ -1,4 +1,12 @@
-import z from "zod";
+import {
+  zodDate,
+  zodEmail,
+  zodEnum,
+  zodNumber,
+  zodObject,
+  zodString,
+  type zodInfer,
+} from "@core/ui";
 
 export const GENDER_ENUMS = ["Male", "Female", "Prefer not to say"] as const;
 export const CLASS_ENUMS = [
@@ -34,48 +42,51 @@ export const PARENT_OCCUPATION_ENUMS = [
   "Others",
 ] as const;
 
-const studentOnboardSchema = z.object({
+const studentOnboardSchema = zodObject({
   // Students Info
-  usn: z.string().min(1),
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  gender: z.enum(GENDER_ENUMS),
-  dob: z.date({ error: "Date of birth is required" }),
-  aadharNumber: z.string(),
-  eidNumber: z.string(),
-  correspondenceAddress: z.string().min(1),
-  permanentAddress: z.string().min(1),
-  class: z.enum(CLASS_ENUMS),
-  bloodGroup: z.enum(BLOOD_GROUP_ENUMS),
-  email: z.email(),
-  phoneNumber: z.number().optional(),
-  religion: z.string().min(1),
-  caste: z.string(),
-  subCaste: z.string(),
-  placeOfBirth: z.string().min(1),
+  usn: zodString().min(1, "USN is required"),
+  firstName: zodString().min(1, "First name is required"),
+  lastName: zodString().min(1, "Last name is is required"),
+  gender: zodEnum(GENDER_ENUMS),
+  dob: zodDate({ error: "Date of birth is required" }),
+  aadharNumber: zodString(),
+  eidNumber: zodString(),
+  correspondenceAddress: zodString().min(
+    1,
+    "Correspondence Address is required"
+  ),
+  permanentAddress: zodString().min(1, "Permanent Address is is required"),
+  class: zodEnum(CLASS_ENUMS),
+  bloodGroup: zodEnum(BLOOD_GROUP_ENUMS),
+  email: zodEmail("Invalid email address"),
+  phoneNumber: zodNumber().optional(),
+  religion: zodString().min(1, "Religion is required"),
+  caste: zodString(),
+  subCaste: zodString(),
+  placeOfBirth: zodString().min(1, "Place of Birth is required"),
 
   // Parents Info
-  fatherFirstName: z.string().min(1),
-  fatherLastName: z.string().min(1),
-  fatherEmail: z.email(),
-  fatherPhoneNumber: z.number().optional(),
-  fatherAadharNumber: z.string(),
-  fatherPan: z.string(),
-  fatherOccupation: z.string(),
-  fatherHighestEducation: z.string(),
-  fatherOfficeAddress: z.string(),
+  fatherFirstName: zodString().min(1, "First name is required"),
+  fatherLastName: zodString().min(1, "Last name is required"),
+  fatherEmail: zodEmail("Invalid email address"),
+  fatherPhoneNumber: zodNumber().optional(),
+  fatherAadharNumber: zodString(),
+  fatherPan: zodString(),
+  fatherOccupation: zodString(),
+  fatherHighestEducation: zodString(),
+  fatherOfficeAddress: zodString(),
 
-  motherFirstName: z.string().min(1),
-  motherLastName: z.string().min(1),
-  motherEmail: z.email().optional(),
-  motherPhoneNumber: z.number().optional(),
-  motherAadharNumber: z.string(),
-  motherPan: z.string(),
-  motherOccupation: z.string(),
-  motherHighestEducation: z.string(),
-  motherOfficeAddress: z.string(),
+  motherFirstName: zodString().min(1, "First name is required"),
+  motherLastName: zodString().min(1, "Last name is required"),
+  motherEmail: zodEmail("Invalid email address").optional(),
+  motherPhoneNumber: zodNumber().optional(),
+  motherAadharNumber: zodString(),
+  motherPan: zodString(),
+  motherOccupation: zodString(),
+  motherHighestEducation: zodString(),
+  motherOfficeAddress: zodString(),
 });
 
-type StudentOnboardSchemaType = z.infer<typeof studentOnboardSchema>;
+type StudentOnboardSchemaType = zodInfer<typeof studentOnboardSchema>;
 
 export { studentOnboardSchema, type StudentOnboardSchemaType };
