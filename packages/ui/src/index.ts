@@ -19,4 +19,5 @@ export * from "./context";
 // Export hooks
 export * from "./hooks";
 
-export { cn } from "./lib/utils";
+// Export utils
+export * from "./lib";
