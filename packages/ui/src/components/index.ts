@@ -27,6 +27,9 @@ export * from "./ui/popover";
 export * from "./ui/calendar";
 export * from "./ui/date-picker";
 export * from "./ui/country-dropdown";
+export * from "./ui/table";
+export * from "./ui/data-table";
+export * from "./ui/section-header";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";
