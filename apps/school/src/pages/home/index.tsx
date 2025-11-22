@@ -1,7 +1,9 @@
+import { APIProvider } from "@core/ui";
 import { Contact } from "./partials/contact";
 import FooterSection from "./partials/footer";
 import Header, { type NavigationSection } from "./partials/header";
 import HeroSection from "./partials/hero";
+import { PAGE_ROUTES } from "@/config/routes";
 
 const navigationData: NavigationSection[] = [
   {
@@ -24,16 +26,18 @@ const navigationData: NavigationSection[] = [
 
 const HomePage = () => {
   return (
-    <div className="relative">
-      <title>Susla</title>
-      <meta name="author" content="Susla" />
-      <meta name="keywords" content={"Susla, School Management"} />
-      <Header navigationData={navigationData} />
+    <APIProvider redirectPath={PAGE_ROUTES.LANDING} tokenKey="token">
+      <div className="relative">
+        <title>Susla</title>
+        <meta name="author" content="Susla" />
+        <meta name="keywords" content={"Susla, School Management"} />
+        <Header navigationData={navigationData} />
 
-      <HeroSection />
-      <Contact />
-      <FooterSection />
-    </div>
+        <HeroSection />
+        <Contact />
+        <FooterSection />
+      </div>
+    </APIProvider>
   );
 };
 
