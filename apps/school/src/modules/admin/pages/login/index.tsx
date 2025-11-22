@@ -27,12 +27,17 @@ const LoginForm = () => {
             <field.Input
               label="Enter your email address to sign in"
               placeholder="your.email@gmail.com"
+              labelClassName="text-muted-foreground"
             />
           )}
         </form.AppField>
         <form.AppField name="password">
           {(field) => (
-            <field.Input label="Enter your password" placeholder="******" />
+            <field.Input
+              label="Enter your password"
+              placeholder="******"
+              labelClassName="text-muted-foreground"
+            />
           )}
         </form.AppField>
         <Button type="submit" className="mt-4">

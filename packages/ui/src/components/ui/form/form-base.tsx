@@ -18,6 +18,7 @@ export type FormControlProps = {
   placeholder?: string;
   inputAddon?: ReactNode;
   endAdornment?: ReactNode;
+  labelClassName?: string;
 };
 
 type FormBaseProps = FormControlProps & {
@@ -55,13 +56,18 @@ export function FormBase({
   controlFirst,
   horizontal,
   isRequired = false,
+  labelClassName = "",
   tooltip = "",
 }: FormBaseProps) {
   const field = useFieldContext();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
   const labelElement = (
     <LabelWrapper tooltip={tooltip}>
-      <FieldLabel isRequired={isRequired} htmlFor={field.name}>
+      <FieldLabel
+        className={labelClassName}
+        isRequired={isRequired}
+        htmlFor={field.name}
+      >
         {label}
       </FieldLabel>
     </LabelWrapper>
