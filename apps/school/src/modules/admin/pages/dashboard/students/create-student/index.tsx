@@ -92,6 +92,10 @@ const StudentsCreate = () => {
     setIsAddressCloned(checked === true);
   };
 
+  const handleGenerateUSN = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+  };
+
   useEffect(() => {
     updateCrumbs([
       {
@@ -131,7 +135,9 @@ const StudentsCreate = () => {
                       isRequired
                       tooltip="USN refers to Unique Student Number"
                       placeholder="26KE067"
-                      endAdornment={<Button>Generate</Button>}
+                      endAdornment={
+                        <Button onClick={handleGenerateUSN}>Generate</Button>
+                      }
                     />
                   )}
                 </form.AppField>
