@@ -168,7 +168,7 @@ const useApi = <TResponse, TRequest = undefined>({
       }
       return { apiData, apiError };
     },
-    [method, url, disableForceLogout]
+    [url, method, tokenKey, disableForceLogout, baseRedirectPath]
   );
 
   return { data, loading, error, apiCall };

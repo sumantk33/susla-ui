@@ -16,10 +16,27 @@ import {
 } from "@/components/ui/select";
 import type { PaginationProps } from "@/types/data-table-types";
 import { PAGINATION_ACTIONS } from "@/constants/pagination-constants";
+import type { ReactNode } from "react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
 
 interface DataTablePaginationProps<TData> {
   table: Table<TData>;
   pagination: PaginationProps;
+}
+
+function PaginationTooltip({
+  children,
+  tooltip,
+}: {
+  children: ReactNode;
+  tooltip: string;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger>{children}</TooltipTrigger>
+      <TooltipContent>{tooltip}</TooltipContent>
+    </Tooltip>
+  );
 }
 
 export function DataTablePagination<TData>({
@@ -56,54 +73,60 @@ export function DataTablePagination<TData>({
           {table.getPageCount()}
         </div>
         <div className="flex items-center space-x-2">
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-8 flex"
-            onClick={() =>
-              pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.FIRST_PAGE)
-            }
-            disabled={!table.getCanPreviousPage()}
-          >
-            <span className="sr-only">Go to first page</span>
-            <ChevronsLeft />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-8"
-            onClick={() =>
-              pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.PREV_PAGE)
-            }
-            disabled={!table.getCanPreviousPage()}
-          >
-            <span className="sr-only">Go to previous page</span>
-            <ChevronLeft />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-8"
-            onClick={() =>
-              pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.NEXT_PAGE)
-            }
-            disabled={!table.getCanNextPage()}
-          >
-            <span className="sr-only">Go to next page</span>
-            <ChevronRight />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-8 flex"
-            onClick={() =>
-              pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.LAST_PAGE)
-            }
-            disabled={!table.getCanNextPage()}
-          >
-            <span className="sr-only">Go to last page</span>
-            <ChevronsRight />
-          </Button>
+          <PaginationTooltip tooltip="Go to first page">
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-8 flex"
+              onClick={() =>
+                pagination.pageNumberChangeHandler(
+                  PAGINATION_ACTIONS.FIRST_PAGE
+                )
+              }
+              disabled={!table.getCanPreviousPage()}
+            >
+              <ChevronsLeft />
+            </Button>
+          </PaginationTooltip>
+          <PaginationTooltip tooltip="Go to previous page">
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-8"
+              onClick={() =>
+                pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.PREV_PAGE)
+              }
+              disabled={!table.getCanPreviousPage()}
+            >
+              <ChevronLeft />
+            </Button>
+          </PaginationTooltip>
+          <PaginationTooltip tooltip="Go to next page">
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-8"
+              onClick={() =>
+                pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.NEXT_PAGE)
+              }
+              disabled={!table.getCanNextPage()}
+            >
+              <ChevronRight />
+            </Button>
+          </PaginationTooltip>
+          <PaginationTooltip tooltip="Go to last page">
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-8 flex"
+              onClick={() =>
+                pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.LAST_PAGE)
+              }
+              disabled={!table.getCanNextPage()}
+            >
+              <ChevronsRight />
+            </Button>
+          </PaginationTooltip>
         </div>
       </div>
     </div>

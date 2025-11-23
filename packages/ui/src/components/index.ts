@@ -30,6 +30,7 @@ export * from "./ui/country-dropdown";
 export * from "./ui/table";
 export * from "./ui/data-table";
 export * from "./ui/section-header";
+export * from "./ui/scroll-area";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";
