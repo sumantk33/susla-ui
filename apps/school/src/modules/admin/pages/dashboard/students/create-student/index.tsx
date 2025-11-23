@@ -19,15 +19,14 @@ import {
 } from "@core/ui";
 import { useEffect, useState, type ReactNode } from "react";
 import SiblingInfo from "./sibling-info";
+import { studentOnboardSchema, type StudentOnboardSchemaType } from "./utils";
+import { AtSignIcon } from "lucide-react";
 import {
   BLOOD_GROUP_ENUMS,
   CLASS_ENUMS,
   GENDER_ENUMS,
   PARENT_OCCUPATION_ENUMS,
-  studentOnboardSchema,
-  type StudentOnboardSchemaType,
-} from "./utils";
-import { AtSignIcon } from "lucide-react";
+} from "../../utils";
 
 const DoubleFields = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>

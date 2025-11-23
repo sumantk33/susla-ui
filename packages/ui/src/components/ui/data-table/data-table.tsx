@@ -22,11 +22,12 @@ import {
 } from "@/components/ui/table";
 
 import { useState } from "react";
-import { Input } from "../input";
+// import { Input } from "../input";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableViewOptions } from "./data-table-view-options";
 import type { DataTableProps } from "@/types/data-table-types";
 import { DataTableSettings } from "./data-table-settings";
+import { DataTableFilters } from "./data-table-filters";
 
 export function DataTable<TData, TValue>({
   columns,
@@ -49,6 +50,11 @@ export function DataTable<TData, TValue>({
     getFilteredRowModel: getFilteredRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
+    defaultColumn: {
+      enableColumnFilter: false,
+      enableGlobalFilter: false,
+      enableSorting: false,
+    },
 
     state: {
       sorting,
@@ -65,14 +71,15 @@ export function DataTable<TData, TValue>({
   return (
     <div>
       <div className="flex items-center justify-between py-4">
-        <Input
+        <DataTableFilters table={table} />
+        {/* <Input
           placeholder="Filter emails..."
           value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("email")?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
-        />
+        /> */}
         <div className="flex items-center gap-2">
           <DataTableViewOptions table={table} />
           <DataTableSettings table={table} />

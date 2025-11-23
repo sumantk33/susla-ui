@@ -9,7 +9,7 @@ import {
   SectionDescription,
 } from "@core/ui";
 import { useEffect } from "react";
-import { payments } from "./mock";
+import { studentsMock } from "./mock";
 import { columns } from "./columns";
 
 const ViewStudents = () => {
@@ -32,11 +32,17 @@ const ViewStudents = () => {
   return (
     <Card>
       <SectionHeader>
-        <SectionTitle>Students</SectionTitle>
-        <SectionDescription>View all ya students here lad</SectionDescription>
+        <SectionTitle>Students List</SectionTitle>
+        <SectionDescription>
+          All the students in your institution are listed here
+        </SectionDescription>
       </SectionHeader>
       <div className="mt-4">
-        <DataTable columns={columns} data={payments} pagination={pagination} />
+        <DataTable
+          columns={columns}
+          data={studentsMock}
+          pagination={pagination}
+        />
       </div>
     </Card>
   );

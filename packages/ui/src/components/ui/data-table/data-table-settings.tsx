@@ -1,6 +1,6 @@
 import { DropdownMenuTrigger } from "@radix-ui/react-dropdown-menu";
 import { type Table } from "@tanstack/react-table";
-import { Settings } from "lucide-react";
+import { Settings, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -19,10 +19,14 @@ export function DataTableSettings<TData>({ table }: { table: Table<TData> }) {
           <Settings />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-[150px]">
+      <DropdownMenuContent
+        align="end"
+        className="w-auto min-w-[150px] max-w-[400px]"
+      >
         <DropdownMenuLabel>Table Settings</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => table.resetSorting(true)}>
+          <Trash2 />
           Clear sorting
         </DropdownMenuItem>
       </DropdownMenuContent>
