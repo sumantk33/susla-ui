@@ -19,32 +19,43 @@ import {
   Sidebar,
   BreadCrumbProvider,
   Button,
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuItem,
   // useBreadCrumbs,
 } from "@core/ui";
 import { Link, Outlet } from "react-router-dom";
 import { adminSidebarConfig } from "./config";
-import { ChevronDown, Target } from "lucide-react";
+import { ChevronDown, ExternalLink, Target } from "lucide-react";
 import { PAGE_ROUTES } from "@/config/routes";
 
 function QuickAccess() {
   return (
-    <>
-      <Popover>
-        <PopoverTrigger asChild>
-          <Button>
-            <Target />
-            Quick actions
-            <ChevronDown />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent className="p-1">
-          <Link to={PAGE_ROUTES.ADMIN.STUDENTS}>Create student</Link>
-        </PopoverContent>
-      </Popover>
-    </>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button>
+          <Target />
+          Quick actions
+          <ChevronDown />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>
+          <Link
+            className="flex items-center"
+            to={PAGE_ROUTES.ADMIN.STUDENTS_ADD}
+          >
+            <ExternalLink className="mr-2" />
+            Create student
+          </Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

@@ -14,6 +14,14 @@ const StudentsCreate = lazy(
   () => import("./pages/dashboard/students/create-student")
 );
 
+const ClassesView = lazy(
+  () => import("./pages/dashboard/classes/view-classes")
+);
+
+const ClassesCreate = lazy(
+  () => import("./pages/dashboard/classes/create-classes")
+);
+
 const adminsRouter = {
   path: "/admin",
   element: <AdminBaseLayout />,
@@ -41,6 +49,14 @@ const adminsRouter = {
         {
           path: "students/add",
           element: SuspenseWrap(StudentsCreate, false),
+        },
+        {
+          path: "classes",
+          element: SuspenseWrap(ClassesView, false),
+        },
+        {
+          path: "classes/add",
+          element: SuspenseWrap(ClassesCreate, false),
         },
       ],
     },

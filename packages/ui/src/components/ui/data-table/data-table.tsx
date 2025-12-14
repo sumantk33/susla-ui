@@ -54,6 +54,16 @@ export function DataTable<TData, TValue>({
       enableColumnFilter: false,
       enableGlobalFilter: false,
       enableSorting: false,
+
+      cell: ({ getValue }) => {
+        const value = getValue();
+
+        if (value === null || value === undefined || value === "") {
+          return "-";
+        }
+
+        return value;
+      },
     },
 
     state: {

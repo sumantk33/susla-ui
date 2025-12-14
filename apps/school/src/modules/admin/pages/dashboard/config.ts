@@ -26,16 +26,16 @@ const adminSidebarConfig = {
     },
     {
       title: "Classes",
-      url: "#",
+      url: PAGE_ROUTES.ADMIN.CLASSES,
       icon: School,
       items: [
         {
           title: "View classes",
-          url: "#",
+          url: PAGE_ROUTES.ADMIN.CLASSES,
         },
         {
           title: "Create class",
-          url: "#",
+          url: PAGE_ROUTES.ADMIN.CLASSES_ADD,
         },
       ],
     },
