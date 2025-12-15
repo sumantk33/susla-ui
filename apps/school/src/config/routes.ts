@@ -21,5 +21,8 @@ export const PAGE_ROUTES = {
 
     CLASSES: "/admin/dashboard/classes",
     CLASSES_ADD: "/admin/dashboard/classes/add",
+
+    TEACHERS: "/admin/dashboard/teachers",
+    TEACHERS_ADD: "/admin/dashboard/teachers/add",
   },
 } as const;
