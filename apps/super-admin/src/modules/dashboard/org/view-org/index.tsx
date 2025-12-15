@@ -32,9 +32,9 @@ const ViewOrgPage = () => {
   return (
     <Card>
       <SectionHeader>
-        <SectionTitle>Teachers List</SectionTitle>
+        <SectionTitle>Organizations List</SectionTitle>
         <SectionDescription>
-          All the teachers in your institution are listed here
+          All the organizations are listed here
         </SectionDescription>
       </SectionHeader>
       <div className="mt-4">
