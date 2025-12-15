@@ -3,7 +3,7 @@ import { FormBase, type FormControlProps } from "./form-base";
 import { useFieldContext } from "@/hooks/use-form";
 
 export function FormGroupInput(props: FormControlProps) {
-  const { placeholder, inputAddon, ...rest } = props;
+  const { placeholder, inputAddon, inputAdornment, ...rest } = props;
   const field = useFieldContext<string>();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
@@ -19,7 +19,7 @@ export function FormGroupInput(props: FormControlProps) {
           aria-invalid={isInvalid}
           placeholder={placeholder ?? ""}
         />
-        <InputGroupAddon>{inputAddon}</InputGroupAddon>
+        <InputGroupAddon align={inputAdornment}>{inputAddon}</InputGroupAddon>
       </InputGroup>
     </FormBase>
   );

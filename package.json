@@ -8,8 +8,10 @@
   "scripts": {
     "dev": "turbo run dev",
     "dev:school": "turbo run --filter=school dev",
+    "dev:super-admin": "turbo run --filter=super-admin dev",
     "dev:ui": "turbo run --filter=@core/ui dev",
     "build": "turbo run build",
+    "build:ui": "turbo run --filter=@core/ui build",
     "build:school": "turbo run --filter=@core/ui build && turbo run --filter=school build",
     "lint": "turbo run lint",
     "type-check": "turbo run type-check"
