@@ -40,6 +40,21 @@ const adminSidebarConfig = {
       ],
     },
     {
+      title: "Teachers",
+      url: PAGE_ROUTES.ADMIN.TEACHERS,
+      icon: School,
+      items: [
+        {
+          title: "View teachers",
+          url: PAGE_ROUTES.ADMIN.TEACHERS,
+        },
+        {
+          title: "Add teacher",
+          url: PAGE_ROUTES.ADMIN.TEACHERS_ADD,
+        },
+      ],
+    },
+    {
       title: "Subjects",
       url: "#",
       icon: NotebookPen,
