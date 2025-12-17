@@ -5,6 +5,15 @@ import { redirect } from "react-router-dom";
 import { TeacherBaseLayout } from "./layout";
 
 const LoginPage = lazy(() => import("./pages/login"));
+const TeacherDashboardLayout = lazy(() => import("./pages/dashboard/layout"));
+
+const TeacherDashboardLanding = lazy(() => import("./pages/dashboard/landing"));
+
+const TimeTable = lazy(() => import("./pages/dashboard/timetable"));
+const Classes = lazy(() => import("./pages/dashboard/my-classes/classes"));
+const Attendance = lazy(
+  () => import("./pages/dashboard/my-classes/attendance")
+);
 
 const teachersRouter = {
   path: "/teacher",
@@ -17,6 +26,28 @@ const teachersRouter = {
     {
       path: "login",
       element: SuspenseWrap(LoginPage, true),
+    },
+    {
+      path: "dashboard",
+      element: SuspenseWrap(TeacherDashboardLayout, true),
+      children: [
+        {
+          index: true,
+          element: SuspenseWrap(TeacherDashboardLanding, false),
+        },
+        {
+          path: "timetable",
+          element: SuspenseWrap(TimeTable, false),
+        },
+        {
+          path: "classes",
+          element: SuspenseWrap(Classes, false),
+        },
+        {
+          path: "attendance",
+          element: SuspenseWrap(Attendance, false),
+        },
+      ],
     },
   ],
 };
