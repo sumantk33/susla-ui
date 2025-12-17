@@ -1,17 +1,27 @@
 import { Button, FieldGroup, LoginLayout, useAppForm } from "@core/ui";
 import { teacherLoginSchema, type TeacherLoginSchemaType } from "./utils";
+import { PAGE_ROUTES } from "@/config/routes";
+import { useNavigate } from "react-router-dom";
 
 const LoginForm = () => {
+  const navigate = useNavigate();
+
   const form = useAppForm({
     defaultValues: {
       email: "",
       password: "",
+      submitError: "",
     } satisfies TeacherLoginSchemaType as TeacherLoginSchemaType,
     validators: {
       onSubmit: teacherLoginSchema,
     },
     onSubmit: async ({ value }) => {
-      console.log("first", value);
+      const { email, password } = value;
+      if (email === "teacher@gmail.com" && password === "password") {
+        navigate(PAGE_ROUTES.TEACHER.DASHBOARD);
+      } else {
+        form.setFieldValue("submitError", "Invalid email or password");
+      }
     },
   });
 
@@ -44,6 +54,9 @@ const LoginForm = () => {
         <Button type="submit" className="mt-4">
           Login
         </Button>
+        <form.AppField name="submitError">
+          {(field) => <field.Error />}
+        </form.AppField>
       </FieldGroup>
     </form>
   );

@@ -31,6 +31,7 @@ export * from "./ui/table";
 export * from "./ui/data-table";
 export * from "./ui/section-header";
 export * from "./ui/scroll-area";
+export * from "./ui/If";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";
@@ -40,6 +41,7 @@ export * from "./ui/navigation-menu/navigation-menu-variants";
 // Logical Components
 export * from "./error";
 export * from "./login";
+export * from "./events-calender";
 
 // Animation components
 export * from "./animation";

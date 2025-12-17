@@ -9,6 +9,11 @@ export const PAGE_ROUTES = {
   // Teachers
   TEACHER: {
     LOGIN: "/teacher/login",
+    DASHBOARD: "/teacher/dashboard",
+    TIMETABLE: "/teacher/dashboard/timetable",
+
+    CLASSES: "/teacher/dashboard/classes",
+    ATTENDANCE: "/teacher/dashboard/attendance",
   },
 
   // Admins

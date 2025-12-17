@@ -23,6 +23,7 @@ import { Link, useLocation } from "react-router-dom";
 interface NavBarItem {
   title: string;
   url: string;
+  icon?: LucideIcon;
 }
 
 interface NavBarContent {
@@ -46,50 +47,59 @@ function SidebarCollapsibleItem({ item }: { item: NavBarItem }) {
 
   return (
     <SidebarMenuSubItem key={item.title}>
-      <SidebarMenuSubButton asChild isActive={pathname === item.url}>
-        <Link to={item.url}>
+      <Link to={item.url}>
+        <SidebarMenuSubButton isActive={pathname === item.url}>
+          {item.icon && <item.icon />}
           <span>{item.title}</span>
-        </Link>
-      </SidebarMenuSubButton>
+        </SidebarMenuSubButton>
+      </Link>
     </SidebarMenuSubItem>
+  );
+}
+
+function SidebarMainItem({ item }: { item: NavBarContent }) {
+  const { pathname } = useLocation();
+
+  if (!Array.isArray(item.items)) {
+    return <SidebarCollapsibleItem item={item} key={item.title} />;
+  }
+
+  return (
+    <Collapsible
+      key={item.title}
+      asChild
+      defaultOpen={isNavBarContentOpen(item.url, pathname)}
+      className="group/collapsible"
+    >
+      <SidebarMenuItem>
+        <CollapsibleTrigger asChild>
+          <SidebarMenuButton tooltip={item.title}>
+            {item.icon && <item.icon />}
+            <Typography.p>{item.title}</Typography.p>
+            <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+          </SidebarMenuButton>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <SidebarMenuSub>
+            {item.items?.map((subItem) => (
+              <SidebarCollapsibleItem item={subItem} key={subItem.title} />
+            ))}
+          </SidebarMenuSub>
+        </CollapsibleContent>
+      </SidebarMenuItem>
+    </Collapsible>
   );
 }
 
 export function SidebarMain(props: SidebarMainProps) {
   const { items, title } = props;
-  const { pathname } = useLocation();
 
   return (
     <SidebarGroup>
       <SidebarGroupLabel>{title}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
-          <Collapsible
-            key={item.title}
-            asChild
-            defaultOpen={isNavBarContentOpen(item.url, pathname)}
-            className="group/collapsible"
-          >
-            <SidebarMenuItem>
-              <CollapsibleTrigger asChild>
-                <SidebarMenuButton tooltip={item.title}>
-                  {item.icon && <item.icon />}
-                  <Typography.p>{item.title}</Typography.p>
-                  <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                </SidebarMenuButton>
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <SidebarMenuSub>
-                  {item.items?.map((subItem) => (
-                    <SidebarCollapsibleItem
-                      item={subItem}
-                      key={subItem.title}
-                    />
-                  ))}
-                </SidebarMenuSub>
-              </CollapsibleContent>
-            </SidebarMenuItem>
-          </Collapsible>
+          <SidebarMainItem item={item} key={item.title} />
         ))}
       </SidebarMenu>
     </SidebarGroup>

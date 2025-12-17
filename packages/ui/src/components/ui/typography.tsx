@@ -134,6 +134,11 @@ function TypographyMuted(props: TypograpyProps) {
   );
 }
 
+function TypographyError(props: TypograpyProps) {
+  const { className, children } = props;
+  return <p className={cn("text-red-500 text-sm", className)}>{children}</p>;
+}
+
 const Typography = {
   h1: TypographyH1,
   h2: TypographyH2,
@@ -148,6 +153,7 @@ const Typography = {
   large: TypographyLarge,
   small: TypographySmall,
   muted: TypographyMuted,
+  error: TypographyError,
 };
 
 export { Typography };
