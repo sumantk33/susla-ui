@@ -11,9 +11,8 @@ export default defineConfig({
     tailwindcss(),
     dts({
       insertTypesEntry: true,
-      rollupTypes: true,
+      rollupTypes: false,
       tsconfigPath: resolve(__dirname, "tsconfig.app.json"),
-      include: [resolve(__dirname, "src")],
       exclude: [
         "**/*.test.ts",
         "**/*.test.tsx",

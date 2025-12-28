@@ -1,5 +1,5 @@
 import { type Column } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ChevronsUpDown, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronsUpDown, Info, Trash2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -10,20 +10,55 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import type { ReactNode } from "react";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
 
 interface DataTableColumnHeaderProps<TData, TValue>
   extends React.HTMLAttributes<HTMLDivElement> {
   column: Column<TData, TValue>;
   title: string;
+  tooltip?: string;
+}
+
+function LabelWrapper({
+  children,
+  tooltip,
+}: {
+  children: ReactNode;
+  tooltip?: string;
+}) {
+  if (!tooltip) {
+    return children;
+  }
+  return (
+    <div className="flex gap-2">
+      {children}
+      <Tooltip>
+        <TooltipTrigger>
+          <Info className="h-3 w-3" />
+        </TooltipTrigger>
+        <TooltipContent>{tooltip}</TooltipContent>
+      </Tooltip>
+    </div>
+  );
 }
 
 export function DataTableColumnHeader<TData, TValue>({
   column,
   title,
   className,
+  tooltip = "",
 }: DataTableColumnHeaderProps<TData, TValue>) {
   if (!column.getCanSort()) {
-    return <div className={cn(className)}>{title}</div>;
+    return (
+      <LabelWrapper tooltip={tooltip}>
+        <div className={cn(className)}>{title}</div>
+      </LabelWrapper>
+    );
   }
 
   return (
@@ -35,7 +70,9 @@ export function DataTableColumnHeader<TData, TValue>({
             size="sm"
             className="data-[state=open]:bg-accent -ml-3 h-8"
           >
-            <span>{title}</span>
+            <LabelWrapper tooltip={tooltip}>
+              <span>{title}</span>
+            </LabelWrapper>
             {column.getIsSorted() === "desc" ? (
               <ArrowDown />
             ) : column.getIsSorted() === "asc" ? (

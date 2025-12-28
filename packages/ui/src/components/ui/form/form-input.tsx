@@ -21,7 +21,7 @@ function InputWrapper({
 }
 
 export function FormInput(props: FormControlProps) {
-  const { placeholder, endAdornment, ...rest } = props;
+  const { placeholder, endAdornment, type, ...rest } = props;
   const field = useFieldContext<string>();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
@@ -36,6 +36,7 @@ export function FormInput(props: FormControlProps) {
           onChange={(e) => field.handleChange(e.target.value)}
           aria-invalid={isInvalid}
           placeholder={placeholder ?? ""}
+          type={type ?? "text"}
         />
       </InputWrapper>
     </FormBase>
