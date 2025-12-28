@@ -48,6 +48,7 @@ const LoginForm = () => {
               label="Enter your password"
               placeholder="******"
               labelClassName="text-muted-foreground"
+              type="password"
             />
           )}
         </form.AppField>

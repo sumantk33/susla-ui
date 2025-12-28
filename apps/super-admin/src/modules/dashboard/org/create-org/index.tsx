@@ -73,7 +73,7 @@ const CreateOrgPage = () => {
                   {(field) => (
                     <field.GroupInput
                       label="Domain name"
-                      inputAddon={<InputGroupText>@susla.com</InputGroupText>}
+                      inputAddon={<InputGroupText>.susla.com</InputGroupText>}
                       isRequired
                       inputAdornment="inline-end"
                     />

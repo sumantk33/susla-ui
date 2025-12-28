@@ -19,6 +19,8 @@ export type TeacherMockType = {
   accNumber: string;
   ifscCode: string;
   branchName: string;
+  classes: string[];
+  assignedHours: number;
 };
 
 export const teachersMock: TeacherMockType[] = [
@@ -43,6 +45,8 @@ export const teachersMock: TeacherMockType[] = [
     accNumber: "123456789012",
     ifscCode: "SBIN0001234",
     branchName: "MG Road Branch",
+    classes: ["9 A", "10 B", "11 A", "12 B"],
+    assignedHours: 45,
   },
   {
     id: "tch002",
@@ -65,6 +69,8 @@ export const teachersMock: TeacherMockType[] = [
     accNumber: "234567890123",
     ifscCode: "HDFC0000456",
     branchName: "Pune FC Road Branch",
+    classes: ["10 A", "11 B", "12 A", "9 B"],
+    assignedHours: 48,
   },
   {
     id: "tch003",
@@ -87,6 +93,8 @@ export const teachersMock: TeacherMockType[] = [
     accNumber: "345678901234",
     ifscCode: "ICIC0000789",
     branchName: "Lajpat Nagar Branch",
+    classes: ["10 A", "10 B", "11 A", "11 B", "12 A"],
+    assignedHours: 40,
   },
   {
     id: "tch004",
@@ -109,5 +117,7 @@ export const teachersMock: TeacherMockType[] = [
     accNumber: "456789012345",
     ifscCode: "SBIN0009876",
     branchName: "Anna Nagar Branch",
+    classes: ["9 A", "9 B", "10 A", "11 B", "12 A", "12 B"],
+    assignedHours: 38,
   },
 ];

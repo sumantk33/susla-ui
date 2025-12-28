@@ -20,6 +20,7 @@ export type FormControlProps = {
   endAdornment?: ReactNode;
   labelClassName?: string;
   inputAdornment?: "inline-start" | "inline-end" | "block-start" | "block-end";
+  type?: React.ComponentProps<"input">["type"];
 };
 
 type FormBaseProps = FormControlProps & {
