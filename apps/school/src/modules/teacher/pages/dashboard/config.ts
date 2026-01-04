@@ -24,6 +24,16 @@ const teacherSidebarConfig = {
       title: "Attendance",
       url: PAGE_ROUTES.TEACHER.ATTENDANCE,
       icon: Calendar,
+      items: [
+        {
+          title: "View Attendance",
+          url: PAGE_ROUTES.TEACHER.ATTENDANCE,
+        },
+        {
+          title: "Add Attendance",
+          url: PAGE_ROUTES.TEACHER.ATTENDANCE_ADD,
+        },
+      ],
     },
   ],
   //       title: "Students",

@@ -21,6 +21,8 @@ import { Users, BookOpen, ExternalLink } from "lucide-react";
 import { allClasses, classesData, studentsMock } from "./mock";
 import { useState } from "react";
 import { columns } from "./columns";
+import { Link } from "react-router-dom";
+import { PAGE_ROUTES } from "@/config/routes";
 
 const DetailContainer = ({
   label,
@@ -63,7 +65,7 @@ const ClassSheet = ({
           </SheetDescription>
         </SheetHeader>
         <div className="flex-1 overflow-y-auto">
-          <div className="grid mb-4 auto-rows-min gap-6 px-4">
+          <div className="grid mb-6 auto-rows-min gap-6 px-4">
             <DetailContainer label="Name" value={chosenClass?.name} />
             <DetailContainer label="Section" value={chosenClass?.section} />
             <DetailContainer label="Subject" value={chosenClass?.subject} />
@@ -73,9 +75,14 @@ const ClassSheet = ({
           <div className="flex flex-col gap-2 px-4">
             <div className="flex items-center justify-between">
               <SheetTitle>Students List</SheetTitle>
-              <Button>
-                Take Attendance
-                <ExternalLink />
+
+              <Button asChild>
+                <Link
+                  to={`${PAGE_ROUTES.TEACHER.ATTENDANCE_ADD}?class=${chosenClass?.gradeLevel}&section=${chosenClass?.section}`}
+                >
+                  Take Attendance
+                  <ExternalLink />
+                </Link>
               </Button>
             </div>
             <DataTable

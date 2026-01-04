@@ -14,6 +14,7 @@ export const PAGE_ROUTES = {
 
     CLASSES: "/teacher/dashboard/classes",
     ATTENDANCE: "/teacher/dashboard/attendance",
+    ATTENDANCE_ADD: "/teacher/dashboard/attendance/add",
   },
 
   // Admins

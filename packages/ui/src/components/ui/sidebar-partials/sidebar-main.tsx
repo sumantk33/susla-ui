@@ -61,7 +61,19 @@ function SidebarMainItem({ item }: { item: NavBarContent }) {
   const { pathname } = useLocation();
 
   if (!Array.isArray(item.items)) {
-    return <SidebarCollapsibleItem item={item} key={item.title} />;
+    return (
+      <SidebarMenuItem key={item.title}>
+        <Link to={item.url}>
+          <SidebarMenuButton
+            tooltip={item.title}
+            isActive={pathname === item.url}
+          >
+            {item.icon && <item.icon />}
+            <Typography.p>{item.title}</Typography.p>
+          </SidebarMenuButton>
+        </Link>
+      </SidebarMenuItem>
+    );
   }
 
   return (
