@@ -21,23 +21,27 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 // import { Input } from "../input";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableViewOptions } from "./data-table-view-options";
 import type { DataTableProps } from "@/types/data-table-types";
 import { DataTableSettings } from "./data-table-settings";
 import { DataTableFilters } from "./data-table-filters";
+import { If } from "../If";
 
 export function DataTable<TData, TValue>({
   columns,
   data,
   pagination,
+  selectAllByDefault = false,
+  disableTableSettings = false,
+  disableViewOptions = false,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
-  const [rowSelection, setRowSelection] = useState({});
+  const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({});
 
   const table = useReactTable({
     data,
@@ -78,10 +82,18 @@ export function DataTable<TData, TValue>({
     },
   });
 
+  useEffect(() => {
+    if (selectAllByDefault) {
+      table.toggleAllRowsSelected(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectAllByDefault, data.length]);
+
   return (
     <div>
       <div className="flex items-center justify-between py-4">
         <DataTableFilters table={table} />
+
         {/* <Input
           placeholder="Filter emails..."
           value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
@@ -91,8 +103,12 @@ export function DataTable<TData, TValue>({
           className="max-w-sm"
         /> */}
         <div className="flex items-center gap-2">
-          <DataTableViewOptions table={table} />
-          <DataTableSettings table={table} />
+          <If test={!disableViewOptions}>
+            <DataTableViewOptions table={table} />
+          </If>
+          <If test={!disableTableSettings}>
+            <DataTableSettings table={table} />
+          </If>
         </div>
       </div>
       <div className="overflow-hidden rounded-md border">

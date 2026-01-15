@@ -129,8 +129,11 @@ export const classesData = [
   },
 ];
 
-export const allClasses = classesData.flatMap(
-  (gradeGroup) => gradeGroup.classes
+export const allClasses = classesData.flatMap((gradeGroup) =>
+  gradeGroup.classes.map((classItem) => ({
+    ...classItem,
+    gradeLevel: gradeGroup.gradeLevel,
+  }))
 );
 
 export type StudentMockType = {

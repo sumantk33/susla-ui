@@ -11,8 +11,12 @@ const TeacherDashboardLanding = lazy(() => import("./pages/dashboard/landing"));
 
 const TimeTable = lazy(() => import("./pages/dashboard/timetable"));
 const Classes = lazy(() => import("./pages/dashboard/my-classes/classes"));
+
 const Attendance = lazy(
   () => import("./pages/dashboard/my-classes/attendance")
+);
+const AddAttendance = lazy(
+  () => import("./pages/dashboard/my-classes/attendance/add-attendance")
 );
 
 const teachersRouter = {
@@ -46,6 +50,10 @@ const teachersRouter = {
         {
           path: "attendance",
           element: SuspenseWrap(Attendance, false),
+        },
+        {
+          path: "attendance/add",
+          element: SuspenseWrap(AddAttendance, false),
         },
       ],
     },

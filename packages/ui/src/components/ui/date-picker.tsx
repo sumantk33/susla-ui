@@ -1,5 +1,6 @@
 import * as React from "react";
 import { ChevronDownIcon } from "lucide-react";
+import { format } from "date-fns";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -27,7 +28,7 @@ export function DatePicker(props: DatePickerProps) {
           id={id}
           className="w-48 justify-between font-normal"
         >
-          {date ? date.toLocaleDateString() : "Select date"}
+          {date ? format(date, "dd-MM-yyyy") : "Select date"}
           <ChevronDownIcon />
         </Button>
       </PopoverTrigger>
