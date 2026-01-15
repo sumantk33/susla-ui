@@ -1,5 +1,4 @@
 import {
-  Button,
   CookieUtils,
   FieldGroup,
   If,
@@ -9,6 +8,7 @@ import {
   useAppForm,
   useAPIContext,
   STATIC,
+  LoadingButton,
 } from "@core/ui";
 import { adminLoginSchema, type AdminLoginSchemaType } from "./utils";
 import { API_ROUTES } from "@/config/api-routes";
@@ -101,9 +101,9 @@ const LoginForm = () => {
             />
           )}
         </form.AppField>
-        <Button type="submit" className="mt-4" disabled={loading}>
+        <LoadingButton type="submit" className="mt-4" loading={loading}>
           Login
-        </Button>
+        </LoadingButton>
         <If test={!!error}>
           <Typography.error className="mt-2 mx-auto">{error}</Typography.error>
         </If>

@@ -14,6 +14,7 @@ import {
   useAppForm,
   useBreadCrumbs,
   toast,
+  LoadingButton,
 } from "@core/ui";
 import { useEffect } from "react";
 import { classOnboardSchema, type ClassOnboardSchemaType } from "./utils";
@@ -128,9 +129,9 @@ const CreateClasses = () => {
               </FieldGroup>
             </FieldGroup>
             <Field orientation="horizontal">
-              <Button type="submit" disabled={loading}>
+              <LoadingButton type="submit" loading={loading}>
                 Submit
-              </Button>
+              </LoadingButton>
               <Button variant="outline" type="button" disabled={loading}>
                 Cancel
               </Button>

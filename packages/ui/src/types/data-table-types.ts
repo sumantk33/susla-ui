@@ -15,6 +15,8 @@ interface DataTableProps<TData, TValue> {
   selectAllByDefault?: boolean;
   disableViewOptions?: boolean;
   disableTableSettings?: boolean;
+  loading?: boolean;
+  error?: string;
 }
 
 export type { ColumnDef, DataTableProps, PaginationProps };

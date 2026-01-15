@@ -4,11 +4,17 @@ import { type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./button-variants";
+import { Spinner } from "../spinner";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "danger";
-  size?: "sm" | "md" | "lg";
+  variant?: VariantProps<typeof buttonVariants>["variant"];
+  size?: VariantProps<typeof buttonVariants>["size"];
+}
+
+interface LoadingButtonProps extends ButtonProps {
+  loading: boolean;
+  children: React.ReactNode;
 }
 
 function Button({
@@ -32,4 +38,16 @@ function Button({
   );
 }
 
-export { Button };
+function LoadingButton(props: LoadingButtonProps) {
+  const { loading, children, ...rest } = props;
+  const disabled = loading || rest.disabled;
+
+  return (
+    <Button {...rest} disabled={disabled}>
+      {loading && <Spinner />}
+      {children}
+    </Button>
+  );
+}
+
+export { Button, LoadingButton };

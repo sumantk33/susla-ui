@@ -27,7 +27,7 @@ interface ApiOptions<T> {
 type UseApiProps = {
   url: string;
   method?: HttpMethod;
-  isLoadingOnMount?: boolean;
+  loadOnMount?: boolean;
   disableForceLogout?: boolean;
 };
 
@@ -62,12 +62,12 @@ interface ErrorResponseData {
  */
 const useApi = <TResponse, TRequest = undefined>({
   url,
-  isLoadingOnMount = false,
+  loadOnMount = false,
   method = REQ_TYPES.GET,
   disableForceLogout = false,
 }: UseApiProps) => {
   const [data, setData] = useState<TResponse | null>(null);
-  const [loading, setLoading] = useState<boolean>(isLoadingOnMount);
+  const [loading, setLoading] = useState<boolean>(loadOnMount);
   const [error, setError] = useState<string>("");
 
   const { redirectPath: baseRedirectPath, tokenKey } = useAPIContext();

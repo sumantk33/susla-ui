@@ -20,8 +20,14 @@ const ViewClasses = () => {
 
   const { url } = API_ROUTES.ADMIN.CLASSES.GET_CLASSES;
 
-  const { apiCall: getClasses, data: _classes } = useApi<ClassType[]>({
+  const {
+    apiCall: getClasses,
+    data: _classes,
+    loading: getClassesLoading,
+    error: getClassesError,
+  } = useApi<ClassType[]>({
     url: url(),
+    loadOnMount: true,
   });
 
   const classes = filterActiveClasses(_classes);
@@ -56,6 +62,8 @@ const ViewClasses = () => {
           columns={classesColumns}
           data={classes}
           pagination={pagination}
+          loading={getClassesLoading}
+          error={getClassesError}
         />
       </div>
     </Card>
