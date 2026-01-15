@@ -1,9 +1,9 @@
 import { STATIC } from "@/constants";
 import axios, { AxiosError } from "axios";
-import { useCallback, useContext, useState } from "react";
+import { useCallback, useState } from "react";
 import { apiCache, generateApiCacheKey } from "@/lib/cache-utils";
 import { CookieUtils, getToken } from "@/lib/cookie-utils";
-import { APIContext } from "@/context/api-context";
+import { useAPIContext } from "./use-api-context";
 
 export const REQ_TYPES = {
   GET: "get",
@@ -11,6 +11,9 @@ export const REQ_TYPES = {
   PUT: "put",
   DELETE: "delete",
 } as const;
+
+// const BASE_URL = "http://18.61.83.203";
+const BASE_URL = "";
 
 type HttpMethod = (typeof REQ_TYPES)[keyof typeof REQ_TYPES];
 
@@ -42,16 +45,6 @@ interface ErrorResponseData {
   // eslint-disable-next-line
   [key: string]: any;
 }
-
-const useAPIContext = () => {
-  const apiContext = useContext(APIContext);
-
-  if (apiContext === undefined) {
-    throw new Error("useAPIContext must be used within an apiContextProvider");
-  }
-
-  return apiContext;
-};
 
 /**
  * Custom hook for making API requests.
@@ -109,7 +102,7 @@ const useApi = <TResponse, TRequest = undefined>({
               ...(options ? options.headers : {}),
             },
             data: options?.body ?? {},
-            baseURL: "lol.com", // Todo: Need to update this
+            baseURL: BASE_URL,
           });
 
           apiData = response.data as TResponse;
@@ -174,4 +167,4 @@ const useApi = <TResponse, TRequest = undefined>({
   return { data, loading, error, apiCall };
 };
 
-export default useApi;
+export { useApi };

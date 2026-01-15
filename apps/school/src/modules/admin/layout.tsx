@@ -4,7 +4,7 @@ import { Outlet } from "react-router-dom";
 
 export const AdminBaseLayout = () => {
   return (
-    <APIProvider redirectPath={PAGE_ROUTES.ADMIN.LOGIN} tokenKey="token">
+    <APIProvider redirectPath={PAGE_ROUTES.ADMIN.LOGIN} tokenKey="admin_token">
       <title>Admin | Susla</title>
       <meta name="author" content="Susla" />
       <meta name="keywords" content={"Susla, Admin's Dashboard"} />
