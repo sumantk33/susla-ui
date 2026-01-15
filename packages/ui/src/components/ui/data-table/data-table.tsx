@@ -129,6 +129,7 @@ export function DataTable<TData, TValue>({
       </div>
       <div className="overflow-hidden rounded-md border">
         <Table>
+          {/* Table Columns */}
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -147,7 +148,10 @@ export function DataTable<TData, TValue>({
               </TableRow>
             ))}
           </TableHeader>
+
+          {/* Table Body */}
           <TableBody>
+            {/* Loading Skeleton */}
             <If test={loading}>
               {Array.from({ length: pagination.pageSize }).map((_, index) => (
                 <TableRow key={index}>
@@ -159,6 +163,8 @@ export function DataTable<TData, TValue>({
                 </TableRow>
               ))}
             </If>
+
+            {/* Error State */}
             <If test={!!error && !loading}>
               <TableRow>
                 <TableCell
@@ -169,6 +175,8 @@ export function DataTable<TData, TValue>({
                 </TableCell>
               </TableRow>
             </If>
+
+            {/* Table Rows */}
             <If test={!isDataEmtpty}>
               {table.getRowModel().rows.map((row) => (
                 <TableRow
@@ -186,6 +194,8 @@ export function DataTable<TData, TValue>({
                 </TableRow>
               ))}
             </If>
+
+            {/* Empty State */}
             <If test={isDataEmtpty && !loading && !error}>
               <TableRow>
                 <TableCell
