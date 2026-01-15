@@ -25,6 +25,9 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { useAPIContext } from "@/hooks";
+import { CookieUtils } from "@/lib";
+import { useNavigate } from "react-router-dom";
 
 export function SidebarUser({
   user,
@@ -36,6 +39,13 @@ export function SidebarUser({
   };
 }) {
   const { isMobile } = useSidebar();
+  const { tokenKey, redirectPath } = useAPIContext();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    CookieUtils.deleteCookie(tokenKey);
+    navigate(redirectPath);
+  };
 
   return (
     <SidebarMenu>
@@ -104,7 +114,7 @@ export function SidebarUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleLogout}>
               <LogOut />
               Log out
             </DropdownMenuItem>

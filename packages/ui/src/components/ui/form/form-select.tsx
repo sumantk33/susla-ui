@@ -2,11 +2,13 @@ import { type ReactNode } from "react";
 import { Select, SelectContent, SelectTrigger, SelectValue } from "../select";
 import { useFieldContext } from "@/hooks";
 import { FormBase, type FormControlProps } from "./form-base";
+import { cn } from "@/lib";
 
 export function FormSelect({
   children,
+  className,
   ...props
-}: FormControlProps & { children: ReactNode }) {
+}: FormControlProps & { children: ReactNode; className?: string }) {
   const field = useFieldContext<string>();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
@@ -20,6 +22,7 @@ export function FormSelect({
           aria-invalid={isInvalid}
           id={field.name}
           onBlur={field.handleBlur}
+          className={cn(className)}
         >
           <SelectValue />
         </SelectTrigger>

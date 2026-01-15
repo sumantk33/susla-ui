@@ -168,7 +168,11 @@ const StudentsCreate = () => {
                   </form.AppField>
                   <form.AppField name="gender">
                     {(field) => (
-                      <field.Select label="Gender" isRequired>
+                      <field.Select
+                        label="Gender"
+                        isRequired
+                        className="w-full"
+                      >
                         {GENDER_ENUMS.map((gender) => (
                           <SelectItem key={gender} value={gender}>
                             {gender}
@@ -226,6 +230,7 @@ const StudentsCreate = () => {
                         label="Class"
                         isRequired
                         description="Section assignment will be done later"
+                        className="w-full"
                       >
                         {CLASS_ENUMS.map((_class) => (
                           <SelectItem key={_class} value={_class}>
@@ -238,7 +243,11 @@ const StudentsCreate = () => {
 
                   <form.AppField name="bloodGroup">
                     {(field) => (
-                      <field.Select label="Blood Group" isRequired>
+                      <field.Select
+                        label="Blood Group"
+                        isRequired
+                        className="w-full"
+                      >
                         {BLOOD_GROUP_ENUMS.map((group) => (
                           <SelectItem key={group} value={group}>
                             {group}
@@ -362,7 +371,10 @@ const StudentsCreate = () => {
                 <DoubleFields>
                   <form.AppField name="fatherOccupation">
                     {(field) => (
-                      <field.Select label="Father's Occupation">
+                      <field.Select
+                        label="Father's Occupation"
+                        className="w-full"
+                      >
                         {PARENT_OCCUPATION_ENUMS.map((occupation) => (
                           <SelectItem
                             key={`father_${occupation}`}
@@ -437,7 +449,10 @@ const StudentsCreate = () => {
                 <DoubleFields>
                   <form.AppField name="motherOccupation">
                     {(field) => (
-                      <field.Select label="Mother's Occupation">
+                      <field.Select
+                        label="Mother's Occupation"
+                        className="w-full"
+                      >
                         {PARENT_OCCUPATION_ENUMS.map((occupation) => (
                           <SelectItem
                             key={`mother_${occupation}`}

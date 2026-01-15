@@ -14,6 +14,7 @@ import { adminLoginSchema, type AdminLoginSchemaType } from "./utils";
 import { API_ROUTES } from "@/config/api-routes";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { PAGE_ROUTES } from "@/config/routes";
+import { useDashboard } from "@/hooks/use-dashboard";
 
 type LoginPayloadProps = {
   email: string;
@@ -30,6 +31,8 @@ const LoginForm = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { disableForceLogout, method, url } = API_ROUTES.AUTH.ADMIN_LOGIN;
+
+  const { orgName } = useDashboard();
 
   const {
     apiCall: login,
@@ -59,7 +62,7 @@ const LoginForm = () => {
       const payload = {
         email: value.email,
         password: value.password,
-        org_name: "cpps", // TODO: make org ame dynamic
+        org_name: orgName,
       };
       const { apiData, apiError } = await login({
         body: payload,
