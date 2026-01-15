@@ -1,4 +1,5 @@
 export { cn } from "./utils";
+export { toast } from "sonner";
 
 // Zod utils
 export * from "./zod-utils";

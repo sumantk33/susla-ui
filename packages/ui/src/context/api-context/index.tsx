@@ -1,16 +1,16 @@
 import { COOKIE_KEYS } from "@/constants";
 import { createContext, type ReactNode } from "react";
 
-interface ApiContext {
+interface ApiContextProps {
   redirectPath: string;
   tokenKey: string;
 }
 
-interface ApiContextPropsType extends ApiContext {
+interface ApiContextPropsType extends ApiContextProps {
   children: ReactNode;
 }
 
-const APIContext = createContext<ApiContext>({
+const APIContext = createContext<ApiContextProps>({
   redirectPath: "/login",
   tokenKey: COOKIE_KEYS.TOKEN,
 });

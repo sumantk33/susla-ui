@@ -7,26 +7,57 @@ import {
   FieldGroup,
   FieldLegend,
   FieldSet,
+  If,
   SelectItem,
+  Typography,
+  useApi,
   useAppForm,
   useBreadCrumbs,
+  toast,
+  LoadingButton,
 } from "@core/ui";
 import { useEffect } from "react";
 import { classOnboardSchema, type ClassOnboardSchemaType } from "./utils";
 import { CLASS_ENUMS, SECTION_ENUMS } from "../../utils";
+import { API_ROUTES } from "@/config/api-routes";
+
+type CreateClassPayloadProps = {
+  name: string;
+  division: string;
+};
 
 const CreateClasses = () => {
   const { updateCrumbs } = useBreadCrumbs();
 
+  const { method, url } = API_ROUTES.ADMIN.CLASSES.CREATE_CLASS;
+  const {
+    apiCall: createClass,
+    loading,
+    error,
+  } = useApi<undefined, CreateClassPayloadProps>({
+    url: url(),
+    method: method,
+  });
+
   const form = useAppForm({
     defaultValues: {
-      class: "",
-      section: "",
+      name: "",
+      division: "",
       inchargeTeacher: "",
     } satisfies ClassOnboardSchemaType as ClassOnboardSchemaType,
     validators: { onSubmit: classOnboardSchema },
     onSubmit: async ({ value }) => {
-      console.log("first", value);
+      const payload = {
+        name: value.name,
+        division: value.division,
+      };
+
+      const { apiError } = await createClass({
+        body: payload,
+      });
+      if (!apiError) {
+        toast.success("Class created successfully");
+      }
     },
   });
 
@@ -59,28 +90,34 @@ const CreateClasses = () => {
             </FieldDescription>
             <FieldGroup className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <FieldGroup>
-                <form.AppField name="class">
-                  {(field) => (
-                    <field.Select label="Class" isRequired>
-                      {CLASS_ENUMS.map((_class) => (
-                        <SelectItem key={_class} value={_class}>
-                          {_class}
-                        </SelectItem>
-                      ))}
-                    </field.Select>
-                  )}
-                </form.AppField>
-                <form.AppField name="section">
-                  {(field) => (
-                    <field.Select label="Section" isRequired>
-                      {SECTION_ENUMS.map((_class) => (
-                        <SelectItem key={_class} value={_class}>
-                          {_class}
-                        </SelectItem>
-                      ))}
-                    </field.Select>
-                  )}
-                </form.AppField>
+                <div className="flex items-center gap-4">
+                  <form.AppField name="name">
+                    {(field) => (
+                      <field.Select label="Class" isRequired className="w-full">
+                        {CLASS_ENUMS.map((_class) => (
+                          <SelectItem key={_class} value={_class}>
+                            {_class}
+                          </SelectItem>
+                        ))}
+                      </field.Select>
+                    )}
+                  </form.AppField>
+                  <form.AppField name="division">
+                    {(field) => (
+                      <field.Select
+                        label="Section"
+                        isRequired
+                        className="w-full"
+                      >
+                        {SECTION_ENUMS.map((_class) => (
+                          <SelectItem key={_class} value={_class}>
+                            {_class}
+                          </SelectItem>
+                        ))}
+                      </field.Select>
+                    )}
+                  </form.AppField>
+                </div>
                 <form.AppField name="inchargeTeacher">
                   {(field) => (
                     <field.Input
@@ -92,13 +129,18 @@ const CreateClasses = () => {
               </FieldGroup>
             </FieldGroup>
             <Field orientation="horizontal">
-              <Button type="submit">Submit</Button>
-              <Button variant="outline" type="button">
+              <LoadingButton type="submit" loading={loading}>
+                Submit
+              </LoadingButton>
+              <Button variant="outline" type="button" disabled={loading}>
                 Cancel
               </Button>
             </Field>
           </FieldSet>
         </FieldGroup>
+        <If test={!!error}>
+          <Typography.error className="mt-2">{error}</Typography.error>
+        </If>
       </form>
     </Card>
   );

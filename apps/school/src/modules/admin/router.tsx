@@ -5,7 +5,7 @@ import { redirect } from "react-router-dom";
 import { AdminBaseLayout } from "./layout";
 
 const LoginPage = lazy(() => import("./pages/login"));
-const DashboardLayout = lazy(() => import("./pages/dashboard/layout"));
+const DashboardLayoutWithAuth = lazy(() => import("./pages/dashboard"));
 
 const StudentsView = lazy(
   () => import("./pages/dashboard/students/view-students")
@@ -44,7 +44,7 @@ const adminsRouter = {
     },
     {
       path: "dashboard",
-      element: SuspenseWrap(DashboardLayout, true),
+      element: SuspenseWrap(DashboardLayoutWithAuth, true),
       children: [
         {
           index: true,

@@ -29,6 +29,17 @@ import type { DataTableProps } from "@/types/data-table-types";
 import { DataTableSettings } from "./data-table-settings";
 import { DataTableFilters } from "./data-table-filters";
 import { If } from "../If";
+import { Skeleton } from "../skeleton";
+import { cn } from "@/lib";
+import { Typography } from "../typography";
+
+function getSkeletonClassName(index: number) {
+  return cn("h-2", {
+    "w-1/3": index % 3 === 1,
+    "w-1/2": index % 3 === 2,
+    "w-full": index % 3 === 0,
+  });
+}
 
 export function DataTable<TData, TValue>({
   columns,
@@ -37,6 +48,8 @@ export function DataTable<TData, TValue>({
   selectAllByDefault = false,
   disableTableSettings = false,
   disableViewOptions = false,
+  loading = false,
+  error = "",
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -89,6 +102,9 @@ export function DataTable<TData, TValue>({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectAllByDefault, data.length]);
 
+  const isDataEmtpty =
+    table.getRowModel().rows?.length === 0 && data.length === 0;
+
   return (
     <div>
       <div className="flex items-center justify-between py-4">
@@ -132,8 +148,29 @@ export function DataTable<TData, TValue>({
             ))}
           </TableHeader>
           <TableBody>
-            {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row) => (
+            <If test={loading}>
+              {Array.from({ length: pagination.pageSize }).map((_, index) => (
+                <TableRow key={index}>
+                  {columns.map((column) => (
+                    <TableCell key={`${column.id}-${index}`} className="h-12">
+                      <Skeleton className={getSkeletonClassName(index + 1)} />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </If>
+            <If test={!!error && !loading}>
+              <TableRow>
+                <TableCell
+                  colSpan={columns.length}
+                  className="h-24 text-center"
+                >
+                  <Typography.error>{error}</Typography.error>
+                </TableCell>
+              </TableRow>
+            </If>
+            <If test={!isDataEmtpty}>
+              {table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
@@ -147,17 +184,18 @@ export function DataTable<TData, TValue>({
                     </TableCell>
                   ))}
                 </TableRow>
-              ))
-            ) : (
+              ))}
+            </If>
+            <If test={isDataEmtpty && !loading && !error}>
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  <Typography.small>No results.</Typography.small>
                 </TableCell>
               </TableRow>
-            )}
+            </If>
           </TableBody>
         </Table>
       </div>

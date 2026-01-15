@@ -32,5 +32,14 @@ export default defineConfig(() => {
         "@": path.resolve(__dirname, "./src"),
       },
     },
+    server: {
+      proxy: {
+        "/api": {
+          target: "http://18.61.83.203",
+          changeOrigin: true,
+          secure: false,
+        },
+      },
+    },
   };
 });

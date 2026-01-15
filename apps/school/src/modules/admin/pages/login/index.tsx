@@ -1,7 +1,55 @@
-import { Button, FieldGroup, LoginLayout, useAppForm } from "@core/ui";
+import {
+  CookieUtils,
+  FieldGroup,
+  If,
+  LoginLayout,
+  Typography,
+  useApi,
+  useAppForm,
+  useAPIContext,
+  STATIC,
+  LoadingButton,
+} from "@core/ui";
 import { adminLoginSchema, type AdminLoginSchemaType } from "./utils";
+import { API_ROUTES } from "@/config/api-routes";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { PAGE_ROUTES } from "@/config/routes";
+import { useDashboard } from "@/hooks/use-dashboard";
+
+type LoginPayloadProps = {
+  email: string;
+  password: string;
+  org_name: string;
+};
+
+type LoginResponseProps = {
+  access_token?: string;
+  message?: string;
+};
 
 const LoginForm = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { disableForceLogout, method, url } = API_ROUTES.AUTH.ADMIN_LOGIN;
+
+  const { orgName } = useDashboard();
+
+  const {
+    apiCall: login,
+    loading,
+    error,
+  } = useApi<LoginResponseProps, LoginPayloadProps>({
+    url: url(),
+    method: method,
+    disableForceLogout: disableForceLogout,
+  });
+
+  const { tokenKey } = useAPIContext();
+
+  const redirectRoute = decodeURIComponent(
+    searchParams.get(STATIC.REDIRECT_KEY) ?? ""
+  );
+
   const form = useAppForm({
     defaultValues: {
       email: "",
@@ -11,9 +59,21 @@ const LoginForm = () => {
       onSubmit: adminLoginSchema,
     },
     onSubmit: async ({ value }) => {
-      console.log("first", value);
+      const payload = {
+        email: value.email,
+        password: value.password,
+        org_name: orgName,
+      };
+      const { apiData, apiError } = await login({
+        body: payload,
+      });
+      if (apiError) return;
+
+      CookieUtils.setCookie(tokenKey, apiData?.access_token as string);
+      navigate(redirectRoute || PAGE_ROUTES.ADMIN.DASHBOARD);
     },
   });
+
   return (
     <form
       onSubmit={(e) => {
@@ -41,9 +101,12 @@ const LoginForm = () => {
             />
           )}
         </form.AppField>
-        <Button type="submit" className="mt-4">
+        <LoadingButton type="submit" className="mt-4" loading={loading}>
           Login
-        </Button>
+        </LoadingButton>
+        <If test={!!error}>
+          <Typography.error className="mt-2 mx-auto">{error}</Typography.error>
+        </If>
       </FieldGroup>
     </form>
   );

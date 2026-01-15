@@ -9,6 +9,7 @@ export * from "./layouts";
 
 // Export HOC
 export * from "./HOC";
+export { withAuth } from "./HOC/with-auth";
 
 // Export Assets
 export * from "./assets";
