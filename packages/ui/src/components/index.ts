@@ -42,6 +42,7 @@ export * from "./ui/navigation-menu/navigation-menu-variants";
 export * from "./error";
 export * from "./login";
 export * from "./events-calender";
+export * from "./calendar";
 
 // Animation components
 export * from "./animation";
