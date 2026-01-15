@@ -1,6 +1,7 @@
 import {
   Card,
   DataTable,
+  If,
   SectionDescription,
   SectionHeader,
   SectionTitle,
@@ -9,14 +10,18 @@ import {
   usePaginationParams,
 } from "@core/ui";
 import { classesColumns, type ClassType } from "./columns";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { PAGE_ROUTES } from "@/config/routes";
 import { API_ROUTES } from "@/config/api-routes";
 import { filterActiveClasses } from "./utils";
+import { ClassSheet } from "./update-classes";
 
 const ViewClasses = () => {
   const { updateCrumbs } = useBreadCrumbs();
   const pagination = usePaginationParams(3); // TODO: Need to update the total pages
+
+  const [selectedClass, setSelectedClass] = useState<ClassType | null>(null);
+  const [open, setOpen] = useState<boolean>(false);
 
   const { url } = API_ROUTES.ADMIN.CLASSES.GET_CLASSES;
 
@@ -31,6 +36,11 @@ const ViewClasses = () => {
   });
 
   const classes = filterActiveClasses(_classes);
+
+  const handleRowAction = (class_id: string) => {
+    setSelectedClass(classes.find((cls) => cls.class_id === class_id) || null);
+    setOpen(true);
+  };
 
   useEffect(() => {
     updateCrumbs([
@@ -50,23 +60,34 @@ const ViewClasses = () => {
   }, [getClasses]);
 
   return (
-    <Card>
-      <SectionHeader>
-        <SectionTitle>Classes List</SectionTitle>
-        <SectionDescription>
-          All the classes in your institution are listed here
-        </SectionDescription>
-      </SectionHeader>
-      <div className="mt-4">
-        <DataTable
-          columns={classesColumns}
-          data={classes}
-          pagination={pagination}
-          loading={getClassesLoading}
-          error={getClassesError}
+    <>
+      <Card>
+        <SectionHeader>
+          <SectionTitle>Classes List</SectionTitle>
+          <SectionDescription>
+            All the classes in your institution are listed here
+          </SectionDescription>
+        </SectionHeader>
+        <div className="mt-4">
+          <DataTable
+            columns={classesColumns(handleRowAction)}
+            data={classes}
+            pagination={pagination}
+            loading={getClassesLoading}
+            error={getClassesError}
+          />
+        </div>
+      </Card>
+
+      <If test={open}>
+        <ClassSheet
+          selectedClass={selectedClass}
+          open={open}
+          onOpenChange={setOpen}
+          onSuccess={() => getClasses()}
         />
-      </div>
-    </Card>
+      </If>
+    </>
   );
 };
 

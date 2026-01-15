@@ -24,6 +24,10 @@ export const API_ROUTES = {
         url: () => "/api/classes",
         method: REQ_TYPES.POST,
       },
+      UPDATE_CLASS: {
+        url: (id: string) => `/api/classes/${id}`,
+        method: REQ_TYPES.PUT,
+      },
     },
   },
 };
