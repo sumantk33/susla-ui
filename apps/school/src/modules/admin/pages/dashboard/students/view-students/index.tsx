@@ -7,14 +7,22 @@ import {
   usePaginationParams,
   SectionTitle,
   SectionDescription,
+  useApi,
 } from "@core/ui";
 import { useEffect } from "react";
 import { studentsMock } from "./mock";
 import { columns } from "./columns";
+import { API_ROUTES } from "@/config/api-routes";
 
 const ViewStudents = () => {
   const { updateCrumbs } = useBreadCrumbs();
   const pagination = usePaginationParams(3); // TODO: Need to update the total pages
+
+  const { apiCall: getStudents, data } = useApi({
+    url: API_ROUTES.ADMIN.STUDENTS.GET_STUDENTS.url(),
+  });
+
+  console.log("first", data);
 
   useEffect(() => {
     updateCrumbs([
@@ -28,6 +36,10 @@ const ViewStudents = () => {
       },
     ]);
   }, [updateCrumbs]);
+
+  useEffect(() => {
+    getStudents();
+  }, [getStudents]);
 
   return (
     <Card>

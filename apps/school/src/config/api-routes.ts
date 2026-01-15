@@ -8,4 +8,22 @@ export const API_ROUTES = {
       disableForceLogout: true,
     },
   },
+  ADMIN: {
+    STUDENTS: {
+      GET_STUDENTS: {
+        method: REQ_TYPES.GET,
+        url: () => "/api/students",
+      },
+    },
+    CLASSES: {
+      GET_CLASSES: {
+        url: () => "/api/classes",
+        method: REQ_TYPES.GET,
+      },
+      CREATE_CLASS: {
+        url: () => "/api/classes",
+        method: REQ_TYPES.POST,
+      },
+    },
+  },
 };

@@ -1,9 +1,15 @@
 import { Checkbox, type ColumnDef, DataTableColumnHeader } from "@core/ui";
-import type { ClassMockType } from "./mock";
 
-export const classesColumns: ColumnDef<ClassMockType>[] = [
+export interface ClassType {
+  name: string;
+  division: string;
+  inchargeTeacher?: string;
+  is_active: boolean;
+}
+
+export const classesColumns: ColumnDef<ClassType>[] = [
   {
-    accessorKey: "class",
+    accessorKey: "name",
     header: ({ table }) => {
       return (
         <div className="flex gap-4 items-center">
@@ -29,7 +35,7 @@ export const classesColumns: ColumnDef<ClassMockType>[] = [
             onCheckedChange={(value) => row.toggleSelected(!!value)}
             aria-label="Select row"
           />
-          {row.renderValue("class")}
+          {row.renderValue("name")}
         </div>
       );
     },
@@ -38,9 +44,9 @@ export const classesColumns: ColumnDef<ClassMockType>[] = [
     },
   },
   {
-    accessorKey: "section",
+    accessorKey: "division",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Section" />
+      <DataTableColumnHeader column={column} title="Division" />
     ),
   },
   {
