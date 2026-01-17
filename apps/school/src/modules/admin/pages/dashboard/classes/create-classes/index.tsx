@@ -20,8 +20,8 @@ import { useEffect } from "react";
 import { classOnboardSchema, type ClassOnboardSchemaType } from "./utils";
 import { CLASS_ENUMS, SECTION_ENUMS } from "../../utils";
 import { API_ROUTES } from "@/config/api-routes";
-import { Link } from "react-router-dom";
 import { ArrowLeftIcon } from "lucide-react";
+import LinkButton from "@/components/link-buttons";
 
 type CreateClassPayloadProps = {
   name: string;
@@ -48,19 +48,18 @@ const CreateClasses = () => {
       inchargeTeacher: "",
     } satisfies ClassOnboardSchemaType as ClassOnboardSchemaType,
     validators: { onSubmit: classOnboardSchema },
-    onSubmit: async ({ value }) => {
+    onSubmit: async ({ value, formApi }) => {
       const payload = {
         name: value.name,
         division: value.division,
       };
 
-      const everything = await createClass({
+      const { apiError } = await createClass({
         body: payload,
       });
-      console.log("first", everything);
-      const { apiError } = everything;
       if (!apiError) {
         toast.success("Class created successfully");
+        formApi.reset();
       }
     },
   });
@@ -80,12 +79,12 @@ const CreateClasses = () => {
 
   return (
     <>
-      <Button variant="link" className="mb-2" asChild>
-        <Link to={PAGE_ROUTES.ADMIN.CLASSES}>
-          <ArrowLeftIcon />
-          Back to Classes
-        </Link>
-      </Button>
+      <LinkButton
+        to={PAGE_ROUTES.ADMIN.CLASSES}
+        icon={<ArrowLeftIcon />}
+        label="Back to Classes"
+        className="mb-2"
+      />
 
       <Card>
         <form

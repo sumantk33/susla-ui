@@ -62,7 +62,7 @@ export const ClassSheet = ({
       inchargeTeacher: selectedClass?.inchargeTeacher ?? "",
     } satisfies ClassUpdateSchemaType as ClassUpdateSchemaType,
     validators: { onSubmit: classUpdateSchema },
-    onSubmit: async ({ value }) => {
+    onSubmit: async ({ value, formApi }) => {
       const { apiError } = await updateClass({
         body: value,
       });
@@ -70,6 +70,7 @@ export const ClassSheet = ({
         toast.success("Class updated successfully");
         onSuccess();
         onOpenChange(false);
+        formApi.reset();
       }
     },
   });

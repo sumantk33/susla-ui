@@ -37,5 +37,33 @@ export const API_ROUTES = {
         method: REQ_TYPES.DELETE,
       },
     },
+    ACADEMIC_YEAR: {
+      GET_ACADEMIC_YEARS: {
+        url: () => "/api/academic-years",
+        method: REQ_TYPES.GET,
+      },
+      CREATE_ACADEMIC_YEAR: {
+        url: () => "/api/academic-years",
+        method: REQ_TYPES.POST,
+      },
+      MAKE_ACADEMIC_YEAR_ACTIVE: {
+        url: (id: string) => `/api/academic-years/${id}/activate`,
+        method: REQ_TYPES.POST,
+      },
+    },
+    CORE_SUBJECTS: {
+      VIEW_CORE_SUBJECTS: {
+        url: () => "/api/core-subjects",
+        method: REQ_TYPES.GET,
+      },
+      CREATE_CORE_SUBJECT: {
+        url: () => "/api/core-subjects",
+        method: REQ_TYPES.POST,
+      },
+      UPDATE_CORE_SUBJECT: {
+        url: (id: string) => `/api/core-subjects/${id}`,
+        method: REQ_TYPES.PUT,
+      },
+    },
   },
 };

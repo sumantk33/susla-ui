@@ -8,14 +8,13 @@ import {
   SectionTitle,
   SectionDescription,
   useApi,
-  Button,
 } from "@core/ui";
 import { useEffect } from "react";
 import { studentsMock } from "./mock";
 import { columns } from "./columns";
 import { API_ROUTES } from "@/config/api-routes";
-import { Link } from "react-router-dom";
 import { PlusIcon } from "lucide-react";
+import LinkButton from "@/components/link-buttons";
 
 const ViewStudents = () => {
   const { updateCrumbs } = useBreadCrumbs();
@@ -47,12 +46,11 @@ const ViewStudents = () => {
       <SectionHeader>
         <div className="flex justify-between items-center gap-4">
           <SectionTitle>Students List</SectionTitle>
-          <Button variant="link" asChild>
-            <Link to={PAGE_ROUTES.ADMIN.STUDENTS_ADD}>
-              <PlusIcon />
-              Add Student
-            </Link>
-          </Button>
+          <LinkButton
+            to={PAGE_ROUTES.ADMIN.STUDENTS_ADD}
+            icon={<PlusIcon />}
+            label="Add Student"
+          />
         </div>
         <SectionDescription>
           All the students in your institution are listed here

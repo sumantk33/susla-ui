@@ -1,5 +1,4 @@
 import {
-  Button,
   Card,
   DataTable,
   If,
@@ -17,7 +16,7 @@ import { API_ROUTES } from "@/config/api-routes";
 import { filterActiveClasses } from "./utils";
 import { ClassSheet } from "./update-classes";
 import { PlusIcon } from "lucide-react";
-import { Link } from "react-router-dom";
+import LinkButton from "@/components/link-buttons";
 
 const ViewClasses = () => {
   const { updateCrumbs } = useBreadCrumbs();
@@ -68,12 +67,11 @@ const ViewClasses = () => {
         <SectionHeader>
           <div className="flex justify-between items-center gap-4">
             <SectionTitle>Classes List</SectionTitle>
-            <Button variant="link" asChild>
-              <Link to={PAGE_ROUTES.ADMIN.CLASSES_ADD}>
-                <PlusIcon />
-                Add Class
-              </Link>
-            </Button>
+            <LinkButton
+              to={PAGE_ROUTES.ADMIN.CLASSES_ADD}
+              icon={<PlusIcon />}
+              label="Add Class"
+            />
           </div>
           <SectionDescription>
             All the classes in your institution are listed here

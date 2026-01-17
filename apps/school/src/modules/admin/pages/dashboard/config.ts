@@ -1,5 +1,7 @@
 import { PAGE_ROUTES } from "@/config/routes";
 import {
+  BookOpen,
+  Calendar,
   FolderDown,
   Megaphone,
   NotebookPen,
@@ -69,8 +71,18 @@ const adminSidebarConfig = {
         },
       ],
     },
+    {
+      title: "Core Subjects",
+      url: PAGE_ROUTES.ADMIN.CORE_SUBJECTS,
+      icon: BookOpen,
+    },
   ],
   office: [
+    {
+      title: "Academic Year",
+      url: PAGE_ROUTES.ADMIN.ACADEMIC_YEAR,
+      icon: Calendar,
+    },
     {
       title: "Announcements",
       url: "#",

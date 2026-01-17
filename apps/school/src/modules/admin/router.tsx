@@ -30,6 +30,10 @@ const TeachersCreate = lazy(
   () => import("./pages/dashboard/teachers/create-teachers")
 );
 
+const CoreSubjects = lazy(() => import("./pages/dashboard/core-subjects"));
+
+const AcademicYear = lazy(() => import("./pages/dashboard/academic-year"));
+
 const adminsRouter = {
   path: "/admin",
   element: <AdminBaseLayout />,
@@ -73,6 +77,14 @@ const adminsRouter = {
         {
           path: "teachers/add",
           element: SuspenseWrap(TeachersCreate, false),
+        },
+        {
+          path: "core-subjects",
+          element: SuspenseWrap(CoreSubjects, false),
+        },
+        {
+          path: "academic-year",
+          element: SuspenseWrap(AcademicYear, false),
         },
       ],
     },

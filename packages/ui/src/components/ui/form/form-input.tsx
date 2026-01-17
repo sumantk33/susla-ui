@@ -25,6 +25,14 @@ export function FormInput(props: FormControlProps) {
   const field = useFieldContext<string>();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (type === "text") {
+      field.handleChange(e.target.value.trim());
+    } else {
+      field.handleChange(e.target.value);
+    }
+  };
+
   return (
     <FormBase {...rest}>
       <InputWrapper endAdornment={endAdornment}>
@@ -33,7 +41,7 @@ export function FormInput(props: FormControlProps) {
           name={field.name}
           value={field.state.value}
           onBlur={field.handleBlur}
-          onChange={(e) => field.handleChange(e.target.value)}
+          onChange={handleChange}
           aria-invalid={isInvalid}
           placeholder={placeholder ?? ""}
           type={type ?? "text"}
