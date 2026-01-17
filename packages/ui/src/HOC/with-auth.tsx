@@ -24,15 +24,18 @@ const withAuth = <P extends object>(WrappedComponent: FC<P>): FC<P> => {
 
     useEffect(() => {
       if (!token) {
+        const searchParams = new URLSearchParams(location.search);
+        const hasRedirectKey = searchParams.has(STATIC.REDIRECT_KEY);
+
         navigate(
           `${redirectPath}${
-            currentPath
+            currentPath && !hasRedirectKey
               ? `?${STATIC.REDIRECT_KEY}=${encodeURIComponent(currentPath)}`
               : ""
           }`
         );
       }
-    }, [token, currentPath, navigate, redirectPath]);
+    }, [token, currentPath, navigate, redirectPath, location.search]);
 
     return <WrappedComponent {...props} />;
   };

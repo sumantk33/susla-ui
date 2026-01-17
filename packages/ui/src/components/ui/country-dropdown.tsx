@@ -1,8 +1,6 @@
 import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
-
 import {
   Popover,
   PopoverContent,
@@ -28,6 +26,7 @@ export interface CountryType {
 interface CountryDropdownPropTypes {
   id: string;
   className?: string;
+  onCountrySelection: (country: string) => void;
 }
 
 const initCountry = {
@@ -60,7 +59,7 @@ const CountryItem = (props: CountryItemProps) => {
 };
 
 export const CountryDropdown = (props: CountryDropdownPropTypes) => {
-  const { id, className = "" } = props;
+  const { id, className = "", onCountrySelection } = props;
 
   const [countries, setCountries] = useState<CountryType[] | null>([
     initCountry,
@@ -102,6 +101,7 @@ export const CountryDropdown = (props: CountryDropdownPropTypes) => {
 
   const onCountryChange = (country: CountryType) => {
     setSelectedCountry(country);
+    onCountrySelection(country.value);
     setOpen(false);
   };
 

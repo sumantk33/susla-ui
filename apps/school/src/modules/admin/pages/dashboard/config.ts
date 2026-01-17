@@ -113,4 +113,8 @@ const adminSidebarConfig = {
   },
 };
 
-export { adminSidebarConfig };
+const USER_TYPES = {
+  STUDENT: "student",
+};
+
+export { adminSidebarConfig, USER_TYPES };

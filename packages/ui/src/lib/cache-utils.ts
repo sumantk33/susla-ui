@@ -86,7 +86,7 @@ class Cache<K, V> {
   }
 }
 
-const apiCache = new Cache<string, string>({ capacity: 50, ttl: 60 });
+const apiCache = new Cache<string, string>({ capacity: 50, ttl: 60 * 5 }); // 5 mins ttl
 
 const generateApiCacheKey = (url: string): string => url;
 

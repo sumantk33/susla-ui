@@ -19,6 +19,7 @@ import { classUpdateSchema } from "./utils";
 
 import { CLASS_ENUMS, SECTION_ENUMS } from "../../../utils";
 import { API_ROUTES } from "@/config/api-routes";
+import { Trash2Icon } from "lucide-react";
 
 interface UpdateClassPayloadProps {
   name?: string;
@@ -38,12 +39,20 @@ export const ClassSheet = ({
   onSuccess: () => void;
 }) => {
   const { method, url } = API_ROUTES.ADMIN.CLASSES.UPDATE_CLASS;
+  const { method: deleteMethod, url: deleteUrl } =
+    API_ROUTES.ADMIN.CLASSES.DELETE_CLASS;
+
   const { apiCall: updateClass, loading } = useApi<
     undefined,
     UpdateClassPayloadProps
   >({
     url: url(selectedClass?.class_id ?? ""),
     method: method,
+  });
+
+  const { apiCall: deleteClass, loading: deleteLoading } = useApi({
+    url: deleteUrl(selectedClass?.class_id ?? ""),
+    method: deleteMethod,
   });
 
   const form = useAppForm({
@@ -65,6 +74,15 @@ export const ClassSheet = ({
     },
   });
 
+  const handleDelete = async () => {
+    const { apiError } = await deleteClass();
+    if (!apiError) {
+      toast.success("Class deleted successfully");
+      onSuccess();
+      onOpenChange(false);
+    }
+  };
+
   if (!selectedClass) return;
 
   return (
@@ -77,6 +95,16 @@ export const ClassSheet = ({
             {selectedClass?.division}.
           </SheetDescription>
         </SheetHeader>
+        <LoadingButton
+          type="button"
+          variant="destructive"
+          onClick={handleDelete}
+          loading={deleteLoading}
+          className=" ml-auto mr-4"
+        >
+          <Trash2Icon />
+          Delete
+        </LoadingButton>
         <form
           onSubmit={(e) => {
             e.preventDefault();
