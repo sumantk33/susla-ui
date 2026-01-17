@@ -119,7 +119,11 @@ const CreateTeachersView = () => {
                   </form.AppField>
                   <form.AppField name="gender">
                     {(field) => (
-                      <field.Select label="Gender" isRequired>
+                      <field.Select
+                        label="Gender"
+                        isRequired
+                        className="w-full"
+                      >
                         {GENDER_ENUMS.map((gender) => (
                           <SelectItem key={gender} value={gender}>
                             {gender}
@@ -217,7 +221,11 @@ const CreateTeachersView = () => {
                 <DoubleFields>
                   <form.AppField name="bloodGroup">
                     {(field) => (
-                      <field.Select label="Blood Group" isRequired>
+                      <field.Select
+                        label="Blood Group"
+                        isRequired
+                        className="w-full"
+                      >
                         {BLOOD_GROUP_ENUMS.map((group) => (
                           <SelectItem key={group} value={group}>
                             {group}
@@ -282,7 +290,7 @@ const CreateTeachersView = () => {
                     {(field) => (
                       <field.Input
                         isRequired
-                        label="BranchName"
+                        label="Branch Name"
                         placeholder=""
                       />
                     )}

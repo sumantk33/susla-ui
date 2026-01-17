@@ -130,9 +130,12 @@ const useApi = <TResponse, TRequest = undefined>({
                */
               const { location } = window;
               const currentPath = `${location.pathname}${location.search}${location.hash}`;
-              const redirectPath = currentPath
-                ? `?${STATIC.REDIRECT_KEY}=${encodeURIComponent(currentPath)}`
-                : "";
+              const searchParams = new URLSearchParams(location.search);
+              const hasRedirectKey = searchParams.has(STATIC.REDIRECT_KEY);
+              const redirectPath =
+                currentPath && !hasRedirectKey
+                  ? `?${STATIC.REDIRECT_KEY}=${encodeURIComponent(currentPath)}`
+                  : "";
               CookieUtils.deleteCookie(tokenKey);
               window.location.href = `${baseRedirectPath}/${redirectPath}`;
             }

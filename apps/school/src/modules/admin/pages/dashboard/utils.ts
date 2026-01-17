@@ -1,4 +1,4 @@
-export const GENDER_ENUMS = ["Male", "Female", "Prefer not to say"] as const;
+export const GENDER_ENUMS = ["Male", "Female", "Other"] as const;
 export const BLOOD_GROUP_ENUMS = [
   "A+",
   "A-",

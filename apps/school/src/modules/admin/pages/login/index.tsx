@@ -9,12 +9,14 @@ import {
   useAPIContext,
   STATIC,
   LoadingButton,
+  getToken,
 } from "@core/ui";
 import { adminLoginSchema, type AdminLoginSchemaType } from "./utils";
 import { API_ROUTES } from "@/config/api-routes";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { PAGE_ROUTES } from "@/config/routes";
 import { useDashboard } from "@/hooks/use-dashboard";
+import { useEffect } from "react";
 
 type LoginPayloadProps = {
   email: string;
@@ -46,6 +48,8 @@ const LoginForm = () => {
 
   const { tokenKey } = useAPIContext();
 
+  const token = getToken(tokenKey);
+
   const redirectRoute = decodeURIComponent(
     searchParams.get(STATIC.REDIRECT_KEY) ?? ""
   );
@@ -73,6 +77,12 @@ const LoginForm = () => {
       navigate(redirectRoute || PAGE_ROUTES.ADMIN.DASHBOARD);
     },
   });
+
+  useEffect(() => {
+    if (token) {
+      navigate(redirectRoute || PAGE_ROUTES.ADMIN.DASHBOARD);
+    }
+  }, [token, redirectRoute, navigate]);
 
   return (
     <form

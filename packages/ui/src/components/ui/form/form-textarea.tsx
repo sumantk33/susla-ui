@@ -3,11 +3,12 @@ import { FormBase, type FormControlProps } from "./form-base";
 import { useFieldContext } from "@/hooks/use-form";
 
 export function FormTextarea(props: FormControlProps) {
+  const { disabled = false, ...rest } = props;
   const field = useFieldContext<string>();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
   return (
-    <FormBase {...props}>
+    <FormBase {...rest}>
       <Textarea
         id={field.name}
         name={field.name}
@@ -15,6 +16,7 @@ export function FormTextarea(props: FormControlProps) {
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
         aria-invalid={isInvalid}
+        disabled={disabled}
       />
     </FormBase>
   );
