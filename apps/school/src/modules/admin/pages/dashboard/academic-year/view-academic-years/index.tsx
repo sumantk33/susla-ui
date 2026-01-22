@@ -11,7 +11,6 @@ import {
   usePaginationParams,
 } from "@core/ui";
 import { PlusIcon } from "lucide-react";
-import { ACADEMIC_YEAR_TABS } from "../utils";
 import LinkButton from "@/components/link-buttons";
 import { API_ROUTES } from "@/config/api-routes";
 import { academicYearsColumns, type AcademicYearType } from "./columns";
@@ -65,7 +64,7 @@ const ViewAcademicYears = () => {
           <div className="flex justify-between items-center">
             <SectionTitle>Academic Years</SectionTitle>
             <LinkButton
-              to={`${PAGE_ROUTES.ADMIN.ACADEMIC_YEAR}?tab=${ACADEMIC_YEAR_TABS.CREATE}`}
+              to={PAGE_ROUTES.ADMIN.ACADEMIC_YEAR_CREATE}
               icon={<PlusIcon />}
               label="Add Academic Year"
             />

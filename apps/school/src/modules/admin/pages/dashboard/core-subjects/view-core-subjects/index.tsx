@@ -11,7 +11,6 @@ import {
   usePaginationParams,
 } from "@core/ui";
 import { PlusIcon } from "lucide-react";
-import { CORE_SUBJECT_TABS } from "../utils";
 import { API_ROUTES } from "@/config/api-routes";
 import { useEffect, useState } from "react";
 import { coreSubjectsColumns, type CoreSubjectType } from "./columns";
@@ -53,7 +52,7 @@ const ViewCoreSubjects = () => {
           <div className="flex justify-between items-center">
             <SectionTitle>Core Subjects</SectionTitle>
             <LinkButton
-              to={`${PAGE_ROUTES.ADMIN.CORE_SUBJECTS}?tab=${CORE_SUBJECT_TABS.CREATE}`}
+              to={PAGE_ROUTES.ADMIN.CORE_SUBJECTS_CREATE}
               icon={<PlusIcon />}
               label="Add Core Subject"
             />

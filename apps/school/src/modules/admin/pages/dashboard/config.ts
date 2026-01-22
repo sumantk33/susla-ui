@@ -15,46 +15,16 @@ const adminSidebarConfig = {
       title: "Students",
       url: PAGE_ROUTES.ADMIN.STUDENTS,
       icon: Users,
-      items: [
-        {
-          title: "View students",
-          url: PAGE_ROUTES.ADMIN.STUDENTS,
-        },
-        {
-          title: "Add student",
-          url: PAGE_ROUTES.ADMIN.STUDENTS_ADD,
-        },
-      ],
     },
     {
       title: "Classes",
       url: PAGE_ROUTES.ADMIN.CLASSES,
       icon: School,
-      items: [
-        {
-          title: "View classes",
-          url: PAGE_ROUTES.ADMIN.CLASSES,
-        },
-        {
-          title: "Create class",
-          url: PAGE_ROUTES.ADMIN.CLASSES_ADD,
-        },
-      ],
     },
     {
       title: "Teachers",
       url: PAGE_ROUTES.ADMIN.TEACHERS,
       icon: School,
-      items: [
-        {
-          title: "View teachers",
-          url: PAGE_ROUTES.ADMIN.TEACHERS,
-        },
-        {
-          title: "Add teacher",
-          url: PAGE_ROUTES.ADMIN.TEACHERS_ADD,
-        },
-      ],
     },
     {
       title: "Subjects",

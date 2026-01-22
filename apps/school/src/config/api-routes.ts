@@ -42,6 +42,10 @@ export const API_ROUTES = {
         url: () => "/api/academic-years",
         method: REQ_TYPES.GET,
       },
+      GET_ACTIVE_ACADEMIC_YEAR: {
+        url: () => "/api/academic-years/active",
+        method: REQ_TYPES.GET,
+      },
       CREATE_ACADEMIC_YEAR: {
         url: () => "/api/academic-years",
         method: REQ_TYPES.POST,
@@ -66,9 +70,22 @@ export const API_ROUTES = {
       },
     },
     SUBJECTS: {
+      GET_SUBJECTS: {
+        url: (queryParams: Record<string, string>) =>
+          `/api/subjects?${new URLSearchParams(queryParams).toString()}`,
+        method: REQ_TYPES.GET,
+      },
       CREATE_SUBJECT: {
         url: () => "/api/subjects",
         method: REQ_TYPES.POST,
+      },
+      UPDATE_SUBJECT: {
+        url: (id: string) => `/api/subjects/${id}`,
+        method: REQ_TYPES.PUT,
+      },
+      DELETE_SUBJECT: {
+        url: (id: string) => `/api/subjects/${id}`,
+        method: REQ_TYPES.DELETE,
       },
     },
     TEACHERS: {

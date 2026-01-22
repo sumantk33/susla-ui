@@ -128,7 +128,7 @@ const CreateSubject = () => {
                         >
                           {classes?.map((cls: ClassType) => (
                             <SelectItem key={cls.class_id} value={cls.class_id}>
-                              {`${cls.name} - ${cls.division}`}
+                              {cls.name}
                             </SelectItem>
                           ))}
                         </field.Select>
