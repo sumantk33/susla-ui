@@ -28,6 +28,9 @@ export function FormInput(props: FormControlProps) {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (type === "text") {
       field.handleChange(e.target.value.trim());
+    } else if (type === "number") {
+      // @ts-expect-error - valueAsNumber is a number
+      field.handleChange(e.target.valueAsNumber);
     } else {
       field.handleChange(e.target.value);
     }

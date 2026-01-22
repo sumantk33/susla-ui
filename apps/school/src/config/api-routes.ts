@@ -65,5 +65,17 @@ export const API_ROUTES = {
         method: REQ_TYPES.PUT,
       },
     },
+    SUBJECTS: {
+      CREATE_SUBJECT: {
+        url: () => "/api/subjects",
+        method: REQ_TYPES.POST,
+      },
+    },
+    TEACHERS: {
+      GET_TEACHERS: {
+        url: () => "/api/teachers",
+        method: REQ_TYPES.GET,
+      },
+    },
   },
 };

@@ -7,6 +7,7 @@ import { cn } from "@/lib";
 export function FormSelect({
   children,
   className,
+  disabled,
   ...props
 }: FormControlProps & { children: ReactNode; className?: string }) {
   const field = useFieldContext<string>();
@@ -23,6 +24,7 @@ export function FormSelect({
           id={field.name}
           onBlur={field.handleBlur}
           className={cn(className)}
+          disabled={disabled}
         >
           <SelectValue />
         </SelectTrigger>

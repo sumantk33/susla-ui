@@ -31,6 +31,8 @@ export const PAGE_ROUTES = {
     TEACHERS: "/admin/dashboard/teachers",
     TEACHERS_ADD: "/admin/dashboard/teachers/add",
 
+    SUBJECTS: "/admin/dashboard/subjects",
+
     CORE_SUBJECTS: "/admin/dashboard/core-subjects",
 
     ACADEMIC_YEAR: "/admin/dashboard/academic-year",

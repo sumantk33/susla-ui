@@ -6,6 +6,12 @@ import {
 } from "@core/ui";
 import type { TeacherMockType } from "./mock";
 
+export interface TeacherType {
+  user_id: string;
+  first_name: string;
+  last_name: string;
+}
+
 // Color palette for class badges - ensures consistent colors for the same class name
 const classColors = [
   "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900 dark:text-blue-200 dark:border-blue-800",

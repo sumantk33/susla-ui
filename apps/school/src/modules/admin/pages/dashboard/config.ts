@@ -58,18 +58,8 @@ const adminSidebarConfig = {
     },
     {
       title: "Subjects",
-      url: "#",
+      url: PAGE_ROUTES.ADMIN.SUBJECTS,
       icon: NotebookPen,
-      items: [
-        {
-          title: "View subjects",
-          url: "#",
-        },
-        {
-          title: "Add subjects",
-          url: "#",
-        },
-      ],
     },
     {
       title: "Core Subjects",

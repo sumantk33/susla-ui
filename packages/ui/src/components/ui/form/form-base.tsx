@@ -22,6 +22,7 @@ export type FormControlProps = {
   inputAdornment?: "inline-start" | "inline-end" | "block-start" | "block-end";
   type?: React.ComponentProps<"input">["type"];
   disabled?: boolean;
+  error?: string;
 };
 
 type FormBaseProps = FormControlProps & {
@@ -61,6 +62,7 @@ export function FormBase({
   isRequired = false,
   labelClassName = "",
   tooltip = "",
+  error = "",
 }: FormBaseProps) {
   const field = useFieldContext();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
@@ -75,8 +77,10 @@ export function FormBase({
       </FieldLabel>
     </LabelWrapper>
   );
-  const errorElem = isInvalid && (
-    <FieldError errors={field.state.meta.errors} />
+  const errorElem = error ? (
+    <FieldError>{error}</FieldError>
+  ) : (
+    isInvalid && <FieldError errors={field.state.meta.errors} />
   );
 
   return (
