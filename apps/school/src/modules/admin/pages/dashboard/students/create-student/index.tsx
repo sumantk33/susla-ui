@@ -22,6 +22,7 @@ import {
   useApi,
   useAppForm,
   useBreadCrumbs,
+  LinkButton,
 } from "@core/ui";
 import { useEffect, useState, type ReactNode } from "react";
 import {
@@ -41,7 +42,6 @@ import {
 import { useDashboard } from "@/hooks/use-dashboard";
 import { API_ROUTES } from "@/config/api-routes";
 import { USER_TYPES } from "../../config";
-import LinkButton from "@/components/link-buttons";
 
 const DoubleFields = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>

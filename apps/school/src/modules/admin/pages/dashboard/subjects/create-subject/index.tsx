@@ -1,4 +1,3 @@
-import LinkButton from "@/components/link-buttons";
 import { PAGE_ROUTES } from "@/config/routes";
 import {
   Button,
@@ -13,6 +12,7 @@ import {
   SelectItem,
   toast,
   Typography,
+  LinkButton,
   useAppForm,
 } from "@core/ui";
 import { ArrowLeftIcon } from "lucide-react";

@@ -9,9 +9,9 @@ import {
   toast,
   useApi,
   usePaginationParams,
+  LinkButton,
 } from "@core/ui";
 import { PlusIcon } from "lucide-react";
-import LinkButton from "@/components/link-buttons";
 import { API_ROUTES } from "@/config/api-routes";
 import { academicYearsColumns, type AcademicYearType } from "./columns";
 

@@ -13,12 +13,12 @@ import {
   SelectItem,
   useAppForm,
   useBreadCrumbs,
+  LinkButton,
 } from "@core/ui";
 import { useEffect, useState, type ReactNode } from "react";
 import { teacherOnboardSchema, type TeacherOnboardSchemaType } from "./utils";
 import { BLOOD_GROUP_ENUMS, GENDER_ENUMS } from "../../utils";
 import { ArrowLeftIcon, AtSignIcon } from "lucide-react";
-import LinkButton from "@/components/link-buttons";
 
 const DoubleFields = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>

@@ -34,6 +34,7 @@ export * from "./ui/section-header";
 export * from "./ui/scroll-area";
 export * from "./ui/If";
 export * from "./ui/spinner";
+export * from "./ui/link-button";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";

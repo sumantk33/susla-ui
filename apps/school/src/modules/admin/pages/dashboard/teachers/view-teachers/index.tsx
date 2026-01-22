@@ -7,11 +7,11 @@ import {
   SectionTitle,
   useBreadCrumbs,
   usePaginationParams,
+  LinkButton,
 } from "@core/ui";
 import { useEffect } from "react";
 import { teachersColumns } from "./columns";
 import { teachersMock } from "./mock";
-import LinkButton from "@/components/link-buttons";
 import { PlusIcon } from "lucide-react";
 
 const ViewTeachers = () => {

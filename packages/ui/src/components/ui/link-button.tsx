@@ -19,4 +19,4 @@ const LinkButton = (props: LinkButtonsProps) => {
   );
 };
 
-export default LinkButton;
+export { LinkButton };

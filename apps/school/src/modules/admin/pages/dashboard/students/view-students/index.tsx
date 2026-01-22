@@ -8,13 +8,13 @@ import {
   SectionTitle,
   SectionDescription,
   useApi,
+  LinkButton,
 } from "@core/ui";
 import { useEffect } from "react";
 import { studentsMock } from "./mock";
 import { columns } from "./columns";
 import { API_ROUTES } from "@/config/api-routes";
 import { PlusIcon } from "lucide-react";
-import LinkButton from "@/components/link-buttons";
 
 const ViewStudents = () => {
   const { updateCrumbs } = useBreadCrumbs();

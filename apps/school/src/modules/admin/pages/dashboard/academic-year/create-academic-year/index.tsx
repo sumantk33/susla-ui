@@ -13,6 +13,7 @@ import {
   Typography,
   useApi,
   useAppForm,
+  LinkButton,
 } from "@core/ui";
 import {
   academicYearOnboardSchema,
@@ -23,7 +24,6 @@ import { useState } from "react";
 import { API_ROUTES } from "@/config/api-routes";
 import { PAGE_ROUTES } from "@/config/routes";
 import { ArrowLeftIcon } from "lucide-react";
-import LinkButton from "@/components/link-buttons";
 
 const CreateAcademicYear = () => {
   const currentYear = new Date().getFullYear();

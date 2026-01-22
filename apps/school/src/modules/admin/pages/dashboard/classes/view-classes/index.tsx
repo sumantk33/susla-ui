@@ -8,6 +8,7 @@ import {
   useApi,
   useBreadCrumbs,
   usePaginationParams,
+  LinkButton,
 } from "@core/ui";
 import { classesColumns, type ClassType } from "./columns";
 import { useEffect, useState } from "react";
@@ -16,7 +17,6 @@ import { API_ROUTES } from "@/config/api-routes";
 import { filterActiveClasses } from "./utils";
 import { ClassSheet } from "./update-classes";
 import { PlusIcon } from "lucide-react";
-import LinkButton from "@/components/link-buttons";
 
 const ViewClasses = () => {
   const { updateCrumbs } = useBreadCrumbs();

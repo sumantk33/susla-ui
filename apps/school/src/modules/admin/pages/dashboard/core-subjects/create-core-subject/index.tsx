@@ -1,4 +1,3 @@
-import LinkButton from "@/components/link-buttons";
 import { API_ROUTES } from "@/config/api-routes";
 import { PAGE_ROUTES } from "@/config/routes";
 import {
@@ -14,6 +13,7 @@ import {
   Typography,
   useApi,
   useAppForm,
+  LinkButton,
 } from "@core/ui";
 import { ArrowLeftIcon } from "lucide-react";
 import {

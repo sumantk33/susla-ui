@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export function DataTableSettings<TData>({ table }: { table: Table<TData> }) {
+  const isAnyColumnSorted = table.getState().sorting.length > 0;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -25,7 +27,10 @@ export function DataTableSettings<TData>({ table }: { table: Table<TData> }) {
       >
         <DropdownMenuLabel>Table Settings</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => table.resetSorting(true)}>
+        <DropdownMenuItem
+          disabled={!isAnyColumnSorted}
+          onClick={() => table.resetSorting(true)}
+        >
           <Trash2 />
           Clear sorting
         </DropdownMenuItem>

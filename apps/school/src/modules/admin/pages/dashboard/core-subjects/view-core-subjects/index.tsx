@@ -1,4 +1,3 @@
-import LinkButton from "@/components/link-buttons";
 import { PAGE_ROUTES } from "@/config/routes";
 import {
   Card,
@@ -8,6 +7,7 @@ import {
   SectionHeader,
   SectionTitle,
   useApi,
+  LinkButton,
   usePaginationParams,
 } from "@core/ui";
 import { PlusIcon } from "lucide-react";

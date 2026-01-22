@@ -15,13 +15,13 @@ import {
   useBreadCrumbs,
   toast,
   LoadingButton,
+  LinkButton,
 } from "@core/ui";
 import { useEffect } from "react";
 import { classOnboardSchema, type ClassOnboardSchemaType } from "./utils";
 import { CLASS_ENUMS, SECTION_ENUMS } from "../../utils";
 import { API_ROUTES } from "@/config/api-routes";
-import { ArrowLeftIcon } from "lucide-react";
-import LinkButton from "@/components/link-buttons";
+import { ChevronLeftIcon } from "lucide-react";
 
 type CreateClassPayloadProps = {
   name: string;
@@ -82,7 +82,7 @@ const CreateClasses = () => {
     <>
       <LinkButton
         to={PAGE_ROUTES.ADMIN.CLASSES}
-        icon={<ArrowLeftIcon />}
+        icon={<ChevronLeftIcon />}
         label="Back to Classes"
         className="mb-2"
       />
