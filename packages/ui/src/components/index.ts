@@ -1,5 +1,6 @@
 // Atomic Components
-export * from "./ui/button";
+export * from "./ui/alert-dialog";
+export * from "./ui/button/index";
 export * from "./ui/card";
 export * from "./ui/field";
 export * from "./ui/label";

@@ -4,7 +4,7 @@ import {
   type ColumnDef,
   DataTableColumnHeader,
 } from "@core/ui";
-import { Pencil } from "lucide-react";
+import { Edit } from "lucide-react";
 
 export interface ClassType {
   name: string;
@@ -67,6 +67,13 @@ export const classesColumns = (
     },
     {
       id: "actions",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          className="text-center"
+          column={column}
+          title="Actions"
+        />
+      ),
       cell: ({ row }) => {
         return (
           <Button
@@ -74,7 +81,7 @@ export const classesColumns = (
             className="w-full"
             onClick={() => handleRowAction(row.original.class_id)}
           >
-            <Pencil />
+            <Edit />
           </Button>
         );
       },

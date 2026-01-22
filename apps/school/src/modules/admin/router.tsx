@@ -30,6 +30,30 @@ const TeachersCreate = lazy(
   () => import("./pages/dashboard/teachers/create-teachers")
 );
 
+const CoreSubjects = lazy(
+  () => import("./pages/dashboard/core-subjects/view-core-subjects")
+);
+
+const CoreSubjectsCreate = lazy(
+  () => import("./pages/dashboard/core-subjects/create-core-subject")
+);
+
+const SubjectsView = lazy(
+  () => import("./pages/dashboard/subjects/view-subjects")
+);
+
+const SubjectsCreate = lazy(
+  () => import("./pages/dashboard/subjects/create-subject")
+);
+
+const AcademicYear = lazy(
+  () => import("./pages/dashboard/academic-year/view-academic-years")
+);
+
+const AcademicYearCreate = lazy(
+  () => import("./pages/dashboard/academic-year/create-academic-year")
+);
+
 const adminsRouter = {
   path: "/admin",
   element: <AdminBaseLayout />,
@@ -73,6 +97,30 @@ const adminsRouter = {
         {
           path: "teachers/add",
           element: SuspenseWrap(TeachersCreate, false),
+        },
+        {
+          path: "core-subjects",
+          element: SuspenseWrap(CoreSubjects, false),
+        },
+        {
+          path: "core-subjects/create",
+          element: SuspenseWrap(CoreSubjectsCreate, false),
+        },
+        {
+          path: "subjects",
+          element: SuspenseWrap(SubjectsView, false),
+        },
+        {
+          path: "subjects/create",
+          element: SuspenseWrap(SubjectsCreate, false),
+        },
+        {
+          path: "academic-year",
+          element: SuspenseWrap(AcademicYear, false),
+        },
+        {
+          path: "academic-year/create",
+          element: SuspenseWrap(AcademicYearCreate, false),
         },
       ],
     },

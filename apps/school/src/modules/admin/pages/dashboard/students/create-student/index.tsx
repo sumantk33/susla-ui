@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { PAGE_ROUTES } from "@/config/routes";
 import {
   Button,
@@ -42,6 +41,7 @@ import {
 import { useDashboard } from "@/hooks/use-dashboard";
 import { API_ROUTES } from "@/config/api-routes";
 import { USER_TYPES } from "../../config";
+import LinkButton from "@/components/link-buttons";
 
 const DoubleFields = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>
@@ -288,12 +288,12 @@ const StudentsCreate = () => {
 
   return (
     <>
-      <Button variant="link" className="mb-2" asChild>
-        <Link to={PAGE_ROUTES.ADMIN.STUDENTS}>
-          <ArrowLeftIcon />
-          Back to Students
-        </Link>
-      </Button>
+      <LinkButton
+        to={PAGE_ROUTES.ADMIN.STUDENTS}
+        icon={<ArrowLeftIcon />}
+        label="Back to Students"
+        className="mb-2"
+      />
       <Card className="mb-8">
         <form
           onSubmit={(e) => {

@@ -1,4 +1,14 @@
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
   FieldGroup,
   FieldSet,
   LoadingButton,
@@ -62,7 +72,7 @@ export const ClassSheet = ({
       inchargeTeacher: selectedClass?.inchargeTeacher ?? "",
     } satisfies ClassUpdateSchemaType as ClassUpdateSchemaType,
     validators: { onSubmit: classUpdateSchema },
-    onSubmit: async ({ value }) => {
+    onSubmit: async ({ value, formApi }) => {
       const { apiError } = await updateClass({
         body: value,
       });
@@ -70,6 +80,7 @@ export const ClassSheet = ({
         toast.success("Class updated successfully");
         onSuccess();
         onOpenChange(false);
+        formApi.reset();
       }
     },
   });
@@ -95,16 +106,42 @@ export const ClassSheet = ({
             {selectedClass?.division}.
           </SheetDescription>
         </SheetHeader>
-        <LoadingButton
-          type="button"
-          variant="destructive"
-          onClick={handleDelete}
-          loading={deleteLoading}
-          className=" ml-auto mr-4"
-        >
-          <Trash2Icon />
-          Delete
-        </LoadingButton>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              type="button"
+              variant="destructive"
+              className=" ml-auto mr-4"
+            >
+              <Trash2Icon />
+              Delete
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>
+                Are you sure you want to delete this class?
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                This will delete the class and all the data associated with it.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction asChild>
+                <LoadingButton
+                  type="button"
+                  variant="destructive"
+                  onClick={handleDelete}
+                  loading={deleteLoading}
+                >
+                  Confirm
+                </LoadingButton>
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+
         <form
           onSubmit={(e) => {
             e.preventDefault();
