@@ -1,4 +1,9 @@
 import {
+  AlertDialog,
+  AlertDialogTitle,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTrigger,
   FieldGroup,
   LoadingButton,
   SelectItem,
@@ -11,6 +16,11 @@ import {
   toast,
   useApi,
   useAppForm,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+  Button,
 } from "@core/ui";
 import type { SubjectType } from "../columns";
 import { API_ROUTES } from "@/config/api-routes";
@@ -122,16 +132,42 @@ export const SubjectSheet = ({
             {selectedSubject?.section}.
           </SheetDescription>
         </SheetHeader>
-        <LoadingButton
-          type="button"
-          variant="destructive"
-          onClick={handleDelete}
-          loading={deleteSubjectLoading}
-          className=" ml-auto mr-4"
-        >
-          <Trash2Icon />
-          Delete
-        </LoadingButton>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              type="button"
+              variant="destructive"
+              className=" ml-auto mr-4"
+            >
+              <Trash2Icon />
+              Delete
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>
+                Are you sure you want to delete this subject?
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                This will delete the subject and all the data associated with
+                it.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction asChild>
+                <LoadingButton
+                  type="button"
+                  variant="destructive"
+                  onClick={handleDelete}
+                  loading={deleteSubjectLoading}
+                >
+                  Confirm
+                </LoadingButton>
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
         <form
           onSubmit={(e) => {
             e.preventDefault();

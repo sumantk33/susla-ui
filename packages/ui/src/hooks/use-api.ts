@@ -78,7 +78,11 @@ const useApi = <TResponse, TRequest = undefined>({
       let apiError: string = "";
 
       const cacheKey = generateApiCacheKey(options?.url ?? url);
-      if (apiCache.has(cacheKey) && !options?.disableCache) {
+      if (
+        apiCache.has(cacheKey) &&
+        !options?.disableCache &&
+        method === REQ_TYPES.GET
+      ) {
         /**
          * Retrieve the API response from the local cache
          */

@@ -57,6 +57,7 @@ const CreateClasses = () => {
       const { apiError } = await createClass({
         body: payload,
       });
+
       if (!apiError) {
         toast.success("Class created successfully");
         formApi.reset();
