@@ -54,6 +54,9 @@ WORKFLOW_NAME="Deploy School app to Firebase Hosting"
 print_info "Repository: $REPO_OWNER/$REPO_NAME"
 print_info "Workflow: $WORKFLOW_NAME"
 
+# Get workflow ID from the workflow name
+WORKFLOW_ID=$(gh workflow list --json name,id --jq ".[] | select(.name == \"$WORKFLOW_NAME\") | .id" 2>/dev/null || echo "")
+
 # Check if we're on the master branch (required)
 CURRENT_BRANCH=$(git branch --show-current)
 if [ "$CURRENT_BRANCH" != "master" ]; then
@@ -104,19 +107,23 @@ else
     fi
 fi
 
-# Verify workflow exists
-if ! gh workflow list | grep -q "$WORKFLOW_FILE"; then
-    print_error "Workflow '$WORKFLOW_FILE' not found."
+# Verify workflow exists by checking for the workflow name in the list
+if ! gh workflow list | grep -q "$WORKFLOW_NAME"; then
+    print_error "Workflow '$WORKFLOW_NAME' not found."
     print_info "Available workflows:"
     gh workflow list
     exit 1
+fi
+
+if [ -n "$WORKFLOW_ID" ]; then
+    print_info "Workflow ID: $WORKFLOW_ID ✓"
 fi
 
 # Trigger the workflow
 print_info "Triggering workflow: $WORKFLOW_NAME"
 print_info "This will deploy the school app to Firebase Hosting..."
 
-if gh workflow run "$WORKFLOW_FILE" 2>&1; then
+if gh workflow run "$WORKFLOW_FILE" --ref master 2>&1; then
     print_info "Workflow triggered successfully!"
     echo ""
     print_info "You can monitor the workflow run at:"
