@@ -48,7 +48,7 @@ if [ -z "$REPO_OWNER" ] || [ -z "$REPO_NAME" ]; then
     exit 1
 fi
 
-WORKFLOW_FILE="firebase-hosting.yml"
+WORKFLOW_FILE="firebase-school-hosting.yml"
 WORKFLOW_NAME="Deploy School app to Firebase Hosting"
 
 print_info "Repository: $REPO_OWNER/$REPO_NAME"
