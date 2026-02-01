@@ -1,11 +1,5 @@
-import { usePageAnalytics } from '@/hooks/use-page-analytics';
 import { BaseLayout } from '@core/ui'
 
-const SchoolBaseLayout = () => {
-
-    usePageAnalytics();
-
-    return <BaseLayout />
-}
+const SchoolBaseLayout = () => <BaseLayout />
 
 export default SchoolBaseLayout
