@@ -1,4 +1,4 @@
-import { Button, DotPattern, RenderCanvas } from "@core/ui";
+import { Button, DotPattern } from "@core/ui";
 import { Link } from "react-router-dom";
 
 export function Hero() {
@@ -44,13 +44,6 @@ export function Hero() {
 const HeroSection = () => {
   return (
     <section className="relative min-h-svh w-full overflow-y-auto">
-      <RenderCanvas
-        lineWidth={20}
-        trails={100}
-        width={window?.innerWidth}
-        height={window?.innerHeight}
-        className="absolute inset-0"
-      />
       <div className="relative z-40 flex min-h-svh items-center justify-center">
         <Hero />
       </div>
