@@ -29,9 +29,7 @@ const CreateTeachersView = () => {
 
   const [isAddressCloned, setIsAddressCloned] = useState<boolean>(true);
 
-  const handleAddressCheckChange = (checked: boolean | string) => {
-    setIsAddressCloned(checked === true);
-  };
+
 
   const form = useAppForm({
     defaultValues: {
@@ -61,7 +59,41 @@ const CreateTeachersView = () => {
     onSubmit: async ({ value }) => {
       console.log("first", value);
     },
+    listeners: {
+      onChange: ({ formApi, fieldApi }) => {
+        if (fieldApi.name === "correspondenceAddress" && isAddressCloned) {
+          formApi.setFieldValue("permanentAddress", fieldApi.getValue());
+        }
+
+        if (
+          fieldApi.name === "contactNumber" ||
+          fieldApi.name === "emergencyContactNumber"
+        ) {
+          const phoneNumber = fieldApi.getValue() ?? "";
+          const numericOnly = String(phoneNumber)
+            .replace(/[^0-9]/g, "")
+            .slice(0, 10);
+          if (String(phoneNumber) !== numericOnly) {
+            try {
+              formApi.setFieldValue(fieldApi.name, numericOnly);
+            } catch {
+              // Do nothing
+            }
+          }
+        }
+      },
+    },
   });
+
+  const handleAddressCheckChange = (checked: boolean | string) => {
+    setIsAddressCloned(checked === true);
+    if (checked === true) {
+      form.setFieldValue(
+        "permanentAddress",
+        form.getFieldValue("correspondenceAddress")
+      );
+    }
+  };
 
   useEffect(() => {
     updateCrumbs([
