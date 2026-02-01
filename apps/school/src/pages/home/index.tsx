@@ -4,6 +4,7 @@ import FooterSection from "./partials/footer";
 import Header, { type NavigationSection } from "./partials/header";
 import HeroSection from "./partials/hero";
 import { PAGE_ROUTES } from "@/config/routes";
+import { API_BASE_URL } from "@/config/api-routes";
 
 const navigationData: NavigationSection[] = [
   {
@@ -29,7 +30,7 @@ const HomePage = () => {
     <APIProvider
       redirectPath={PAGE_ROUTES.LANDING}
       tokenKey="token"
-      baseURL={import.meta.env.DEV ? "" : "http://18.61.83.203"}
+      baseURL={API_BASE_URL}
     >
       <div className="relative">
         <title>Susla</title>
