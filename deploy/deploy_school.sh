@@ -67,6 +67,43 @@ fi
 
 print_info "Current branch: $CURRENT_BRANCH ✓"
 
+# Check for uncommitted changes
+if [ -n "$(git status --porcelain)" ]; then
+    print_warning "You have uncommitted changes in your working directory."
+    print_warning "These changes may be overwritten when pulling from master."
+    read -p "Do you want to stash them and continue? (y/N) " -n 1 -r
+    echo
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        print_info "Stashing uncommitted changes..."
+        git stash push -m "Stashed before deployment $(date +%Y-%m-%d_%H:%M:%S)"
+        STASHED=true
+    else
+        print_error "Please commit or stash your changes before deploying."
+        exit 1
+    fi
+fi
+
+# Pull latest changes from master
+print_info "Pulling latest changes from master branch..."
+if git pull origin master 2>&1; then
+    print_info "Successfully pulled latest changes ✓"
+    
+    # Restore stashed changes if any
+    if [ "$STASHED" = true ]; then
+        print_info "Restoring stashed changes..."
+        git stash pop 2>/dev/null || print_warning "No stashed changes to restore or conflicts occurred."
+    fi
+else
+    print_error "Failed to pull latest changes from master."
+    print_warning "You may want to resolve any conflicts before deploying."
+    read -p "Do you want to continue anyway? (y/N) " -n 1 -r
+    echo
+    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+        print_info "Deployment cancelled."
+        exit 0
+    fi
+fi
+
 # Verify workflow exists
 if ! gh workflow list | grep -q "$WORKFLOW_FILE"; then
     print_error "Workflow '$WORKFLOW_FILE' not found."
