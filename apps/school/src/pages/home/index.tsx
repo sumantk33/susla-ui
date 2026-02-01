@@ -26,7 +26,11 @@ const navigationData: NavigationSection[] = [
 
 const HomePage = () => {
   return (
-    <APIProvider redirectPath={PAGE_ROUTES.LANDING} tokenKey="token">
+    <APIProvider
+      redirectPath={PAGE_ROUTES.LANDING}
+      tokenKey="token"
+      baseURL={import.meta.env.DEV ? "" : "http://18.61.83.203"}
+    >
       <div className="relative">
         <title>Susla</title>
         <meta name="author" content="Susla" />

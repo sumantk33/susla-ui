@@ -53,13 +53,13 @@ const Header = ({ navigationData, className }: HeaderProps) => {
 
         {/* Login Button */}
         <Button className="rounded-lg max-md:hidden" asChild>
-          <Link to={PAGE_ROUTES.STUDENT.LOGIN}>Login</Link>
+          <Link to={PAGE_ROUTES.ADMIN.LOGIN}>Login</Link>
         </Button>
 
         {/* Navigation for small screens */}
         <div className="flex gap-4 md:hidden">
           <Button className="rounded-lg" asChild>
-            <Link to={PAGE_ROUTES.STUDENT.LOGIN}>Login</Link>
+            <Link to={PAGE_ROUTES.ADMIN.LOGIN}>Login</Link>
           </Button>
 
           <DropdownMenu>
