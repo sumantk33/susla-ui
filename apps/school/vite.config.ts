@@ -9,6 +9,7 @@ export default defineConfig(() => {
   const shouldAnalyze = process.env.ANALYZE === "true";
 
   return {
+    base: '/',
     plugins: [
       react({
         babel: {
