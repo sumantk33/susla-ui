@@ -12,9 +12,6 @@ export const REQ_TYPES = {
   DELETE: "delete",
 } as const;
 
-// const BASE_URL = "http://18.61.83.203";
-const BASE_URL = "";
-
 type HttpMethod = (typeof REQ_TYPES)[keyof typeof REQ_TYPES];
 
 interface ApiOptions<T> {
@@ -70,7 +67,7 @@ const useApi = <TResponse, TRequest = undefined>({
   const [loading, setLoading] = useState<boolean>(loadOnMount);
   const [error, setError] = useState<string>("");
 
-  const { redirectPath: baseRedirectPath, tokenKey } = useAPIContext();
+  const { redirectPath: baseRedirectPath, tokenKey, baseURL } = useAPIContext();
 
   const apiCall = useCallback(
     async (options?: ApiOptions<TRequest>) => {
@@ -106,7 +103,7 @@ const useApi = <TResponse, TRequest = undefined>({
               ...(options ? options.headers : {}),
             },
             data: options?.body ?? {},
-            baseURL: BASE_URL,
+            baseURL: baseURL ?? "",
           });
 
           apiData = response.data as TResponse;
@@ -168,7 +165,7 @@ const useApi = <TResponse, TRequest = undefined>({
       }
       return { apiData, apiError };
     },
-    [url, method, tokenKey, disableForceLogout, baseRedirectPath]
+    [url, method, tokenKey, disableForceLogout, baseRedirectPath, baseURL]
   );
 
   return { data, loading, error, apiCall };
