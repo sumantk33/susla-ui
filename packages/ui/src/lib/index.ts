@@ -9,3 +9,6 @@ export * from "./cookie-utils";
 
 // Date utils
 export * from "./date-utils";
+
+// Lodash utils
+export * from "./lodash-utils";

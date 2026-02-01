@@ -16,11 +16,10 @@ import {
   useAppForm,
 } from "@core/ui";
 import { ArrowLeftIcon } from "lucide-react";
-import { subjectOnboardSchema, type SubjectOnboardSchemaType } from "./utils";
+import { filterClassesAndSections, subjectOnboardSchema, type SubjectOnboardSchemaType } from "./utils";
 import type { CoreSubjectType } from "../../core-subjects/view-core-subjects/columns";
 import { useCreateSubject } from "./use-create-subject";
 import type { ClassType } from "../../classes/view-classes/columns";
-import { SECTION_ENUMS } from "../../utils";
 import type { AcademicYearType } from "../../academic-year/view-academic-years/columns";
 import type { TeacherType } from "../../teachers/view-teachers/columns";
 
@@ -43,6 +42,9 @@ const CreateSubject = () => {
     createSubjectError,
     activeAcademicYear,
   } = useCreateSubject();
+
+  const { classes: filteredClasses, sections: filteredSections } =
+    filterClassesAndSections(classes ?? []);
 
   const form = useAppForm({
     defaultValues: {
@@ -127,7 +129,7 @@ const CreateSubject = () => {
                           disabled={getClassesLoading}
                           error={getClassesError}
                         >
-                          {classes?.map((cls: ClassType) => (
+                          {filteredClasses?.map((cls: ClassType) => (
                             <SelectItem key={cls.class_id} value={cls.class_id}>
                               {cls.name}
                             </SelectItem>
@@ -146,9 +148,9 @@ const CreateSubject = () => {
                           disabled={getClassesLoading}
                           error={getClassesError}
                         >
-                          {SECTION_ENUMS.map((section) => (
-                            <SelectItem key={section} value={section}>
-                              {section}
+                          {filteredSections?.map((section: ClassType) => (
+                            <SelectItem key={section.division} value={section.division}>
+                              {section.division}
                             </SelectItem>
                           ))}
                         </field.Select>

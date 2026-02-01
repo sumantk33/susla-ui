@@ -1,4 +1,5 @@
-import { zodNumber, zodObject, zodString, type zodInfer } from "@core/ui";
+import { zodNumber, zodObject, zodString, type zodInfer, uniqBy, sortBy } from "@core/ui";
+import type { ClassType } from "../../classes/view-classes/columns";
 
 const subjectOnboardSchema = zodObject({
   core_subject_id: zodString().min(1, "Core subject is required"),
@@ -14,4 +15,10 @@ const subjectOnboardSchema = zodObject({
 
 export type SubjectOnboardSchemaType = zodInfer<typeof subjectOnboardSchema>;
 
-export { subjectOnboardSchema };
+const filterClassesAndSections = (classes: ClassType[]) => {
+  const _classes = uniqBy(classes, "name");
+  const sections = uniqBy(classes, "division");
+  return { classes: sortBy(_classes, ({ name }) => +name), sections: sortBy(sections, "division") };
+};
+
+export { subjectOnboardSchema, filterClassesAndSections };
