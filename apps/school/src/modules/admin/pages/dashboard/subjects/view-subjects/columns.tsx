@@ -38,15 +38,6 @@ export const subjectsColumns = (
       },
     },
     {
-      accessorKey: "section",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Section" />
-      ),
-      meta: {
-        label: "Section",
-      },
-    },
-    {
       accessorKey: "academic_year_name",
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="Academic Year" />
