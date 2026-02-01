@@ -92,6 +92,9 @@ const useCreateSubject = () => {
     academicYears,
     getAcademicYearsLoading,
     getAcademicYearsError,
+    activeAcademicYear: academicYears?.find(
+      (academicYear) => academicYear.is_active
+    ),
 
     // Teachers
     teachers,

@@ -151,7 +151,7 @@ const CreateAcademicYear = () => {
           </FieldGroup>
           <If test={!!formError}>
             <Typography.error className="mt-2">
-              {createAcademicYearLoading}
+              {formError}
             </Typography.error>
           </If>
           <If test={!!createAcademicYearError}>

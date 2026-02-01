@@ -41,6 +41,7 @@ const CreateSubject = () => {
     createSubject,
     createSubjectLoading,
     createSubjectError,
+    activeAcademicYear,
   } = useCreateSubject();
 
   const form = useAppForm({
@@ -48,7 +49,7 @@ const CreateSubject = () => {
       core_subject_id: "",
       class_id: "",
       section: "",
-      academic_year_id: "",
+      academic_year_id: activeAcademicYear?.id ?? "",
       teacher_in_charge_id: "",
       total_students_enrolled: 0,
     } satisfies SubjectOnboardSchemaType as SubjectOnboardSchemaType,
