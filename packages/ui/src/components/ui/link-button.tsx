@@ -1,4 +1,4 @@
-import { Button } from "@core/ui";
+import { Button } from "./button";
 import { Link } from "react-router-dom";
 
 interface LinkButtonsProps {

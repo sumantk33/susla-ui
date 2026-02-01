@@ -16,19 +16,19 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v3
         with:
-          version: 9
+          version: 10.20.0
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 24.11.0
+          node-version-file: .nvmrc
           cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build web app
-        run: pnpm turbo run build --filter=school
+      - name: Build school app
+        run: pnpm run build:school
 
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
