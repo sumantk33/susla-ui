@@ -3,6 +3,7 @@ import {
   BookOpen,
   Calendar,
   FolderDown,
+  GraduationCap,
   Megaphone,
   NotebookPen,
   School,
@@ -24,7 +25,7 @@ const adminSidebarConfig = {
     {
       title: "Teachers",
       url: PAGE_ROUTES.ADMIN.TEACHERS,
-      icon: School,
+      icon: GraduationCap,
     },
     {
       title: "Subjects",
