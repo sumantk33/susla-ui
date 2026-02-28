@@ -8,15 +8,36 @@ import {
   useBreadCrumbs,
   usePaginationParams,
   LinkButton,
+  useApi,
 } from "@core/ui";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { teachersColumns } from "./columns";
-import { teachersMock } from "./mock";
 import { PlusIcon } from "lucide-react";
+import { API_ROUTES } from "@/config/api-routes";
+import type { TeacherType } from "../create-teachers/utils";
+import { formatTeachersData } from "./utils";
 
 const ViewTeachers = () => {
   const { updateCrumbs } = useBreadCrumbs();
   const pagination = usePaginationParams(3); // TODO: Need to update the total pages
+
+  const { method, url } = API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS;
+
+  const { apiCall: getTeachers, data: _teachers = [] } = useApi<TeacherType[]>({
+    url: url(),
+    method: method,
+  });
+
+  const teachers = useMemo(
+    () => formatTeachersData(_teachers ?? []),
+    [_teachers],
+  );
+
+  console.log("teachers", teachers);
+
+  useEffect(() => {
+    getTeachers();
+  }, [getTeachers]);
 
   useEffect(() => {
     updateCrumbs([
@@ -50,7 +71,7 @@ const ViewTeachers = () => {
         <div className="mt-4">
           <DataTable
             columns={teachersColumns}
-            data={teachersMock}
+            data={teachers}
             pagination={pagination}
           />
         </div>

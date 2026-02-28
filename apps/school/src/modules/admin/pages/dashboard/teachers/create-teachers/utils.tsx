@@ -2,7 +2,6 @@ import {
   zodDate,
   zodEmail,
   zodEnum,
-  zodNumber,
   zodObject,
   zodString,
   type zodInfer,
@@ -10,30 +9,45 @@ import {
 import { BLOOD_GROUP_ENUMS, GENDER_ENUMS } from "../../utils";
 
 const teacherOnboardSchema = zodObject({
-  firstName: zodString().min(1, "First name is required"),
-  lastName: zodString().min(1, "Last name is is required"),
+  first_name: zodString().min(1, "First name is required"),
+  last_name: zodString().min(1, "Last name is is required"),
   gender: zodEnum(GENDER_ENUMS),
-  dob: zodDate({ error: "Date of birth is required" }),
-  spouseOrFatherName: zodString().min(1, "Spouse/Father's name is required"),
-  correspondenceAddress: zodString().min(
+  date_of_birth: zodDate({ error: "Date of birth is required" }),
+  father_or_husband_name: zodString().min(
     1,
-    "Correspondence Address is required"
+    "Spouse/Father's name is required",
   ),
-  permanentAddress: zodString().min(1, "Permanent Address is is required"),
-  contactNumber: zodNumber().optional(),
-  emergencyContactNumber: zodNumber().optional(),
-  bloodGroup: zodEnum(BLOOD_GROUP_ENUMS),
+  correspondence_address: zodString().min(
+    1,
+    "Correspondence Address is required",
+  ),
+  permanent_address: zodString().min(1, "Permanent Address is is required"),
+  contact_number: zodString()
+    .min(10, "Phone number must be 10 digits")
+    .max(10, "Phone number must be 10 digits"),
+  emergency_contact_number: zodString()
+    .min(10, "Phone number must be 10 digits")
+    .max(10, "Phone number must be 10 digits"),
+  blood_group: zodEnum(BLOOD_GROUP_ENUMS),
   email: zodEmail("Invalid email address"),
-  maritalStatus: zodString().min(1, "Marital Status is required"),
-  aadharNumber: zodString().min(1, "Aadhar number is required"),
-  panNumber: zodString().min(1, "PAN Number is required"),
+  marital_status: zodString().min(1, "Marital Status is required"),
+  aadhaar_no: zodString().min(1, "Aadhar number is required"),
+  pan_number: zodString().min(1, "PAN Number is required"),
   designation: zodString().min(1, "Designation is required"),
   experience: zodString().min(1, "Years of Experience is required"),
-  accNumber: zodString().min(1, "Bank account number is required"),
-  ifscCode: zodString().min(1, "IFSC Code is required"),
-  branchName: zodString().min(1, "Branch Name is required"),
+  account_number: zodString().min(1, "Bank account number is required"),
+  ifsc_code: zodString().min(1, "IFSC Code is required"),
+  branch_name: zodString().min(1, "Branch Name is required"),
 });
 
 export type TeacherOnboardSchemaType = zodInfer<typeof teacherOnboardSchema>;
+
+export interface TeacherType extends Omit<
+  TeacherOnboardSchemaType,
+  "date_of_birth"
+> {
+  full_name: string;
+  date_of_birth: string; // Ommiting as we are sending in YYYY-MM-DD format
+}
 
 export { teacherOnboardSchema };
