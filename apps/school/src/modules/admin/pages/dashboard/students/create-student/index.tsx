@@ -90,8 +90,8 @@ const StudentsCreate = () => {
 
     const siblingsPayload =
       siblings.length === 1 &&
-      siblings[0].full_name === "" &&
-      siblings[0].usn === ""
+        siblings[0].full_name === "" &&
+        siblings[0].usn === ""
         ? []
         : siblings;
 

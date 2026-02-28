@@ -31,6 +31,8 @@ import { Link, Outlet } from "react-router-dom";
 import { adminSidebarConfig } from "./config";
 import { ChevronDown, ExternalLink, Target } from "lucide-react";
 import { PAGE_ROUTES } from "@/config/routes";
+import { DashboardProvider } from "@/context/dashboard-context";
+import { useDashboard } from "@/hooks/use-dashboard";
 
 function QuickAccess() {
   return (
@@ -59,40 +61,52 @@ function QuickAccess() {
   );
 }
 
+const UserDetails = () => {
+  const { user } = useDashboard();
+  return (
+    <SidebarUser user={{
+      name: '',
+      email: user?.email ?? "",
+      avatar: "/avatars/shadcn.jpg",
+    }} />
+  )
+}
+
 const AdminDashboardLayout = () => {
   // const { crumbs } = useBreadCrumbs();
 
   return (
-    <BreadCrumbProvider>
-      <SidebarProvider>
-        <Sidebar collapsible="icon">
-          <SidebarHeader>
-            <SidebarTitle title="K.E.Boards High School" subtitle="Dharwad" />
-          </SidebarHeader>
-          <SidebarContent>
-            <SidebarMain
-              items={adminSidebarConfig.academics}
-              title="Academics"
-            />
-            <SidebarMain items={adminSidebarConfig.office} title="Office" />
-          </SidebarContent>
-          <SidebarFooter>
-            <SidebarUser user={adminSidebarConfig.user} />
-          </SidebarFooter>
-          <SidebarRail />
-        </Sidebar>
-        <SidebarInset>
-          <section className="flex-1 py-0 px-3 overflow-auto bg-(--dashboard-bg-color) flex flex-col gap-0 ease-in-out delay-150">
-            <header className="container mx-auto flex h-16 shrink-0 items-center justify-between gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-              <div className="flex items-center gap-2 px-4">
-                <SidebarTrigger className="-ml-1" />
-                <Separator
-                  orientation="vertical"
-                  className="mr-2 data-[orientation=vertical]:h-4"
-                />
-                <Breadcrumb>
-                  <BreadcrumbList>
-                    {/* {crumbs?.map((crumb, index) => (
+    <DashboardProvider>
+      <BreadCrumbProvider>
+        <SidebarProvider>
+          <Sidebar collapsible="icon">
+            <SidebarHeader>
+              <SidebarTitle title="K.E.Boards High School" subtitle="Dharwad" />
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarMain
+                items={adminSidebarConfig.academics}
+                title="Academics"
+              />
+              <SidebarMain items={adminSidebarConfig.office} title="Office" />
+            </SidebarContent>
+            <SidebarFooter>
+              <UserDetails />
+            </SidebarFooter>
+            <SidebarRail />
+          </Sidebar>
+          <SidebarInset>
+            <section className="flex-1 py-0 px-3 overflow-auto bg-(--dashboard-bg-color) flex flex-col gap-0 ease-in-out delay-150">
+              <header className="container mx-auto flex h-16 shrink-0 items-center justify-between gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+                <div className="flex items-center gap-2 px-4">
+                  <SidebarTrigger className="-ml-1" />
+                  <Separator
+                    orientation="vertical"
+                    className="mr-2 data-[orientation=vertical]:h-4"
+                  />
+                  <Breadcrumb>
+                    <BreadcrumbList>
+                      {/* {crumbs?.map((crumb, index) => (
                       <>
                         <BreadcrumbItem className="hidden md:block">
                           <BreadcrumbLink href={crumb.url}>
@@ -104,25 +118,26 @@ const AdminDashboardLayout = () => {
                         )}
                       </>
                     ))} */}
-                    <BreadcrumbItem className="hidden md:block">
-                      <BreadcrumbLink href="#">Students</BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator className="hidden md:block" />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>Add Student</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </BreadcrumbList>
-                </Breadcrumb>
+                      <BreadcrumbItem className="hidden md:block">
+                        <BreadcrumbLink href="#">Students</BreadcrumbLink>
+                      </BreadcrumbItem>
+                      <BreadcrumbSeparator className="hidden md:block" />
+                      <BreadcrumbItem>
+                        <BreadcrumbPage>Add Student</BreadcrumbPage>
+                      </BreadcrumbItem>
+                    </BreadcrumbList>
+                  </Breadcrumb>
+                </div>
+                <QuickAccess />
+              </header>
+              <div className="container mx-auto h-full">
+                <Outlet />
               </div>
-              <QuickAccess />
-            </header>
-            <div className="container mx-auto h-full">
-              <Outlet />
-            </div>
-          </section>
-        </SidebarInset>
-      </SidebarProvider>
-    </BreadCrumbProvider>
+            </section>
+          </SidebarInset>
+        </SidebarProvider>
+      </BreadCrumbProvider>
+    </DashboardProvider>
   );
 };
 

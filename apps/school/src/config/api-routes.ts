@@ -1,7 +1,6 @@
 import { REQ_TYPES } from "@core/ui";
 
 export const API_BASE_URL = import.meta.env.DEV ? "" : import.meta.env.VITE_API_BASE_URL;
-console.log("API_BASE_URL", { API_BASE_URL, env: import.meta.env });
 
 export const API_ROUTES = {
   AUTH: {
@@ -10,6 +9,10 @@ export const API_ROUTES = {
       url: () => "/api/auth/login",
       disableForceLogout: true,
     },
+    USER_ME: {
+      method: REQ_TYPES.GET,
+      url: () => "/api/auth/me",
+    }
   },
   ADMIN: {
     STUDENTS: {
