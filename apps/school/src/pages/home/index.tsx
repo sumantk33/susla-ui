@@ -164,9 +164,8 @@ const HomePage = () => {
                           <i className="fa-solid fa-users-cog text-blue-600"></i>
                         </div>
                         <span>
-                          <strong>Entity Management:</strong> Add/manage
-                          students and staff. Effortlessly allot classes,
-                          teachers, and subjects in seconds.
+                          Centralised control of admissions, fees, attendance,
+                          HR, payroll.
                         </span>
                       </li>
                       <li className="flex items-start">
@@ -174,9 +173,7 @@ const HomePage = () => {
                           <i className="fa-solid fa-calendar-alt text-blue-600"></i>
                         </div>
                         <span>
-                          <strong>Master Scheduling:</strong> Intelligent
-                          timetable builder for all classes. Automated teacher
-                          assignment without scheduling conflicts.
+                          Automation reduces paperwork and manual errors.
                         </span>
                       </li>
                       <li className="flex items-start">
@@ -184,9 +181,26 @@ const HomePage = () => {
                           <i className="fa-solid fa-clipboard-list text-blue-600"></i>
                         </div>
                         <span>
-                          <strong>Official Declarations:</strong> Manage library
-                          circulation, set exam timetables, and authorize final
-                          result publication.
+                          Real-time reports & dashboards for academics and
+                          finance.
+                        </span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-blue-100 p-2 rounded-lg mr-4 mt-1">
+                          <i className="fa-solid fa-clipboard-list text-blue-600"></i>
+                        </div>
+                        <span>
+                          Better compliance & record keeping (audits, government
+                          needs).
+                        </span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-blue-100 p-2 rounded-lg mr-4 mt-1">
+                          <i className="fa-solid fa-clipboard-list text-blue-600"></i>
+                        </div>
+                        <span>
+                          Improved communication with staff and parents from one
+                          system.
                         </span>
                       </li>
                     </ul>
@@ -215,10 +229,7 @@ const HomePage = () => {
                           <i className="fa-solid fa-lock text-indigo-600"></i>
                         </div>
                         <span>
-                          <strong>The 3-Hour Integrity Rule:</strong> Teachers
-                          can upload attendance/marks instantly but can only
-                          edit them within a <strong>3-hour window</strong>.
-                          Post-window edits require Admin authorization.
+                          Digital attendance & marks entry saves daily effort.
                         </span>
                       </li>
                       <li className="flex items-start">
@@ -226,9 +237,7 @@ const HomePage = () => {
                           <i className="fa-solid fa-tasks text-indigo-600"></i>
                         </div>
                         <span>
-                          <strong>Dynamic Assignments:</strong> Assign homework
-                          to the whole class or send differentiated assignments
-                          to specific student groups for personalized learning.
+                          Easy homework, lesson plan & exam management.
                         </span>
                       </li>
                       <li className="flex items-start">
@@ -236,9 +245,24 @@ const HomePage = () => {
                           <i className="fa-solid fa-chart-bar text-indigo-600"></i>
                         </div>
                         <span>
-                          <strong>Test Management:</strong> Batch-upload marks
-                          for different tests and track class-wide performance
-                          trends over time.
+                          Quick access to student history & performance.
+                        </span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-indigo-100 p-2 rounded-lg mr-4 mt-1">
+                          <i className="fa-solid fa-chart-bar text-indigo-600"></i>
+                        </div>
+                        <span>
+                          Reduced administrative workload, more focus on
+                          teaching.
+                        </span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-indigo-100 p-2 rounded-lg mr-4 mt-1">
+                          <i className="fa-solid fa-chart-bar text-indigo-600"></i>
+                        </div>
+                        <span>
+                          Direct communication with parents and students.
                         </span>
                       </li>
                     </ul>
@@ -267,9 +291,7 @@ const HomePage = () => {
                           <i className="fa-solid fa-user-graduate text-purple-600"></i>
                         </div>
                         <span>
-                          <strong>Live Academics:</strong> Instant access to
-                          check marks, real-time attendance percentages, and
-                          digital report cards.
+                          Live access to attendance, homework & results.
                         </span>
                       </li>
                       <li className="flex items-start">
@@ -277,9 +299,22 @@ const HomePage = () => {
                           <i className="fa-solid fa-pencil-ruler text-purple-600"></i>
                         </div>
                         <span>
-                          <strong>Learning Hub:</strong> Check daily homework,
-                          download assignments assigned by teachers, and view
-                          upcoming exam schedules.
+                          Instant notifications for circulars, events, and
+                          alerts.
+                        </span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-purple-100 p-2 rounded-lg mr-4 mt-1">
+                          <i className="fa-solid fa-bell text-purple-600"></i>
+                        </div>
+                        <span>Online fee payment & receipts.</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="bg-purple-100 p-2 rounded-lg mr-4 mt-1">
+                          <i className="fa-solid fa-bell text-purple-600"></i>
+                        </div>
+                        <span>
+                          Better transparency in child’s academic progress.
                         </span>
                       </li>
                       <li className="flex items-start">
@@ -287,9 +322,8 @@ const HomePage = () => {
                           <i className="fa-solid fa-bell text-purple-600"></i>
                         </div>
                         <span>
-                          <strong>Stay Notified:</strong> Receive official
-                          school notices, library overdue alerts, and timetable
-                          changes directly on your phone.
+                          Easy communication with teachers and school
+                          management.
                         </span>
                       </li>
                     </ul>
