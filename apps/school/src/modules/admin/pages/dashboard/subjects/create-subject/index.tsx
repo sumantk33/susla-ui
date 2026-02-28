@@ -16,12 +16,16 @@ import {
   useAppForm,
 } from "@core/ui";
 import { ArrowLeftIcon } from "lucide-react";
-import { filterClassesAndSections, subjectOnboardSchema, type SubjectOnboardSchemaType } from "./utils";
+import {
+  filterClassesAndSections,
+  subjectOnboardSchema,
+  type SubjectOnboardSchemaType,
+} from "./utils";
 import type { CoreSubjectType } from "../../core-subjects/view-core-subjects/columns";
 import { useCreateSubject } from "./use-create-subject";
 import type { ClassType } from "../../classes/view-classes/columns";
 import type { AcademicYearType } from "../../academic-year/view-academic-years/columns";
-import type { TeacherType } from "../../teachers/view-teachers/columns";
+import type { TeacherType } from "../../teachers/create-teachers/utils";
 
 const CreateSubject = () => {
   const {
@@ -149,7 +153,10 @@ const CreateSubject = () => {
                           error={getClassesError}
                         >
                           {filteredSections?.map((section: ClassType) => (
-                            <SelectItem key={section.division} value={section.division}>
+                            <SelectItem
+                              key={section.division}
+                              value={section.division}
+                            >
                               {section.division}
                             </SelectItem>
                           ))}
@@ -175,7 +182,7 @@ const CreateSubject = () => {
                                 {academicYear.start_year} -{" "}
                                 {academicYear.end_year}
                               </SelectItem>
-                            )
+                            ),
                           )}
                         </field.Select>
                       )}

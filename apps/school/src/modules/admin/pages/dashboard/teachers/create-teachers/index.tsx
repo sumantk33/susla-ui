@@ -23,8 +23,8 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import {
   teacherOnboardSchema,
-  type TeacherType,
   type TeacherOnboardSchemaType,
+  type CreateTeacherPayload,
 } from "./utils";
 import { BLOOD_GROUP_ENUMS, GENDER_ENUMS } from "../../utils";
 import { ArrowLeftIcon, AtSignIcon } from "lucide-react";
@@ -45,7 +45,7 @@ const CreateTeachersView = () => {
     apiCall: createTeacher,
     loading: createTeacherLoading,
     error: createTeacherError,
-  } = useApi<undefined, TeacherType>({
+  } = useApi<undefined, CreateTeacherPayload>({
     url: url(),
     method: method,
   });

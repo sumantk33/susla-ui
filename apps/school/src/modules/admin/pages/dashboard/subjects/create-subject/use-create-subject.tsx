@@ -4,8 +4,8 @@ import type { CoreSubjectType } from "../../core-subjects/view-core-subjects/col
 import { useEffect } from "react";
 import type { ClassType } from "../../classes/view-classes/columns";
 import type { AcademicYearType } from "../../academic-year/view-academic-years/columns";
-import type { TeacherType } from "../../teachers/view-teachers/columns";
 import type { SubjectOnboardSchemaType } from "./utils";
+import type { TeacherType } from "../../teachers/create-teachers/utils";
 
 const useCreateSubject = () => {
   const {
@@ -93,7 +93,7 @@ const useCreateSubject = () => {
     getAcademicYearsLoading,
     getAcademicYearsError,
     activeAcademicYear: academicYears?.find(
-      (academicYear) => academicYear.is_active
+      (academicYear) => academicYear.is_active,
     ),
 
     // Teachers

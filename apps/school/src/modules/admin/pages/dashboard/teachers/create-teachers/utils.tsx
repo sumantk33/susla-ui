@@ -42,12 +42,16 @@ const teacherOnboardSchema = zodObject({
 
 export type TeacherOnboardSchemaType = zodInfer<typeof teacherOnboardSchema>;
 
-export interface TeacherType extends Omit<
+export interface CreateTeacherPayload extends Omit<
   TeacherOnboardSchemaType,
   "date_of_birth"
 > {
   full_name: string;
   date_of_birth: string; // Ommiting as we are sending in YYYY-MM-DD format
+}
+
+export interface TeacherType extends CreateTeacherPayload {
+  user_id: string;
 }
 
 export { teacherOnboardSchema };

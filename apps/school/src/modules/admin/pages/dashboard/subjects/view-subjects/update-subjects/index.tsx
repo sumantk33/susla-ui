@@ -34,7 +34,7 @@ import type { CoreSubjectType } from "../../../core-subjects/view-core-subjects/
 import type { ClassType } from "../../../classes/view-classes/columns";
 import { SECTION_ENUMS } from "../../../utils";
 import type { AcademicYearType } from "../../../academic-year/view-academic-years/columns";
-import type { TeacherType } from "../../../teachers/view-teachers/columns";
+import type { TeacherType } from "../../../teachers/create-teachers/utils";
 
 export const SubjectSheet = ({
   selectedSubject,
