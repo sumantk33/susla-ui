@@ -66,7 +66,7 @@ const LoginForm = () => {
       const payload = {
         email: value.email,
         password: value.password,
-        org_name: orgName,
+        org_name: orgName || 'cpps',
       };
       const { apiData, apiError } = await login({
         body: payload,

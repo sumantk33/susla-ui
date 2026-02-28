@@ -106,7 +106,7 @@ const useApi = <TResponse, TRequest = undefined>({
             baseURL: baseURL ?? "",
           });
 
-          apiData = response.data as TResponse;
+          apiData = response.data.data as TResponse;
           setData(apiData);
           if (method === REQ_TYPES.GET) {
             apiCache.set(cacheKey, JSON.stringify(apiData));
