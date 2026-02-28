@@ -14,11 +14,21 @@ import {
   useAppForm,
   useBreadCrumbs,
   LinkButton,
+  useApi,
+  toast,
+  If,
+  Typography,
+  LoadingButton,
 } from "@core/ui";
 import { useEffect, useState, type ReactNode } from "react";
-import { teacherOnboardSchema, type TeacherOnboardSchemaType } from "./utils";
+import {
+  teacherOnboardSchema,
+  type TeacherType,
+  type TeacherOnboardSchemaType,
+} from "./utils";
 import { BLOOD_GROUP_ENUMS, GENDER_ENUMS } from "../../utils";
 import { ArrowLeftIcon, AtSignIcon } from "lucide-react";
+import { API_ROUTES } from "@/config/api-routes";
 
 const DoubleFields = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>
@@ -29,45 +39,65 @@ const CreateTeachersView = () => {
 
   const [isAddressCloned, setIsAddressCloned] = useState<boolean>(true);
 
+  const { method, url } = API_ROUTES.ADMIN.TEACHERS.CREATE_TEACHER;
 
+  const {
+    apiCall: createTeacher,
+    loading: createTeacherLoading,
+    error: createTeacherError,
+  } = useApi<undefined, TeacherType>({
+    url: url(),
+    method: method,
+  });
 
   const form = useAppForm({
     defaultValues: {
-      firstName: "",
-      lastName: "",
+      first_name: "",
+      last_name: "",
       gender: GENDER_ENUMS[0],
-      dob: new Date(),
-      spouseOrFatherName: "",
-      correspondenceAddress: "",
-      permanentAddress: "",
-      contactNumber: undefined,
-      emergencyContactNumber: undefined,
-      bloodGroup: BLOOD_GROUP_ENUMS[0],
+      date_of_birth: new Date(),
+      father_or_husband_name: "",
+      correspondence_address: "",
+      permanent_address: "",
+      contact_number: "",
+      emergency_contact_number: "",
+      blood_group: BLOOD_GROUP_ENUMS[0],
       email: "",
-      maritalStatus: "",
-      aadharNumber: "",
-      panNumber: "",
+      marital_status: "",
+      aadhaar_no: "",
+      pan_number: "",
       experience: "",
-      accNumber: "",
-      ifscCode: "",
-      branchName: "",
+      account_number: "",
+      ifsc_code: "",
+      branch_name: "",
       designation: "",
     } satisfies TeacherOnboardSchemaType as TeacherOnboardSchemaType,
     validators: {
       onSubmit: teacherOnboardSchema,
     },
-    onSubmit: async ({ value }) => {
-      console.log("first", value);
+    onSubmit: async ({ value, formApi }) => {
+      const payload = {
+        ...value,
+        full_name: `${value.first_name} ${value.last_name}`,
+        date_of_birth: value.date_of_birth.toISOString().split("T")[0],
+      };
+      const { apiError } = await createTeacher({ body: payload });
+      if (!apiError) {
+        toast.success("Teacher created successfully");
+        formApi.reset();
+      } else {
+        toast.error("Failed to create teacher");
+      }
     },
     listeners: {
       onChange: ({ formApi, fieldApi }) => {
-        if (fieldApi.name === "correspondenceAddress" && isAddressCloned) {
-          formApi.setFieldValue("permanentAddress", fieldApi.getValue());
+        if (fieldApi.name === "correspondence_address" && isAddressCloned) {
+          formApi.setFieldValue("permanent_address", fieldApi.getValue());
         }
 
         if (
-          fieldApi.name === "contactNumber" ||
-          fieldApi.name === "emergencyContactNumber"
+          fieldApi.name === "contact_number" ||
+          fieldApi.name === "emergency_contact_number"
         ) {
           const phoneNumber = fieldApi.getValue() ?? "";
           const numericOnly = String(phoneNumber)
@@ -89,8 +119,8 @@ const CreateTeachersView = () => {
     setIsAddressCloned(checked === true);
     if (checked === true) {
       form.setFieldValue(
-        "permanentAddress",
-        form.getFieldValue("correspondenceAddress")
+        "permanent_address",
+        form.getFieldValue("correspondence_address"),
       );
     }
   };
@@ -132,7 +162,7 @@ const CreateTeachersView = () => {
               <FieldGroup className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <FieldGroup>
                   <DoubleFields>
-                    <form.AppField name="firstName">
+                    <form.AppField name="first_name">
                       {(field) => (
                         <field.Input
                           label="First Name"
@@ -141,7 +171,7 @@ const CreateTeachersView = () => {
                         />
                       )}
                     </form.AppField>
-                    <form.AppField name="lastName">
+                    <form.AppField name="last_name">
                       {(field) => (
                         <field.Input
                           label="Last Name"
@@ -152,7 +182,7 @@ const CreateTeachersView = () => {
                     </form.AppField>
                   </DoubleFields>
                   <DoubleFields>
-                    <form.AppField name="dob">
+                    <form.AppField name="date_of_birth">
                       {(field) => (
                         <field.DatePicker label="Date of Birth" isRequired />
                       )}
@@ -174,7 +204,7 @@ const CreateTeachersView = () => {
                     </form.AppField>
                   </DoubleFields>
                   <DoubleFields>
-                    <form.AppField name="aadharNumber">
+                    <form.AppField name="aadhaar_no">
                       {(field) => (
                         <field.Input
                           isRequired
@@ -183,7 +213,7 @@ const CreateTeachersView = () => {
                         />
                       )}
                     </form.AppField>
-                    <form.AppField name="panNumber">
+                    <form.AppField name="pan_number">
                       {(field) => (
                         <field.Input
                           isRequired
@@ -193,7 +223,7 @@ const CreateTeachersView = () => {
                       )}
                     </form.AppField>
                   </DoubleFields>
-                  <form.AppField name="correspondenceAddress">
+                  <form.AppField name="correspondence_address">
                     {(field) => (
                       <field.Textarea
                         label="Correspondence Address"
@@ -202,7 +232,7 @@ const CreateTeachersView = () => {
                     )}
                   </form.AppField>
 
-                  <form.AppField name="permanentAddress">
+                  <form.AppField name="permanent_address">
                     {(field) => (
                       <>
                         <field.Textarea label="Permanent Address" isRequired />
@@ -242,7 +272,7 @@ const CreateTeachersView = () => {
                     </form.AppField>
                   </DoubleFields>
                   <DoubleFields>
-                    <form.AppField name="contactNumber">
+                    <form.AppField name="contact_number">
                       {(field) => (
                         <field.GroupInput
                           label="Contact Number"
@@ -251,7 +281,7 @@ const CreateTeachersView = () => {
                         />
                       )}
                     </form.AppField>
-                    <form.AppField name="emergencyContactNumber">
+                    <form.AppField name="emergency_contact_number">
                       {(field) => (
                         <field.GroupInput
                           label="Emergency Contact Number"
@@ -262,7 +292,7 @@ const CreateTeachersView = () => {
                     </form.AppField>
                   </DoubleFields>
                   <DoubleFields>
-                    <form.AppField name="bloodGroup">
+                    <form.AppField name="blood_group">
                       {(field) => (
                         <field.Select
                           label="Blood Group"
@@ -289,7 +319,7 @@ const CreateTeachersView = () => {
                     </form.AppField>
                   </DoubleFields>
                   <DoubleFields>
-                    <form.AppField name="maritalStatus">
+                    <form.AppField name="marital_status">
                       {(field) => (
                         <field.Input
                           isRequired
@@ -298,7 +328,7 @@ const CreateTeachersView = () => {
                         />
                       )}
                     </form.AppField>
-                    <form.AppField name="spouseOrFatherName">
+                    <form.AppField name="father_or_husband_name">
                       {(field) => (
                         <field.Input
                           isRequired
@@ -309,7 +339,7 @@ const CreateTeachersView = () => {
                     </form.AppField>
                   </DoubleFields>
                   <DoubleFields>
-                    <form.AppField name="accNumber">
+                    <form.AppField name="account_number">
                       {(field) => (
                         <field.Input
                           isRequired
@@ -318,7 +348,7 @@ const CreateTeachersView = () => {
                         />
                       )}
                     </form.AppField>
-                    <form.AppField name="ifscCode">
+                    <form.AppField name="ifsc_code">
                       {(field) => (
                         <field.Input
                           isRequired
@@ -329,7 +359,7 @@ const CreateTeachersView = () => {
                     </form.AppField>
                   </DoubleFields>
                   <DoubleFields>
-                    <form.AppField name="branchName">
+                    <form.AppField name="branch_name">
                       {(field) => (
                         <field.Input
                           isRequired
@@ -343,12 +373,19 @@ const CreateTeachersView = () => {
               </FieldGroup>
             </FieldSet>
             <Field orientation="horizontal">
-              <Button type="submit">Submit</Button>
+              <LoadingButton type="submit" loading={createTeacherLoading}>
+                Submit
+              </LoadingButton>
               <Button variant="outline" type="button">
                 Cancel
               </Button>
             </Field>
           </FieldGroup>
+          <If test={!!createTeacherError}>
+            <Typography.error className="mt-2">
+              {createTeacherError}
+            </Typography.error>
+          </If>
         </form>
       </Card>
     </>

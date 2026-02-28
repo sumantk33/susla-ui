@@ -45,18 +45,18 @@ export const LoginLayout = (props: LoginLayoutProps) => {
           </div>
 
           {children}
-          <p className="mt-8 text-muted-foreground text-sm">
+          <p className="mt-8 text-muted-foreground text-sm text-center">
             By clicking continue, you agree to our{" "}
             <Link
               className="underline underline-offset-4 hover:text-primary"
-              to="#"
+              to="/terms-and-conditions"
             >
               Terms of Service
             </Link>{" "}
             and{" "}
             <Link
               className="underline underline-offset-4 hover:text-primary"
-              to="#"
+              to="/privacy-policy"
             >
               Privacy Policy
             </Link>

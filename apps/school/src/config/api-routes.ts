@@ -99,6 +99,10 @@ export const API_ROUTES = {
         url: () => "/api/teachers",
         method: REQ_TYPES.GET,
       },
+      CREATE_TEACHER: {
+        url: () => "/api/teachers",
+        method: REQ_TYPES.POST,
+      },
     },
   },
 };

@@ -1,5 +1,5 @@
-import { BaseLayout } from '@core/ui'
+import { BaseLayout } from "@core/ui";
 
-const SchoolBaseLayout = () => <BaseLayout />
+const SchoolBaseLayout = () => <BaseLayout />;
 
-export default SchoolBaseLayout
+export default SchoolBaseLayout;
