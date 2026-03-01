@@ -8,50 +8,54 @@ const LoginPage = lazy(() => import("./pages/login"));
 const DashboardLayoutWithAuth = lazy(() => import("./pages/dashboard"));
 
 const StudentsView = lazy(
-  () => import("./pages/dashboard/students/view-students")
+  () => import("./pages/dashboard/students/view-students"),
 );
 const StudentsCreate = lazy(
-  () => import("./pages/dashboard/students/create-student")
+  () => import("./pages/dashboard/students/create-student"),
 );
 
 const ClassesView = lazy(
-  () => import("./pages/dashboard/classes/view-classes")
+  () => import("./pages/dashboard/classes/view-classes"),
 );
 
 const ClassesCreate = lazy(
-  () => import("./pages/dashboard/classes/create-classes")
+  () => import("./pages/dashboard/classes/create-classes"),
 );
 
 const TeachersView = lazy(
-  () => import("./pages/dashboard/teachers/view-teachers")
+  () => import("./pages/dashboard/teachers/view-teachers"),
 );
 
 const TeachersCreate = lazy(
-  () => import("./pages/dashboard/teachers/create-teachers")
+  () => import("./pages/dashboard/teachers/create-teachers"),
+);
+
+const TeachersUpdate = lazy(
+  () => import("./pages/dashboard/teachers/update-teachers"),
 );
 
 const CoreSubjects = lazy(
-  () => import("./pages/dashboard/core-subjects/view-core-subjects")
+  () => import("./pages/dashboard/core-subjects/view-core-subjects"),
 );
 
 const CoreSubjectsCreate = lazy(
-  () => import("./pages/dashboard/core-subjects/create-core-subject")
+  () => import("./pages/dashboard/core-subjects/create-core-subject"),
 );
 
 const SubjectsView = lazy(
-  () => import("./pages/dashboard/subjects/view-subjects")
+  () => import("./pages/dashboard/subjects/view-subjects"),
 );
 
 const SubjectsCreate = lazy(
-  () => import("./pages/dashboard/subjects/create-subject")
+  () => import("./pages/dashboard/subjects/create-subject"),
 );
 
 const AcademicYear = lazy(
-  () => import("./pages/dashboard/academic-year/view-academic-years")
+  () => import("./pages/dashboard/academic-year/view-academic-years"),
 );
 
 const AcademicYearCreate = lazy(
-  () => import("./pages/dashboard/academic-year/create-academic-year")
+  () => import("./pages/dashboard/academic-year/create-academic-year"),
 );
 
 const adminsRouter = {
@@ -97,6 +101,14 @@ const adminsRouter = {
         {
           path: "teachers/add",
           element: SuspenseWrap(TeachersCreate, false),
+        },
+        {
+          path: "teachers/update/",
+          loader: () => redirect(PAGE_ROUTES.ADMIN.TEACHERS),
+        },
+        {
+          path: "teachers/update/:id",
+          element: SuspenseWrap(TeachersUpdate, false),
         },
         {
           path: "core-subjects",

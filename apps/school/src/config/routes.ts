@@ -32,6 +32,7 @@ export const PAGE_ROUTES = {
 
     TEACHERS: "/admin/dashboard/teachers",
     TEACHERS_ADD: "/admin/dashboard/teachers/add",
+    TEACHERS_UPDATE: (id: string) => `/admin/dashboard/teachers/update/${id}`,
 
     SUBJECTS: "/admin/dashboard/subjects",
     SUBJECTS_CREATE: "/admin/dashboard/subjects/create",

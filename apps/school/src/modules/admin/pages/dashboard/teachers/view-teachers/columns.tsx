@@ -1,9 +1,25 @@
-import { Button, DataTableColumnHeader, type ColumnDef } from "@core/ui";
+import {
+  AlertDialogAction,
+  AlertDialogFooter,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTrigger,
+  Button,
+  DataTableColumnHeader,
+  type ColumnDef,
+  AlertDialogCancel,
+  LoadingButton,
+} from "@core/ui";
 import type { TeacherType } from "../create-teachers/utils";
-import { Edit } from "lucide-react";
+import { Edit, Trash2 } from "lucide-react";
 
 export const teachersColumns = (
-  handleRowAction: (id: string) => void,
+  handleUpdate: (id: string) => void,
+  handleDelete: (id: string) => void,
+  loading: boolean,
 ): ColumnDef<TeacherType>[] => {
   return [
     {
@@ -50,13 +66,45 @@ export const teachersColumns = (
       ),
       cell: ({ row }) => {
         return (
-          <Button
-            variant="ghost"
-            className="w-full"
-            onClick={() => handleRowAction(row.original.user_id)}
-          >
-            <Edit />
-          </Button>
+          <div className="flex justify-center items-center gap-2">
+            <Button
+              variant="ghost"
+              onClick={() => handleUpdate(row.original.user_id)}
+              className="w-10"
+            >
+              <Edit />
+            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="ghost" className="w-10">
+                  <Trash2 className="text-red-500" />
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    Are you sure you want to delete this teacher?
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will delete the teacher and all the data associated
+                    with it.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction asChild>
+                    <LoadingButton
+                      variant="destructive"
+                      loading={loading}
+                      onClick={() => handleDelete(row.original.user_id)}
+                    >
+                      Continue
+                    </LoadingButton>
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
         );
       },
     },

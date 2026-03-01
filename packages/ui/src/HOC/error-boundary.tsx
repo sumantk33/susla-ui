@@ -1,4 +1,4 @@
-import EmptyState from "@/components/ui/empty-state";
+import { EmptyState } from "@/components/ui/empty-state";
 import React, { type ReactNode, type ErrorInfo } from "react";
 
 /**

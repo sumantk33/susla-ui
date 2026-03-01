@@ -9,23 +9,19 @@ import {
   usePaginationParams,
   LinkButton,
   useApi,
-  If,
 } from "@core/ui";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { teachersColumns } from "./columns";
 import { PlusIcon } from "lucide-react";
 import { API_ROUTES } from "@/config/api-routes";
 import type { TeacherType } from "../create-teachers/utils";
 import { formatTeachersData } from "./utils";
-import { TeacherSheet } from "./update-teachers";
+import { useNavigate } from "react-router-dom";
 
 const ViewTeachers = () => {
   const { updateCrumbs } = useBreadCrumbs();
+  const navigate = useNavigate();
   const pagination = usePaginationParams(3); // TODO: Need to update the total pages
-  const [selectedTeacher, setSelectedTeacher] = useState<TeacherType | null>(
-    null,
-  );
-  const [open, setOpen] = useState<boolean>(false);
 
   const { method, url } = API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS;
 
@@ -39,11 +35,12 @@ const ViewTeachers = () => {
     [_teachers],
   );
 
-  const handleRowAction = (user_id: string) => {
-    setSelectedTeacher(
-      teachers.find((teacher) => teacher.user_id === user_id) || null,
-    );
-    setOpen(true);
+  const handleUpdate = (user_id: string) => {
+    navigate(PAGE_ROUTES.ADMIN.TEACHERS_UPDATE(user_id));
+  };
+
+  const handleDelete = (user_id: string) => {
+    console.log("delete", user_id);
   };
 
   useEffect(() => {
@@ -81,21 +78,12 @@ const ViewTeachers = () => {
         </SectionHeader>
         <div className="mt-4">
           <DataTable
-            columns={teachersColumns(handleRowAction)}
+            columns={teachersColumns(handleUpdate, handleDelete, false)}
             data={teachers}
             pagination={pagination}
           />
         </div>
       </Card>
-
-      <If test={open}>
-        <TeacherSheet
-          selectedTeacher={selectedTeacher}
-          open={open}
-          onOpenChange={setOpen}
-          onSuccess={() => getTeachers()}
-        />
-      </If>
     </>
   );
 };

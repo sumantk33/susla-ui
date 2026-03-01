@@ -95,6 +95,10 @@ export const API_ROUTES = {
       },
     },
     TEACHERS: {
+      GET_TEACHER: {
+        url: (id: string) => `/api/teachers/${id}`,
+        method: REQ_TYPES.GET,
+      },
       GET_TEACHERS: {
         url: () => "/api/teachers",
         method: REQ_TYPES.GET,
