@@ -46,6 +46,21 @@ const DoubleFields = ({ children }: { children: ReactNode }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{children}</div>
 );
 
+const SIBLING_ORDINALS = [
+  "First",
+  "Second",
+  "Third",
+  "Fourth",
+  "Fifth",
+  "Sixth",
+  "Seventh",
+  "Eighth",
+  "Ninth",
+  "Tenth",
+];
+const getSiblingLabel = (index: number) =>
+  SIBLING_ORDINALS[index] ?? `${index + 1}th`;
+
 const StudentsCreate = () => {
   const { updateCrumbs } = useBreadCrumbs();
 
@@ -692,9 +707,16 @@ const StudentsCreate = () => {
                   variant="outline"
                   type="button"
                   onClick={handleAddSibling}
+                  disabled={siblings.length >= 10}
                 >
-                  <PlusIcon />
-                  Add Sibling
+                  {siblings.length >= 10 ? (
+                    "Maximum siblings reached"
+                  ) : (
+                    <>
+                      <PlusIcon />
+                      Add Sibling
+                    </>
+                  )}
                 </Button>
               </div>
               <FieldDescription>
@@ -709,7 +731,7 @@ const StudentsCreate = () => {
                   >
                     <Field className="col-span-full md:col-span-4">
                       <FieldLabel id={`${index}-sibling-name`}>
-                        First Sibling's Name
+                        {getSiblingLabel(index)} Sibling's Name
                       </FieldLabel>
                       <Input
                         onChange={(e) => handleSiblingNameChange(e, index)}
@@ -720,7 +742,7 @@ const StudentsCreate = () => {
                     </Field>
                     <Field className="col-span-full md:col-span-4">
                       <FieldLabel id={`${index}-sibling-usn`}>
-                        First Sibling's USN
+                        {getSiblingLabel(index)} Sibling's USN
                       </FieldLabel>
                       <Input
                         onChange={(e) => handleSiblingUSNChange(e, index)}
