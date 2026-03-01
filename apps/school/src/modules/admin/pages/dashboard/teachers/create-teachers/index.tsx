@@ -26,7 +26,11 @@ import {
   type TeacherOnboardSchemaType,
   type CreateTeacherPayload,
 } from "./utils";
-import { BLOOD_GROUP_ENUMS, GENDER_ENUMS } from "../../utils";
+import {
+  BLOOD_GROUP_ENUMS,
+  GENDER_ENUMS,
+  MARITAL_STATUS_ENUMS,
+} from "../../utils";
 import { ArrowLeftIcon, AtSignIcon } from "lucide-react";
 import { API_ROUTES } from "@/config/api-routes";
 
@@ -63,7 +67,7 @@ const CreateTeachersView = () => {
       emergency_contact_number: "",
       blood_group: BLOOD_GROUP_ENUMS[0],
       email: "",
-      marital_status: "",
+      marital_status: MARITAL_STATUS_ENUMS[1],
       aadhaar_no: "",
       pan_number: "",
       experience: "",
@@ -78,7 +82,6 @@ const CreateTeachersView = () => {
     onSubmit: async ({ value, formApi }) => {
       const payload = {
         ...value,
-        full_name: `${value.first_name} ${value.last_name}`,
         date_of_birth: value.date_of_birth.toISOString().split("T")[0],
       };
       const { apiError } = await createTeacher({ body: payload });
@@ -321,11 +324,17 @@ const CreateTeachersView = () => {
                   <DoubleFields>
                     <form.AppField name="marital_status">
                       {(field) => (
-                        <field.Input
-                          isRequired
+                        <field.Select
                           label="Marital Status"
-                          placeholder=""
-                        />
+                          isRequired
+                          className="w-full"
+                        >
+                          {MARITAL_STATUS_ENUMS.map((status) => (
+                            <SelectItem key={status} value={status}>
+                              {status}
+                            </SelectItem>
+                          ))}
+                        </field.Select>
                       )}
                     </form.AppField>
                     <form.AppField name="father_or_husband_name">

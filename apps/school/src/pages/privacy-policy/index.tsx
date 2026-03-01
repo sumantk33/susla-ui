@@ -5,7 +5,7 @@ import { SectionText, SectionTitle } from "../terms-and-conditions";
 const PrivacyPolicyPage = () => {
   return (
     <PublicPagesLayout>
-      <div className="container mx-auto my-16">
+      <div className="container mx-auto my-16 px-6">
         <Typography.h2>Privacy Policy</Typography.h2>
 
         <SectionTitle className="mt-10">Statement</SectionTitle>

@@ -64,13 +64,15 @@ function QuickAccess() {
 const UserDetails = () => {
   const { user } = useDashboard();
   return (
-    <SidebarUser user={{
-      name: '',
-      email: user?.email ?? "",
-      avatar: "/avatars/shadcn.jpg",
-    }} />
-  )
-}
+    <SidebarUser
+      user={{
+        name: user?.full_name ?? "",
+        email: user?.email ?? "",
+        avatar: "/avatars/shadcn.jpg",
+      }}
+    />
+  );
+};
 
 const AdminDashboardLayout = () => {
   // const { crumbs } = useBreadCrumbs();

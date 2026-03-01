@@ -29,7 +29,7 @@ export const SectionText = ({
 const TermsAndConditionsPage = () => {
   return (
     <PublicPagesLayout>
-      <div className="container mx-auto my-16">
+      <div className="container mx-auto my-16 px-6">
         <Typography.h2>Terms and Conditions</Typography.h2>
         <SectionText className="mt-10">
           In using this website you are deemed to have read and agreed to the

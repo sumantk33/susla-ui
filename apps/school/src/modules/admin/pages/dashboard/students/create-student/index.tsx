@@ -29,7 +29,6 @@ import {
   studentOnboardSchema,
   type StudentOnboardSchemaType,
   type CreateStudentPayload,
-  modifyPhoneNumberBeforeUploading,
   type SiblingInfo,
 } from "./utils";
 import { ArrowLeftIcon, AtSignIcon, CircleMinus, PlusIcon } from "lucide-react";
@@ -90,14 +89,13 @@ const StudentsCreate = () => {
 
     const siblingsPayload =
       siblings.length === 1 &&
-        siblings[0].full_name === "" &&
-        siblings[0].usn === ""
+      siblings[0].full_name === "" &&
+      siblings[0].usn === ""
         ? []
         : siblings;
 
     const payload: CreateStudentPayload = {
       email: value.email,
-      full_name: `${firstName} ${lastName}`,
       user_type: USER_TYPES.STUDENT,
       student: {
         usn: value.usn,
@@ -105,10 +103,10 @@ const StudentsCreate = () => {
         last_name: lastName,
         class_of_admission: value.class,
         dob: value.dob.toISOString().split("T")[0],
-        gender: value.gender.toLowerCase(),
+        gender: value.gender,
         aadhar_no: value.aadharNumber,
         eid_no: value.eidNumber,
-        mobile_no: modifyPhoneNumberBeforeUploading(value.phoneNumber ?? ""),
+        mobile_no: value.phoneNumber ?? "",
         correspondence_address: value.correspondenceAddress,
         permanent_address: value.permanentAddress,
         blood_group: value.bloodGroup,
@@ -117,9 +115,7 @@ const StudentsCreate = () => {
       father: {
         first_name: fatherFirstName,
         last_name: fatherLastName,
-        phone_no: modifyPhoneNumberBeforeUploading(
-          value.fatherPhoneNumber ?? ""
-        ),
+        phone_no: value.fatherPhoneNumber ?? "",
         aadhar_no: value.fatherAadharNumber,
         occupation: value.fatherOccupation,
         office_address: value.fatherOfficeAddress,
@@ -129,9 +125,7 @@ const StudentsCreate = () => {
       mother: {
         first_name: motherFirstName,
         last_name: motherLastName,
-        phone_no: modifyPhoneNumberBeforeUploading(
-          value.motherPhoneNumber ?? ""
-        ),
+        phone_no: value.motherPhoneNumber ?? "",
         aadhar_no: value.motherAadharNumber,
         occupation: value.motherOccupation,
         office_address: value.motherOfficeAddress,
@@ -226,7 +220,7 @@ const StudentsCreate = () => {
     if (checked === true) {
       form.setFieldValue(
         "permanentAddress",
-        form.getFieldValue("correspondenceAddress")
+        form.getFieldValue("correspondenceAddress"),
       );
     }
   };
@@ -253,23 +247,23 @@ const StudentsCreate = () => {
 
   const handleSiblingNameChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    index: number
+    index: number,
   ) => {
     setSiblings((prev) =>
       prev.map((sibling, i) =>
-        i === index ? { ...sibling, full_name: e.target.value } : sibling
-      )
+        i === index ? { ...sibling, full_name: e.target.value } : sibling,
+      ),
     );
   };
 
   const handleSiblingUSNChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    index: number
+    index: number,
   ) => {
     setSiblings((prev) =>
       prev.map((sibling, i) =>
-        i === index ? { ...sibling, usn: e.target.value } : sibling
-      )
+        i === index ? { ...sibling, usn: e.target.value } : sibling,
+      ),
     );
   };
 
@@ -558,6 +552,7 @@ const StudentsCreate = () => {
                     {(field) => (
                       <field.GroupInput
                         label="Phone Number"
+                        isRequired
                         inputAddon={<InputGroupText>+91</InputGroupText>}
                       />
                     )}
@@ -639,6 +634,7 @@ const StudentsCreate = () => {
                       <field.GroupInput
                         label="Phone Number"
                         inputAddon={<InputGroupText>+91</InputGroupText>}
+                        isRequired
                       />
                     )}
                   </form.AppField>

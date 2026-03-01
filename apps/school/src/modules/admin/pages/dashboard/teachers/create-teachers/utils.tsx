@@ -6,7 +6,11 @@ import {
   zodString,
   type zodInfer,
 } from "@core/ui";
-import { BLOOD_GROUP_ENUMS, GENDER_ENUMS } from "../../utils";
+import {
+  BLOOD_GROUP_ENUMS,
+  GENDER_ENUMS,
+  MARITAL_STATUS_ENUMS,
+} from "../../utils";
 
 const teacherOnboardSchema = zodObject({
   first_name: zodString().min(1, "First name is required"),
@@ -30,7 +34,7 @@ const teacherOnboardSchema = zodObject({
     .max(10, "Phone number must be 10 digits"),
   blood_group: zodEnum(BLOOD_GROUP_ENUMS),
   email: zodEmail("Invalid email address"),
-  marital_status: zodString().min(1, "Marital Status is required"),
+  marital_status: zodEnum(MARITAL_STATUS_ENUMS),
   aadhaar_no: zodString().min(1, "Aadhar number is required"),
   pan_number: zodString().min(1, "PAN Number is required"),
   designation: zodString().min(1, "Designation is required"),
@@ -46,7 +50,6 @@ export interface CreateTeacherPayload extends Omit<
   TeacherOnboardSchemaType,
   "date_of_birth"
 > {
-  full_name: string;
   date_of_birth: string; // Ommiting as we are sending in YYYY-MM-DD format
 }
 

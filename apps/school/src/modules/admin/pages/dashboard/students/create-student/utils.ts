@@ -9,12 +9,6 @@ import {
 import { BLOOD_GROUP_ENUMS, CLASS_ENUMS, GENDER_ENUMS } from "../../utils";
 import type { USER_TYPES } from "../../config";
 
-const modifyPhoneNumberBeforeUploading = (number: string) => {
-  if (number === "") {
-    return "";
-  }
-  return `$+91${number}`;
-};
 
 interface SiblingInfo {
   full_name: string;
@@ -53,7 +47,9 @@ const studentOnboardSchema = zodObject({
     .email("Invalid email address")
     .or(zodString().length(0))
     .optional(),
-  fatherPhoneNumber: zodString().optional(),
+  fatherPhoneNumber: zodString()
+    .min(10, "Phone number must be 10 digits")
+    .max(10, "Phone number must be 10 digits"),
   fatherAadharNumber: zodString(),
   fatherPan: zodString(),
   fatherOccupation: zodString(),
@@ -66,7 +62,9 @@ const studentOnboardSchema = zodObject({
     .email("Invalid email address")
     .or(zodString().length(0))
     .optional(),
-  motherPhoneNumber: zodString().optional(),
+  motherPhoneNumber: zodString()
+    .min(10, "Phone number must be 10 digits")
+    .max(10, "Phone number must be 10 digits"),
   motherAadharNumber: zodString(),
   motherPan: zodString(),
   motherOccupation: zodString(),
@@ -78,7 +76,6 @@ type StudentOnboardSchemaType = zodInfer<typeof studentOnboardSchema>;
 
 type CreateStudentPayload = {
   email: string;
-  full_name: string;
   user_type: typeof USER_TYPES.STUDENT;
   student: {
     usn: string;
@@ -122,6 +119,5 @@ export {
   studentOnboardSchema,
   type StudentOnboardSchemaType,
   type CreateStudentPayload,
-  modifyPhoneNumberBeforeUploading,
   type SiblingInfo,
 };

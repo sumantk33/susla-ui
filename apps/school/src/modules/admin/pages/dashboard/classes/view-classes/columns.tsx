@@ -1,9 +1,4 @@
-import {
-  Button,
-  Checkbox,
-  type ColumnDef,
-  DataTableColumnHeader,
-} from "@core/ui";
+import { Button, type ColumnDef, DataTableColumnHeader } from "@core/ui";
 import { Edit } from "lucide-react";
 
 export interface ClassType {
@@ -15,39 +10,16 @@ export interface ClassType {
 }
 
 export const classesColumns = (
-  handleRowAction: (class_id: string) => void
+  handleRowAction: (class_id: string) => void,
 ): ColumnDef<ClassType>[] => {
   return [
     {
       accessorKey: "name",
-      header: ({ table }) => {
-        return (
-          <div className="flex gap-4 items-center">
-            <Checkbox
-              checked={
-                table.getIsAllPageRowsSelected() ||
-                (table.getIsSomePageRowsSelected() && "indeterminate")
-              }
-              onCheckedChange={(value) =>
-                table.toggleAllPageRowsSelected(!!value)
-              }
-              aria-label="Select all"
-            />
-            Class
-          </div>
-        );
+      header: () => {
+        return <>Class</>;
       },
       cell: ({ row }) => {
-        return (
-          <div className="flex gap-4 items-center">
-            <Checkbox
-              checked={row.getIsSelected()}
-              onCheckedChange={(value) => row.toggleSelected(!!value)}
-              aria-label="Select row"
-            />
-            {row.renderValue("name")}
-          </div>
-        );
+        return <>{row.renderValue("name")}</>;
       },
       meta: {
         label: "Class",

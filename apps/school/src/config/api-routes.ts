@@ -17,11 +17,11 @@ export const API_ROUTES = {
   ADMIN: {
     STUDENTS: {
       GET_STUDENTS: {
-        method: REQ_TYPES.GET,
         url: () => "/api/students",
+        method: REQ_TYPES.GET,
       },
       CREATE_STUDENT: {
-        url: () => "/api/users/students",
+        url: () => "/api/students",
         method: REQ_TYPES.POST,
       },
     },

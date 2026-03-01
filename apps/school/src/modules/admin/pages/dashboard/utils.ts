@@ -32,6 +32,7 @@ export const CLASS_ENUMS = [
   "2",
   "1",
 ] as const;
+export const MARITAL_STATUS_ENUMS = ['Unmarried', 'Married', 'Divorced', 'Widowed'] as const;
 export const SECTION_ENUMS = ["A", "B", "C", "D"] as const;
 export const CLASS_FILTER_OPTIONS = CLASS_ENUMS.map((c) => ({
   label: c,
