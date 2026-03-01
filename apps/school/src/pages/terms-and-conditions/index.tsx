@@ -2,8 +2,16 @@ import React from "react";
 import PublicPagesLayout from "@/layouts/public-pages-layout";
 import { cn, Typography } from "@core/ui";
 
-export const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <Typography.h4 className="mt-4 mb-2">{children}</Typography.h4>
+export const SectionTitle = ({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => (
+  <Typography.h4 className={cn("mt-4 mb-2", className)}>
+    {children}
+  </Typography.h4>
 );
 
 export const SectionText = ({

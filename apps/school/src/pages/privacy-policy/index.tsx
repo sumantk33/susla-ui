@@ -8,7 +8,7 @@ const PrivacyPolicyPage = () => {
       <div className="container mx-auto my-16">
         <Typography.h2>Privacy Policy</Typography.h2>
 
-        <SectionTitle>Statement</SectionTitle>
+        <SectionTitle className="mt-10">Statement</SectionTitle>
         <SectionText>
           We are committed to protecting your privacy. Authorized employees
           within the company on a need to know basis only can use any
