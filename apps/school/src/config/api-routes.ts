@@ -103,6 +103,10 @@ export const API_ROUTES = {
         url: () => "/api/teachers",
         method: REQ_TYPES.POST,
       },
+      UPDATE_TEACHER: {
+        url: (id: string) => `/api/teachers/${id}`,
+        method: REQ_TYPES.PUT,
+      },
     },
   },
 };

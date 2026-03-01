@@ -9,17 +9,23 @@ import {
   usePaginationParams,
   LinkButton,
   useApi,
+  If,
 } from "@core/ui";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { teachersColumns } from "./columns";
 import { PlusIcon } from "lucide-react";
 import { API_ROUTES } from "@/config/api-routes";
 import type { TeacherType } from "../create-teachers/utils";
 import { formatTeachersData } from "./utils";
+import { TeacherSheet } from "./update-teachers";
 
 const ViewTeachers = () => {
   const { updateCrumbs } = useBreadCrumbs();
   const pagination = usePaginationParams(3); // TODO: Need to update the total pages
+  const [selectedTeacher, setSelectedTeacher] = useState<TeacherType | null>(
+    null,
+  );
+  const [open, setOpen] = useState<boolean>(false);
 
   const { method, url } = API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS;
 
@@ -33,7 +39,12 @@ const ViewTeachers = () => {
     [_teachers],
   );
 
-  console.log("teachers", teachers);
+  const handleRowAction = (user_id: string) => {
+    setSelectedTeacher(
+      teachers.find((teacher) => teacher.user_id === user_id) || null,
+    );
+    setOpen(true);
+  };
 
   useEffect(() => {
     getTeachers();
@@ -70,12 +81,21 @@ const ViewTeachers = () => {
         </SectionHeader>
         <div className="mt-4">
           <DataTable
-            columns={teachersColumns}
+            columns={teachersColumns(handleRowAction)}
             data={teachers}
             pagination={pagination}
           />
         </div>
       </Card>
+
+      <If test={open}>
+        <TeacherSheet
+          selectedTeacher={selectedTeacher}
+          open={open}
+          onOpenChange={setOpen}
+          onSuccess={() => getTeachers()}
+        />
+      </If>
     </>
   );
 };
