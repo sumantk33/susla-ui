@@ -1,4 +1,5 @@
 import {
+  zodAadharNumber,
   zodDate,
   zodEmail,
   zodEnum,
@@ -22,7 +23,7 @@ const studentOnboardSchema = zodObject({
   lastName: zodString().min(1, "Last name is is required"),
   gender: zodEnum(GENDER_ENUMS),
   dob: zodDate({ error: "Date of birth is required" }),
-  aadharNumber: zodString(),
+  aadharNumber: zodAadharNumber(),
   eidNumber: zodString(),
   correspondenceAddress: zodString().min(
     1,
@@ -50,7 +51,7 @@ const studentOnboardSchema = zodObject({
   fatherPhoneNumber: zodString()
     .min(10, "Phone number must be 10 digits")
     .max(10, "Phone number must be 10 digits"),
-  fatherAadharNumber: zodString(),
+  fatherAadharNumber: zodAadharNumber().optional(),
   fatherPan: zodString(),
   fatherOccupation: zodString(),
   fatherHighestEducation: zodString(),
@@ -62,10 +63,8 @@ const studentOnboardSchema = zodObject({
     .email("Invalid email address")
     .or(zodString().length(0))
     .optional(),
-  motherPhoneNumber: zodString()
-    .min(10, "Phone number must be 10 digits")
-    .max(10, "Phone number must be 10 digits"),
-  motherAadharNumber: zodString(),
+  motherPhoneNumber: zodString(),
+  motherAadharNumber: zodAadharNumber().optional(),
   motherPan: zodString(),
   motherOccupation: zodString(),
   motherHighestEducation: zodString(),

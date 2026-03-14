@@ -35,6 +35,7 @@ export * from "./ui/scroll-area";
 export * from "./ui/If";
 export * from "./ui/spinner";
 export * from "./ui/link-button";
+export * from "./ui/chart";
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";

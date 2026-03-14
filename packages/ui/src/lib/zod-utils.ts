@@ -8,6 +8,12 @@ import {
   type infer as zodInfer,
 } from "zod";
 
+const zodAadharNumber = () => zodString()
+  .min(12, "Aadhar number must be 12 digits")
+  .max(12, "Aadhar number must be 12 digits")
+  .regex(/^\d{12}$/, "Aadhar number must be 12 digits");
+
+
 export {
   zodObject,
   zodString,
@@ -15,5 +21,6 @@ export {
   zodDate,
   zodEmail,
   zodNumber,
+  zodAadharNumber,
   type zodInfer,
 };

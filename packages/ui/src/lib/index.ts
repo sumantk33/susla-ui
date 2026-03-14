@@ -12,3 +12,6 @@ export * from "./date-utils";
 
 // Lodash utils
 export * from "./lodash-utils";
+
+// Recharts utils
+export * from "./recharts-utils";
