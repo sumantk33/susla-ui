@@ -136,4 +136,10 @@ export const API_ROUTES = {
       },
     },
   },
+  TEACHER: {
+    MY_CLASSES: {
+      url: () => "/api/teachers/my-classes",
+      method: REQ_TYPES.GET,
+    }
+  }
 };
