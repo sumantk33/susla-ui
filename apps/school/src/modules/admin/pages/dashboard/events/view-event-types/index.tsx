@@ -33,6 +33,8 @@ const EventTypes = () => {
     API_ROUTES.EVENTS.UPDATE_EVENT_TYPE;
   const { url: createEventTypeUrl, method: createEventTypeMethod } =
     API_ROUTES.EVENTS.CREATE_EVENT_TYPE;
+  const { url: deleteEventTypeUrl, method: deleteEventTypeMethod } =
+    API_ROUTES.EVENTS.DELETE_EVENT_TYPE;
 
   const { open, close } = useModal();
 
@@ -58,6 +60,11 @@ const EventTypes = () => {
   >({
     url: createEventTypeUrl(),
     method: createEventTypeMethod,
+  });
+
+  const { apiCall: deleteEventType, loading: deleteEventTypeLoading } = useApi({
+    url: deleteEventTypeUrl(""),
+    method: deleteEventTypeMethod,
   });
 
   const handleUpdateEventType = async (
@@ -136,6 +143,18 @@ const EventTypes = () => {
     });
   };
 
+  const handleDeleteEventType = async (id: string) => {
+    const { apiError } = await deleteEventType({
+      url: deleteEventTypeUrl(id),
+    });
+    if (!apiError) {
+      toast.success("Event type deleted successfully");
+      getEventTypes({ disableCache: true });
+    } else {
+      toast.error(apiError);
+    }
+  };
+
   useEffect(() => {
     getEventTypes();
   }, [getEventTypes]);
@@ -157,7 +176,11 @@ const EventTypes = () => {
 
       <CardContent>
         <DataTable
-          columns={eventTypesColumns(handleRowAction)}
+          columns={eventTypesColumns(
+            handleRowAction,
+            handleDeleteEventType,
+            deleteEventTypeLoading,
+          )}
           data={eventTypes || []}
           pagination={pagination}
           loading={getEventTypesLoading}

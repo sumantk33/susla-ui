@@ -49,11 +49,16 @@ export const API_ROUTES = {
       url: (id: string) => `/api/event-types/${id}`,
       method: REQ_TYPES.PUT,
     },
+    DELETE_EVENT_TYPE: {
+      url: (id: string) => `/api/event-types/${id}`,
+      method: REQ_TYPES.DELETE,
+    },
   },
   ADMIN: {
     STUDENTS: {
       GET_STUDENTS: {
-        url: () => "/api/students",
+        url: (queryParams: Record<string, string>) =>
+          `/api/students?${new URLSearchParams(queryParams).toString()}`,
         method: REQ_TYPES.GET,
       },
       CREATE_STUDENT: {

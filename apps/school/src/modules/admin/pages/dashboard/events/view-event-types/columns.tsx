@@ -6,11 +6,23 @@ import {
   type ColumnDef,
   EventBadge,
   Button,
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogHeader,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  LoadingButton,
+  AlertDialogAction,
 } from "@core/ui";
-import { Edit } from "lucide-react";
+import { Edit, Trash2 } from "lucide-react";
 
 export const eventTypesColumns = (
   handleRowAction: (id: string) => void,
+  handleDeleteEventType: (id: string) => void,
+  loadingDeleteEventType: boolean,
 ): ColumnDef<EventType>[] => [
   {
     accessorKey: "name",
@@ -96,13 +108,44 @@ export const eventTypesColumns = (
       if (row.original.is_system)
         return <div className="w-full text-center">-</div>;
       return (
-        <Button
-          variant="ghost"
-          className="w-full mx-auto"
-          onClick={() => handleRowAction(row.original.id)}
-        >
-          <Edit />
-        </Button>
+        <div className="flex items-center justify-center gap-2">
+          <Button
+            variant="ghost"
+            onClick={() => handleRowAction(row.original.id)}
+          >
+            <Edit />
+          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="ghost">
+                <Trash2 className="text-red-500" />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>
+                  Are you sure you want to delete this event type?
+                </AlertDialogTitle>
+                <AlertDialogDescription>
+                  This will delete the event type and all the data associated
+                  with it.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction asChild>
+                  <LoadingButton
+                    variant="destructive"
+                    loading={loadingDeleteEventType}
+                    onClick={() => handleDeleteEventType(row.original.id)}
+                  >
+                    Delete
+                  </LoadingButton>
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       );
     },
   },

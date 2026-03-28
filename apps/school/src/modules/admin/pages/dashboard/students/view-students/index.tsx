@@ -23,7 +23,7 @@ const ViewStudents = () => {
   const { apiCall: getStudents, data: studentsPaginatedResponse } = useApi<
     PaginatedResponse<StudentType[], "students">
   >({
-    url: API_ROUTES.ADMIN.STUDENTS.GET_STUDENTS.url(),
+    url: API_ROUTES.ADMIN.STUDENTS.GET_STUDENTS.url({}),
   });
 
   const { students = [], total_pages } = studentsPaginatedResponse ?? {};

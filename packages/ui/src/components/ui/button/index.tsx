@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "./button-variants";
 import { Spinner } from "../spinner";
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: VariantProps<typeof buttonVariants>["variant"];
   size?: VariantProps<typeof buttonVariants>["size"];
 }
 
 interface LoadingButtonProps extends ButtonProps {
+  variant?: VariantProps<typeof buttonVariants>["variant"];
   loading: boolean;
   children: React.ReactNode;
 }
@@ -39,6 +39,7 @@ function Button({
 }
 
 function LoadingButton(props: LoadingButtonProps) {
+  console.log(props);
   const { loading, children, ...rest } = props;
   const disabled = loading || rest.disabled;
 
