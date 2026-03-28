@@ -203,7 +203,7 @@ const CreateSubject = () => {
                               key={teacher.user_id}
                               value={teacher.user_id}
                             >
-                              {teacher.first_name} {teacher.last_name}
+                              {teacher.name}
                             </SelectItem>
                           ))}
                         </field.Select>

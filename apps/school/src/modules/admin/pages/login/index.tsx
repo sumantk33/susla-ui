@@ -32,7 +32,7 @@ type LoginResponseProps = {
 const LoginForm = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { disableForceLogout, method, url } = API_ROUTES.AUTH.ADMIN_LOGIN;
+  const { disableForceLogout, method, url } = API_ROUTES.AUTH.LOGIN;
 
   const { orgName } = useDashboard();
 
@@ -51,7 +51,7 @@ const LoginForm = () => {
   const token = getToken(tokenKey);
 
   const redirectRoute = decodeURIComponent(
-    searchParams.get(STATIC.REDIRECT_KEY) ?? ""
+    searchParams.get(STATIC.REDIRECT_KEY) ?? "",
   );
 
   const form = useAppForm({
@@ -66,7 +66,7 @@ const LoginForm = () => {
       const payload = {
         email: value.email,
         password: value.password,
-        org_name: orgName || 'cpps',
+        org_name: orgName || "cpps",
       };
       const { apiData, apiError } = await login({
         body: payload,

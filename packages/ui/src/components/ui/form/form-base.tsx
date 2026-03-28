@@ -23,6 +23,7 @@ export type FormControlProps = {
   type?: React.ComponentProps<"input">["type"];
   disabled?: boolean;
   error?: string;
+  className?: string;
 };
 
 type FormBaseProps = FormControlProps & {

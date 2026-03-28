@@ -42,5 +42,8 @@ export const PAGE_ROUTES = {
 
     ACADEMIC_YEAR: "/admin/dashboard/academic-year",
     ACADEMIC_YEAR_CREATE: "/admin/dashboard/academic-year/create",
+
+    EVENTS: "/admin/dashboard/events",
+    EVENT_TYPES: "/admin/dashboard/events/event-types",
   },
 } as const;

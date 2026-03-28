@@ -2,6 +2,7 @@ import { PAGE_ROUTES } from "@/config/routes";
 import {
   BookOpen,
   Calendar,
+  CalendarCog,
   FolderDown,
   GraduationCap,
   Megaphone,
@@ -43,6 +44,17 @@ const adminSidebarConfig = {
       title: "Academic Year",
       url: PAGE_ROUTES.ADMIN.ACADEMIC_YEAR,
       icon: Calendar,
+    },
+    {
+      title: "Events",
+      url: PAGE_ROUTES.ADMIN.EVENTS,
+      icon: CalendarCog,
+      items: [
+        {
+          title: "Event Types",
+          url: PAGE_ROUTES.ADMIN.EVENT_TYPES,
+        },
+      ],
     },
     {
       title: "Announcements",

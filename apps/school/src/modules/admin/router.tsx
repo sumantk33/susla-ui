@@ -58,6 +58,10 @@ const AcademicYearCreate = lazy(
   () => import("./pages/dashboard/academic-year/create-academic-year"),
 );
 
+const EventTypes = lazy(
+  () => import("./pages/dashboard/events/view-event-types"),
+);
+
 const adminsRouter = {
   path: "/admin",
   element: <AdminBaseLayout />,
@@ -133,6 +137,10 @@ const adminsRouter = {
         {
           path: "academic-year/create",
           element: SuspenseWrap(AcademicYearCreate, false),
+        },
+        {
+          path: "events/event-types",
+          element: SuspenseWrap(EventTypes, false),
         },
       ],
     },

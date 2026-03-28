@@ -25,7 +25,7 @@ const ViewClasses = () => {
   const [selectedClass, setSelectedClass] = useState<ClassType | null>(null);
   const [open, setOpen] = useState<boolean>(false);
 
-  const { url } = API_ROUTES.ADMIN.CLASSES.GET_CLASSES;
+  const { url } = API_ROUTES.CLASSES.GET_CLASSES;
 
   const {
     apiCall: getClasses,

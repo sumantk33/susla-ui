@@ -9,6 +9,7 @@ import {
   usePaginationParams,
   LinkButton,
   useApi,
+  type PaginatedResponse,
 } from "@core/ui";
 import { useEffect, useMemo } from "react";
 import { teachersColumns } from "./columns";
@@ -21,14 +22,22 @@ import { useNavigate } from "react-router-dom";
 const ViewTeachers = () => {
   const { updateCrumbs } = useBreadCrumbs();
   const navigate = useNavigate();
-  const pagination = usePaginationParams(3); // TODO: Need to update the total pages
 
   const { method, url } = API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS;
 
-  const { apiCall: getTeachers, data: _teachers = [] } = useApi<TeacherType[]>({
+  const { apiCall: getTeachers, data: teachersPaginatedResponse } = useApi<
+    PaginatedResponse<TeacherType[], "teachers">
+  >({
     url: url(),
     method: method,
   });
+
+  const { teachers: _teachers = [], total_pages } =
+    teachersPaginatedResponse ?? {};
+
+  const pagination = usePaginationParams(total_pages);
+
+  console.log("first", _teachers);
 
   const teachers = useMemo(
     () => formatTeachersData(_teachers ?? []),

@@ -55,6 +55,7 @@ export interface CreateTeacherPayload extends Omit<
 
 export interface TeacherType extends CreateTeacherPayload {
   user_id: string;
+  name: string;
 }
 
 export { teacherOnboardSchema };

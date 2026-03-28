@@ -9,7 +9,7 @@ export function FormSelect({
   className,
   disabled,
   ...props
-}: FormControlProps & { children: ReactNode; className?: string }) {
+}: FormControlProps & { children: ReactNode }) {
   const field = useFieldContext<string>();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 

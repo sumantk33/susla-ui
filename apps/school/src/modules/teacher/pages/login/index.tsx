@@ -1,10 +1,54 @@
-import { Button, FieldGroup, LoginLayout, useAppForm } from "@core/ui";
+import {
+  CookieUtils,
+  FieldGroup,
+  If,
+  LoadingButton,
+  LoginLayout,
+  STATIC,
+  Typography,
+  useApi,
+  useAPIContext,
+  useAppForm,
+} from "@core/ui";
 import { teacherLoginSchema, type TeacherLoginSchemaType } from "./utils";
 import { PAGE_ROUTES } from "@/config/routes";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { API_ROUTES } from "@/config/api-routes";
+import { useDashboard } from "@/hooks/use-dashboard";
+
+type LoginPayloadProps = {
+  email: string;
+  password: string;
+  org_name: string;
+};
+
+type LoginResponseProps = {
+  access_token?: string;
+  message?: string;
+};
 
 const LoginForm = () => {
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { orgName } = useDashboard();
+
+  const { disableForceLogout, method, url } = API_ROUTES.AUTH.LOGIN;
+
+  const { tokenKey } = useAPIContext();
+
+  const redirectRoute = decodeURIComponent(
+    searchParams.get(STATIC.REDIRECT_KEY) ?? "",
+  );
+
+  const {
+    apiCall: login,
+    loading,
+    error,
+  } = useApi<LoginResponseProps, LoginPayloadProps>({
+    url: url(),
+    method: method,
+    disableForceLogout: disableForceLogout,
+  });
 
   const form = useAppForm({
     defaultValues: {
@@ -16,12 +60,18 @@ const LoginForm = () => {
       onSubmit: teacherLoginSchema,
     },
     onSubmit: async ({ value }) => {
-      const { email, password } = value;
-      if (email === "teacher@gmail.com" && password === "password") {
-        navigate(PAGE_ROUTES.TEACHER.DASHBOARD);
-      } else {
-        form.setFieldValue("submitError", "Invalid email or password");
-      }
+      const payload = {
+        email: value.email,
+        password: value.password,
+        org_name: orgName || "cpps",
+      };
+      const { apiData, apiError } = await login({
+        body: payload,
+      });
+      if (apiError) return;
+
+      CookieUtils.setCookie(tokenKey, apiData?.access_token as string);
+      navigate(redirectRoute || PAGE_ROUTES.ADMIN.DASHBOARD);
     },
   });
 
@@ -52,12 +102,12 @@ const LoginForm = () => {
             />
           )}
         </form.AppField>
-        <Button type="submit" className="mt-4">
+        <LoadingButton type="submit" className="mt-4" loading={loading}>
           Login
-        </Button>
-        <form.AppField name="submitError">
-          {(field) => <field.Error />}
-        </form.AppField>
+        </LoadingButton>
+        <If test={!!error}>
+          <Typography.error className="mt-2 mx-auto">{error}</Typography.error>
+        </If>
       </FieldGroup>
     </form>
   );

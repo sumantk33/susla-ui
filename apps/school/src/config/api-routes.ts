@@ -4,7 +4,7 @@ export const API_BASE_URL = import.meta.env.DEV ? "" : import.meta.env.VITE_API_
 
 export const API_ROUTES = {
   AUTH: {
-    ADMIN_LOGIN: {
+    LOGIN: {
       method: REQ_TYPES.POST,
       url: () => "/api/auth/login",
       disableForceLogout: true,
@@ -13,6 +13,42 @@ export const API_ROUTES = {
       method: REQ_TYPES.GET,
       url: () => "/api/auth/me",
     }
+  },
+  CLASSES: {
+    GET_CLASSES: {
+      url: () => "/api/classes",
+      method: REQ_TYPES.GET,
+    },
+    GET_CLASS_DETAILS: {
+      url: (id: string) => `/api/classes/${id}`,
+      method: REQ_TYPES.GET,
+    },
+    CREATE_CLASS: {
+      url: () => "/api/classes",
+      method: REQ_TYPES.POST,
+    },
+    UPDATE_CLASS: {
+      url: (id: string) => `/api/classes/${id}`,
+      method: REQ_TYPES.PUT,
+    },
+    DELETE_CLASS: {
+      url: (id: string) => `/api/classes/${id}`,
+      method: REQ_TYPES.DELETE,
+    },
+  },
+  EVENTS: {
+    GET_EVENT_TYPES: {
+      url: () => "/api/event-types",
+      method: REQ_TYPES.GET,
+    },
+    CREATE_EVENT_TYPE: {
+      url: () => "/api/event-types",
+      method: REQ_TYPES.POST,
+    },
+    UPDATE_EVENT_TYPE: {
+      url: (id: string) => `/api/event-types/${id}`,
+      method: REQ_TYPES.PUT,
+    },
   },
   ADMIN: {
     STUDENTS: {
@@ -23,24 +59,6 @@ export const API_ROUTES = {
       CREATE_STUDENT: {
         url: () => "/api/students",
         method: REQ_TYPES.POST,
-      },
-    },
-    CLASSES: {
-      GET_CLASSES: {
-        url: () => "/api/classes",
-        method: REQ_TYPES.GET,
-      },
-      CREATE_CLASS: {
-        url: () => "/api/classes",
-        method: REQ_TYPES.POST,
-      },
-      UPDATE_CLASS: {
-        url: (id: string) => `/api/classes/${id}`,
-        method: REQ_TYPES.PUT,
-      },
-      DELETE_CLASS: {
-        url: (id: string) => `/api/classes/${id}`,
-        method: REQ_TYPES.DELETE,
       },
     },
     ACADEMIC_YEAR: {

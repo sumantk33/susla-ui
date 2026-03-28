@@ -5,6 +5,7 @@ import {
   date as zodDate,
   email as zodEmail,
   number as zodNumber,
+  boolean as zodBoolean,
   type infer as zodInfer,
 } from "zod";
 
@@ -22,5 +23,7 @@ export {
   zodEmail,
   zodNumber,
   zodAadharNumber,
+  zodBoolean,
   type zodInfer,
+
 };

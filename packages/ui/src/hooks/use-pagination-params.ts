@@ -20,7 +20,7 @@ const pageNumberUtil = (
   }
 };
 
-const usePaginationParams = (totalPages: number, initPageSize?: number) => {
+const usePaginationParams = (totalPages: number = 1, initPageSize?: number) => {
   const [pageSize, setPageSize] = useState<number>(initPageSize ?? 10);
   const [pageNumber, setPageNumber] = useState<number>(1);
 

@@ -31,7 +31,7 @@ type CreateClassPayloadProps = {
 const CreateClasses = () => {
   const { updateCrumbs } = useBreadCrumbs();
 
-  const { method, url } = API_ROUTES.ADMIN.CLASSES.CREATE_CLASS;
+  const { method, url } = API_ROUTES.CLASSES.CREATE_CLASS;
   const {
     apiCall: createClass,
     loading,

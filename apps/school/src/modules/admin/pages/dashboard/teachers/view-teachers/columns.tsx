@@ -23,12 +23,12 @@ export const teachersColumns = (
 ): ColumnDef<TeacherType>[] => {
   return [
     {
-      accessorKey: "full_name",
+      accessorKey: "name",
       header: () => {
         return <>Name</>;
       },
       cell: ({ row }) => {
-        return <>{row.renderValue("full_name")}</>;
+        return <>{row.renderValue("name")}</>;
       },
       meta: {
         label: "Name",

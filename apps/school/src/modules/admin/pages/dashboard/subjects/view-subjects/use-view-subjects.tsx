@@ -22,7 +22,7 @@ export const useViewSubjects = () => {
     loading: getClassesLoading,
     error: getClassesError,
   } = useApi<ClassType[]>({
-    url: API_ROUTES.ADMIN.CLASSES.GET_CLASSES.url(),
+    url: API_ROUTES.CLASSES.GET_CLASSES.url(),
     loadOnMount: true,
   });
 
@@ -64,7 +64,7 @@ export const useViewSubjects = () => {
     getAcademicYearsLoading,
     getAcademicYearsError,
     activeAcademicYear: academicYears?.find(
-      (academicYear) => academicYear.is_active
+      (academicYear) => academicYear.is_active,
     ),
   };
 };

@@ -5,7 +5,8 @@ import { FormSelect } from "@/components/ui/form/form-select";
 import { FormDatePicker } from "@/components/ui/form/form-datepicker";
 import { FormGroupInput } from "@/components/ui/form/form-group-input";
 import { FormError } from "@/components/ui/form/form-error";
-// import { FormCheckbox } from "./FormCheckbox"
+import { FormColorPicker } from "@/components/ui/form/form-colorpicker";
+import { FormCheckbox } from "@/components/ui/form/form-checkbox";
 
 const { fieldContext, formContext, useFieldContext, useFormContext } =
   createFormHookContexts();
@@ -18,7 +19,8 @@ const { useAppForm } = createFormHook({
     DatePicker: FormDatePicker,
     GroupInput: FormGroupInput,
     Error: FormError,
-    // Checkbox: FormCheckbox,
+    ColorPicker: FormColorPicker,
+    Checkbox: FormCheckbox,
   },
   formComponents: {},
   fieldContext,

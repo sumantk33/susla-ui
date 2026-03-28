@@ -48,9 +48,9 @@ export const ClassSheet = ({
   onOpenChange: (open: boolean) => void;
   onSuccess: () => void;
 }) => {
-  const { method, url } = API_ROUTES.ADMIN.CLASSES.UPDATE_CLASS;
+  const { method, url } = API_ROUTES.CLASSES.UPDATE_CLASS;
   const { method: deleteMethod, url: deleteUrl } =
-    API_ROUTES.ADMIN.CLASSES.DELETE_CLASS;
+    API_ROUTES.CLASSES.DELETE_CLASS;
 
   const { apiCall: updateClass, loading } = useApi<
     undefined,
