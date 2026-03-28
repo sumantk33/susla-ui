@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { apiCache, generateApiCacheKey } from "@/lib/cache-utils";
 import { CookieUtils, getToken } from "@/lib/cookie-utils";
 import { useAPIContext } from "./use-api-context";
+import type { PaginatedResponseType } from "@/types";
 
 export const REQ_TYPES = {
   GET: "get",
@@ -64,6 +65,7 @@ const useApi = <TResponse, TRequest = undefined>({
   disableForceLogout = false,
 }: UseApiProps) => {
   const [data, setData] = useState<TResponse | null>(null);
+  const [meta, setMeta] = useState<PaginatedResponseType | null>(null);
   const [loading, setLoading] = useState<boolean>(loadOnMount);
   const [error, setError] = useState<string>("");
 
@@ -72,6 +74,7 @@ const useApi = <TResponse, TRequest = undefined>({
   const apiCall = useCallback(
     async (options?: ApiOptions<TRequest>) => {
       let apiData: TResponse | null = null;
+      let apiMeta: PaginatedResponseType | null = null;
       let apiError: string = "";
 
       const cacheKey = generateApiCacheKey(options?.url ?? url);
@@ -84,8 +87,10 @@ const useApi = <TResponse, TRequest = undefined>({
          * Retrieve the API response from the local cache
          */
         const cachedData = JSON.parse(apiCache.get(cacheKey) ?? "{}");
-        apiData = cachedData as TResponse;
+        apiData = cachedData.data as TResponse;
+        apiMeta = cachedData.meta as PaginatedResponseType;
         setData(apiData);
+        setMeta(apiMeta);
         setLoading(false);
       } else {
         setLoading(true);
@@ -107,9 +112,11 @@ const useApi = <TResponse, TRequest = undefined>({
           });
 
           apiData = response.data.data as TResponse;
+          apiMeta = response.data.meta as PaginatedResponseType;
           setData(apiData);
+          setMeta(apiMeta);
           if (method === REQ_TYPES.GET) {
-            apiCache.set(cacheKey, JSON.stringify(apiData));
+            apiCache.set(cacheKey, JSON.stringify({ data: apiData, meta: apiMeta }));
           } else {
             /**
              * Invalidate the cache in case of any methods other than GET.
@@ -163,12 +170,12 @@ const useApi = <TResponse, TRequest = undefined>({
           setLoading(false);
         }
       }
-      return { apiData, apiError };
+      return { apiData, apiMeta, apiError };
     },
     [url, method, tokenKey, disableForceLogout, baseRedirectPath, baseURL]
   );
 
-  return { data, loading, error, apiCall };
+  return { data, meta, loading, error, apiCall };
 };
 
 export { useApi };

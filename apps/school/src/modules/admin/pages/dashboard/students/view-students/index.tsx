@@ -9,7 +9,6 @@ import {
   SectionDescription,
   useApi,
   LinkButton,
-  type PaginatedResponse,
 } from "@core/ui";
 import { useEffect } from "react";
 import { columns } from "./columns";
@@ -20,13 +19,15 @@ import type { StudentType } from "@/types/student";
 const ViewStudents = () => {
   const { updateCrumbs } = useBreadCrumbs();
 
-  const { apiCall: getStudents, data: studentsPaginatedResponse } = useApi<
-    PaginatedResponse<StudentType[], "students">
-  >({
+  const {
+    apiCall: getStudents,
+    data: students,
+    meta: studentsMeta,
+  } = useApi<StudentType[]>({
     url: API_ROUTES.ADMIN.STUDENTS.GET_STUDENTS.url({}),
   });
 
-  const { students = [], total_pages } = studentsPaginatedResponse ?? {};
+  const { total_pages } = studentsMeta ?? {};
   const pagination = usePaginationParams(total_pages);
 
   useEffect(() => {
@@ -62,7 +63,11 @@ const ViewStudents = () => {
         </SectionDescription>
       </SectionHeader>
       <div className="mt-4">
-        <DataTable columns={columns} data={students} pagination={pagination} />
+        <DataTable
+          columns={columns}
+          data={students ?? []}
+          pagination={pagination}
+        />
       </div>
     </Card>
   );

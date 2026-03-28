@@ -9,7 +9,6 @@ import {
   usePaginationParams,
   LinkButton,
   useApi,
-  type PaginatedResponse,
 } from "@core/ui";
 import { useEffect, useMemo } from "react";
 import { teachersColumns } from "./columns";
@@ -25,19 +24,18 @@ const ViewTeachers = () => {
 
   const { method, url } = API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS;
 
-  const { apiCall: getTeachers, data: teachersPaginatedResponse } = useApi<
-    PaginatedResponse<TeacherType[], "teachers">
-  >({
+  const {
+    apiCall: getTeachers,
+    data: _teachers,
+    meta: teachersMeta,
+  } = useApi<TeacherType[]>({
     url: url(),
     method: method,
   });
 
-  const { teachers: _teachers = [], total_pages } =
-    teachersPaginatedResponse ?? {};
+  const { total_pages } = teachersMeta ?? {};
 
   const pagination = usePaginationParams(total_pages);
-
-  console.log("first", _teachers);
 
   const teachers = useMemo(
     () => formatTeachersData(_teachers ?? []),
