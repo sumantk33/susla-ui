@@ -9,20 +9,25 @@ import {
   SectionDescription,
   useApi,
   LinkButton,
+  type PaginatedResponse,
 } from "@core/ui";
 import { useEffect } from "react";
-import { studentsMock } from "./mock";
 import { columns } from "./columns";
 import { API_ROUTES } from "@/config/api-routes";
 import { PlusIcon } from "lucide-react";
+import type { StudentType } from "@/types/student";
 
 const ViewStudents = () => {
   const { updateCrumbs } = useBreadCrumbs();
-  const pagination = usePaginationParams(3); // TODO: Need to update the total pages
 
-  const { apiCall: getStudents } = useApi({
+  const { apiCall: getStudents, data: studentsPaginatedResponse } = useApi<
+    PaginatedResponse<StudentType[], "students">
+  >({
     url: API_ROUTES.ADMIN.STUDENTS.GET_STUDENTS.url(),
   });
+
+  const { students = [], total_pages } = studentsPaginatedResponse ?? {};
+  const pagination = usePaginationParams(total_pages);
 
   useEffect(() => {
     updateCrumbs([
@@ -57,11 +62,7 @@ const ViewStudents = () => {
         </SectionDescription>
       </SectionHeader>
       <div className="mt-4">
-        <DataTable
-          columns={columns}
-          data={studentsMock}
-          pagination={pagination}
-        />
+        <DataTable columns={columns} data={students} pagination={pagination} />
       </div>
     </Card>
   );

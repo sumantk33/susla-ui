@@ -1,8 +1,8 @@
 import { type ColumnDef, DataTableColumnHeader } from "@core/ui";
-import type { StudentMockType } from "./mock";
 import { CLASS_FILTER_OPTIONS } from "../../utils";
+import type { StudentType } from "@/types/student";
 
-export const columns: ColumnDef<StudentMockType>[] = [
+export const columns: ColumnDef<StudentType>[] = [
   {
     accessorKey: "usn",
     header: () => {
@@ -22,7 +22,7 @@ export const columns: ColumnDef<StudentMockType>[] = [
     ),
   },
   {
-    accessorKey: "class",
+    accessorKey: "class_name",
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Class" />
     ),
@@ -40,7 +40,7 @@ export const columns: ColumnDef<StudentMockType>[] = [
     ),
   },
   {
-    accessorKey: "yearOfAdmission",
+    accessorKey: "year_of_admission",
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Year of Admission" />
     ),
@@ -49,7 +49,7 @@ export const columns: ColumnDef<StudentMockType>[] = [
     },
   },
   {
-    accessorKey: "phone",
+    accessorKey: "contact",
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Contact" />
     ),
