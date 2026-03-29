@@ -54,6 +54,17 @@ export const API_ROUTES = {
       method: REQ_TYPES.DELETE,
     },
   },
+  ATTENDANCE: {
+    GET_STUDENTS_FOR_ATTENDANCE: {
+      url: (queryParams: Record<string, string>) =>
+        `/api/attendance/students?${new URLSearchParams(queryParams).toString()}`,
+      method: REQ_TYPES.GET,
+    },
+    SUBMIT_ATTENDANCE_BULK: {
+      url: () => "/api/attendance/bulk",
+      method: REQ_TYPES.POST,
+    },
+  },
   ADMIN: {
     STUDENTS: {
       GET_STUDENTS: {
@@ -135,11 +146,25 @@ export const API_ROUTES = {
         method: REQ_TYPES.PUT,
       },
     },
+    SETTINGS: {
+      GET_DEFAULT_PASSWORD: {
+        url: () => "/api/school-settings",
+        method: REQ_TYPES.GET,
+      },
+      UPDATE_DEFAULT_PASSWORD: {
+        url: () => "/api/school-settings",
+        method: REQ_TYPES.PUT,
+      },
+    }
   },
   TEACHER: {
     MY_CLASSES: {
       url: () => "/api/teachers/my-classes",
       method: REQ_TYPES.GET,
-    }
+    },
+    ASSIGNED_CLASSES: {
+      url: () => "/api/teachers/assigned-classes",
+      method: REQ_TYPES.GET,
+    },
   }
 };

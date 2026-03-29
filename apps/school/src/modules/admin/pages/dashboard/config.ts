@@ -3,9 +3,8 @@ import {
   BookOpen,
   Calendar,
   CalendarCog,
-  FolderDown,
+  Cog,
   GraduationCap,
-  Megaphone,
   NotebookPen,
   School,
   Users,
@@ -57,39 +56,10 @@ const adminSidebarConfig = {
       ],
     },
     {
-      title: "Announcements",
-      url: "#",
-      icon: Megaphone,
-      items: [
-        {
-          title: "View Announcements",
-          url: "#",
-        },
-        {
-          title: "Add Announcements",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Export",
-      url: "#",
-      icon: FolderDown,
-      items: [
-        {
-          title: "Export students list",
-          url: "#",
-        },
-        {
-          title: "Export classes list",
-          url: "#",
-        },
-        {
-          title: "Export subjects list",
-          url: "#",
-        },
-      ],
-    },
+      title: "Settings",
+      url: PAGE_ROUTES.ADMIN.SETTINGS,
+      icon: Cog
+    }
   ],
   user: {
     name: "Susheel Kumar Binga",

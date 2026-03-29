@@ -39,6 +39,7 @@ export * from "./ui/chart";
 export * from './ui/tabs'
 export * from './ui/dialog'
 export * from './ui/event-badge'
+export * from './ui/toggle-group'
 
 // Atomic component variants
 export * from "./ui/badge/badge-variants";

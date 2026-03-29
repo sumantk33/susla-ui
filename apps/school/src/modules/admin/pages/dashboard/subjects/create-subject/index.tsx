@@ -15,7 +15,7 @@ import {
   LinkButton,
   useAppForm,
 } from "@core/ui";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, Star } from "lucide-react";
 import {
   filterClassesAndSections,
   subjectOnboardSchema,
@@ -179,8 +179,15 @@ const CreateSubject = () => {
                                 key={academicYear.id}
                                 value={academicYear.id}
                               >
-                                {academicYear.start_year} -{" "}
-                                {academicYear.end_year}
+                                <span className="inline-flex items-center gap-1.5">
+                                  {`${academicYear.start_year} - ${academicYear.end_year}`}
+                                  {academicYear.is_active ? (
+                                    <Star
+                                      className="size-3.5 shrink-0 fill-yellow-500 text-yellow-500"
+                                      aria-hidden
+                                    />
+                                  ) : null}
+                                </span>
                               </SelectItem>
                             ),
                           )}

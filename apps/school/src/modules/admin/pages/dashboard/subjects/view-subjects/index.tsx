@@ -18,7 +18,7 @@ import {
   LinkButton,
   usePaginationParams,
 } from "@core/ui";
-import { PlusIcon } from "lucide-react";
+import { PlusIcon, Star } from "lucide-react";
 import { subjectsColumns, type SubjectType } from "./columns";
 import {
   constructGetSubjectsPayload,
@@ -37,7 +37,7 @@ const ViewSubjects = () => {
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(false);
   const [selectedSubject, setSelectedSubject] = useState<SubjectType | null>(
-    null
+    null,
   );
 
   const {
@@ -92,7 +92,7 @@ const ViewSubjects = () => {
   const onSuccess = () => {
     getSubjects({
       url: API_ROUTES.ADMIN.SUBJECTS.GET_SUBJECTS.url(
-        constructGetSubjectsPayload(form.state.values)
+        constructGetSubjectsPayload(form.state.values),
       ),
     });
   };
@@ -166,7 +166,15 @@ const ViewSubjects = () => {
                   >
                     {academicYears?.map((academicYear: AcademicYearType) => (
                       <SelectItem key={academicYear.id} value={academicYear.id}>
-                        {`${academicYear.start_year} - ${academicYear.end_year}`}
+                        <span className="inline-flex items-center gap-1.5">
+                          {`${academicYear.start_year} - ${academicYear.end_year}`}
+                          {academicYear.is_active ? (
+                            <Star
+                              className="size-3.5 shrink-0 fill-yellow-500 text-yellow-500"
+                              aria-hidden
+                            />
+                          ) : null}
+                        </span>
                       </SelectItem>
                     ))}
                   </field.Select>

@@ -3,7 +3,7 @@ import { zodObject, zodString, type zodInfer } from "@core/ui";
 const classUpdateSchema = zodObject({
   name: zodString(),
   division: zodString(),
-  inchargeTeacher: zodString(),
+  teacher_in_charge: zodString(),
 });
 
 type ClassUpdateSchemaType = zodInfer<typeof classUpdateSchema>;

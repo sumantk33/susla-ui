@@ -24,7 +24,7 @@ import {
 } from "@core/ui";
 import type { SubjectType } from "../columns";
 import { API_ROUTES } from "@/config/api-routes";
-import { Trash2Icon } from "lucide-react";
+import { Star, Trash2Icon } from "lucide-react";
 import {
   subjectOnboardSchema,
   type SubjectOnboardSchemaType,
@@ -237,7 +237,15 @@ export const SubjectSheet = ({
                 >
                   {academicYears?.map((academicYear: AcademicYearType) => (
                     <SelectItem key={academicYear.id} value={academicYear.id}>
-                      {academicYear.start_year} - {academicYear.end_year}
+                      <span className="inline-flex items-center gap-1.5">
+                        {`${academicYear.start_year} - ${academicYear.end_year}`}
+                        {academicYear.is_active ? (
+                          <Star
+                            className="size-3.5 shrink-0 fill-yellow-500 text-yellow-500"
+                            aria-hidden
+                          />
+                        ) : null}
+                      </span>
                     </SelectItem>
                   ))}
                 </field.Select>

@@ -45,5 +45,8 @@ export const PAGE_ROUTES = {
 
     EVENTS: "/admin/dashboard/events",
     EVENT_TYPES: "/admin/dashboard/events/event-types",
+
+    SETTINGS: "/admin/dashboard/settings",
+    SETTINGS_DEFAULT_PASSWORD: "/admin/dashboard/settings/default-password",
   },
 } as const;

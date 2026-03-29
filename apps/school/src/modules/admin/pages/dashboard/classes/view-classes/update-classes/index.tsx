@@ -30,6 +30,8 @@ import { classUpdateSchema } from "./utils";
 import { CLASS_ENUMS, SECTION_ENUMS } from "../../../utils";
 import { API_ROUTES } from "@/config/api-routes";
 import { Trash2Icon } from "lucide-react";
+import type { TeacherType } from "../../../teachers/create-teachers/utils";
+import { useEffect } from "react";
 
 interface UpdateClassPayloadProps {
   name?: string;
@@ -51,6 +53,7 @@ export const ClassSheet = ({
   const { method, url } = API_ROUTES.CLASSES.UPDATE_CLASS;
   const { method: deleteMethod, url: deleteUrl } =
     API_ROUTES.CLASSES.DELETE_CLASS;
+  const { url: getTeachersUrl } = API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS;
 
   const { apiCall: updateClass, loading } = useApi<
     undefined,
@@ -65,11 +68,15 @@ export const ClassSheet = ({
     method: deleteMethod,
   });
 
+  const { apiCall: getTeachers, data: teachers } = useApi<TeacherType[]>({
+    url: getTeachersUrl(),
+  });
+
   const form = useAppForm({
     defaultValues: {
       name: selectedClass?.name ?? "",
       division: selectedClass?.division ?? "",
-      inchargeTeacher: selectedClass?.inchargeTeacher ?? "",
+      teacher_in_charge: selectedClass?.teacher_in_charge ?? "",
     } satisfies ClassUpdateSchemaType as ClassUpdateSchemaType,
     validators: { onSubmit: classUpdateSchema },
     onSubmit: async ({ value, formApi }) => {
@@ -93,6 +100,10 @@ export const ClassSheet = ({
       onOpenChange(false);
     }
   };
+
+  useEffect(() => {
+    getTeachers();
+  }, [getTeachers]);
 
   if (!selectedClass) return;
 
@@ -172,8 +183,20 @@ export const ClassSheet = ({
                   </field.Select>
                 )}
               </form.AppField>
-              <form.AppField name="inchargeTeacher">
-                {(field) => <field.Input label="Incharge Teacher Number" />}
+              <form.AppField name="teacher_in_charge">
+                {(field) => (
+                  <field.Select
+                    label="Incharge Teacher"
+                    isRequired
+                    className="w-full"
+                  >
+                    {teachers?.map((teacher) => (
+                      <SelectItem key={teacher.user_id} value={teacher.user_id}>
+                        {teacher.name}
+                      </SelectItem>
+                    ))}
+                  </field.Select>
+                )}
               </form.AppField>
             </FieldSet>
           </FieldGroup>

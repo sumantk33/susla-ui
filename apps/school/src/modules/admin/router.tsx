@@ -62,6 +62,12 @@ const EventTypes = lazy(
   () => import("./pages/dashboard/events/view-event-types"),
 );
 
+const Settings = lazy(() => import("./pages/dashboard/settings"));
+
+const DefaultPassword = lazy(
+  () => import("./pages/dashboard/settings/default-password"),
+);
+
 const adminsRouter = {
   path: "/admin",
   element: <AdminBaseLayout />,
@@ -141,6 +147,21 @@ const adminsRouter = {
         {
           path: "events/event-types",
           element: SuspenseWrap(EventTypes, false),
+        },
+        {
+          path: "settings",
+          element: SuspenseWrap(Settings, false),
+          children: [
+            {
+              index: true,
+              loader: () =>
+                redirect(PAGE_ROUTES.ADMIN.SETTINGS_DEFAULT_PASSWORD),
+            },
+            {
+              path: "default-password",
+              element: SuspenseWrap(DefaultPassword, false),
+            },
+          ],
         },
       ],
     },

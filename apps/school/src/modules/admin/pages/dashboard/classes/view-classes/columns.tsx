@@ -4,7 +4,7 @@ import { Edit } from "lucide-react";
 export interface ClassType {
   name: string;
   division: string;
-  inchargeTeacher?: string;
+  teacher_in_charge?: string;
   is_active: boolean;
   class_id: string;
 }
@@ -32,7 +32,7 @@ export const classesColumns = (
       ),
     },
     {
-      accessorKey: "classTeacherName",
+      accessorKey: "teacher_in_charge",
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="Class Teacher Name" />
       ),
