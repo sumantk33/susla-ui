@@ -69,7 +69,7 @@ export const ClassSheet = ({
   });
 
   const { apiCall: getTeachers, data: teachers } = useApi<TeacherType[]>({
-    url: getTeachersUrl(),
+    url: getTeachersUrl({}),
   });
 
   const form = useAppForm({

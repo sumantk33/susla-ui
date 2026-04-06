@@ -1,5 +1,5 @@
 import { API_ROUTES } from "@/config/api-routes";
-import { useApi, type PaginatedResponse } from "@core/ui";
+import { useApi } from "@core/ui";
 import type { CoreSubjectType } from "../../core-subjects/view-core-subjects/columns";
 import { useEffect } from "react";
 import type { ClassType } from "../../classes/view-classes/columns";
@@ -43,11 +43,11 @@ const useCreateSubject = () => {
 
   const {
     apiCall: getTeachers,
-    data: teachersPaginatedResponse,
+    data: teachers,
     loading: getTeachersLoading,
     error: getTeachersError,
-  } = useApi<PaginatedResponse<TeacherType[], "teachers">>({
-    url: API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS.url(),
+  } = useApi<TeacherType[]>({
+    url: API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS.url({}),
     method: API_ROUTES.ADMIN.TEACHERS.GET_TEACHERS.method,
     loadOnMount: true,
   });
@@ -97,7 +97,7 @@ const useCreateSubject = () => {
     ),
 
     // Teachers
-    teachers: teachersPaginatedResponse?.teachers ?? [],
+    teachers,
     getTeachersLoading,
     getTeachersError,
 
