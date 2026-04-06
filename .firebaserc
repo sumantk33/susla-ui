@@ -1,0 +1,17 @@
+{
+  "projects": {
+    "default": "susla-web"
+  },
+  "targets": {
+    "susla-web": {
+      "hosting": {
+        "school": [
+          "susla-web"
+        ],
+        "superadmin": [
+          "susla-admin"
+        ]
+      }
+    }
+  }
+}

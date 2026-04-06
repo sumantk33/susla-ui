@@ -13,6 +13,7 @@
   "dependencies": {
     "@core/ui": "workspace:*",
     "@tailwindcss/vite": "^4.1.16",
+    "firebase": "^12.8.0",
     "lucide-react": "^0.552.0",
     "motion": "^12.23.24",
     "react": "^19.1.1",
