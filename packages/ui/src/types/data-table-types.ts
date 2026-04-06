@@ -17,6 +17,7 @@ interface DataTableProps<TData, TValue> {
   disableTableSettings?: boolean;
   loading?: boolean;
   error?: string;
+  totalCount?: number;
 }
 
 export type { ColumnDef, DataTableProps, PaginationProps };

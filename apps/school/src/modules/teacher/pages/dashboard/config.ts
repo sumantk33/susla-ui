@@ -1,5 +1,5 @@
 import { PAGE_ROUTES } from "@/config/routes";
-import { Calendar, CalendarDays, LayoutDashboard, Users } from "lucide-react";
+import { Calendar, CalendarDays, LayoutDashboard, NotebookPen, Users } from "lucide-react";
 
 const teacherSidebarConfig = {
   dashboard: [
@@ -34,6 +34,11 @@ const teacherSidebarConfig = {
           url: PAGE_ROUTES.TEACHER.ATTENDANCE_ADD,
         },
       ],
+    },
+    {
+      title: "Homework",
+      url: PAGE_ROUTES.TEACHER.HOMEWORK,
+      icon: NotebookPen,
     },
   ],
   //       title: "Students",

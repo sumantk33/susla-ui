@@ -1,33 +1,35 @@
-import { PAGE_ROUTES } from "@/config/routes";
 import {
   DataTable,
   Card,
   SectionDescription,
   SectionHeader,
   SectionTitle,
-  useBreadCrumbs,
   usePaginationParams,
+  useApi,
 } from "@core/ui";
 import { useEffect } from "react";
-import { orgsMock } from "./mock";
 import { orgsColumns } from "./columns";
+import { API_ROUTES } from "@/config/api-routes";
+import type { OrgType } from "@/types/org";
 
 const ViewOrgPage = () => {
-  const { updateCrumbs } = useBreadCrumbs();
-  const pagination = usePaginationParams(2); // TODO: Need to update the total pages
+  const { url: getOrgsUrl } = API_ROUTES.ORGS.GET_ORGS;
+
+  const {
+    apiCall: getOrgs,
+    data: orgs,
+    loading: getOrgsLoading,
+    error: getOrgsError,
+  } = useApi<OrgType[]>({
+    url: getOrgsUrl(),
+    loadOnMount: true,
+  });
+
+  const pagination = usePaginationParams(1);
 
   useEffect(() => {
-    updateCrumbs([
-      {
-        text: "Organizations",
-        url: PAGE_ROUTES.ORG,
-      },
-      {
-        text: "View Organization",
-        url: PAGE_ROUTES.ORG,
-      },
-    ]);
-  }, [updateCrumbs]);
+    getOrgs();
+  }, [getOrgs]);
 
   return (
     <Card>
@@ -40,8 +42,11 @@ const ViewOrgPage = () => {
       <div className="mt-4">
         <DataTable
           columns={orgsColumns}
-          data={orgsMock}
+          data={orgs ?? []}
           pagination={pagination}
+          loading={getOrgsLoading}
+          error={getOrgsError}
+          totalCount={orgs?.length}
         />
       </div>
     </Card>

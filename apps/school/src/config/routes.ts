@@ -17,6 +17,8 @@ export const PAGE_ROUTES = {
     CLASSES: "/teacher/dashboard/classes",
     ATTENDANCE: "/teacher/dashboard/attendance",
     ATTENDANCE_ADD: "/teacher/dashboard/attendance/add",
+
+    HOMEWORK: "/teacher/dashboard/homework",
   },
 
   // Admins
@@ -48,5 +50,7 @@ export const PAGE_ROUTES = {
 
     SETTINGS: "/admin/dashboard/settings",
     SETTINGS_DEFAULT_PASSWORD: "/admin/dashboard/settings/default-password",
+
+    EXAMS: "/admin/dashboard/exams",
   },
 } as const;

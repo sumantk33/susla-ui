@@ -8,6 +8,9 @@ const LoginPage = lazy(() => import("./pages/login"));
 const DashboardLayout = lazy(() => import("./modules/dashboard/layout"));
 const OrgViewPage = lazy(() => import("./modules/dashboard/org/view-org"));
 const OrgCreatePage = lazy(() => import("./modules/dashboard/org/create-org"));
+const AdminCreatePage = lazy(
+  () => import("./modules/dashboard/admin/create-admin"),
+);
 
 const router = createBrowserRouter([
   {
@@ -35,6 +38,10 @@ const router = createBrowserRouter([
           {
             path: "org/add",
             element: SuspenseWrap(OrgCreatePage, false),
+          },
+          {
+            path: "admin/add",
+            element: SuspenseWrap(AdminCreatePage, false),
           },
         ],
       },

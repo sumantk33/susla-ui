@@ -39,7 +39,6 @@ function Button({
 }
 
 function LoadingButton(props: LoadingButtonProps) {
-  console.log(props);
   const { loading, children, ...rest } = props;
   const disabled = loading || rest.disabled;
 

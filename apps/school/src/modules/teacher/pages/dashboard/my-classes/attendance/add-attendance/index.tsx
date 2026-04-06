@@ -109,6 +109,7 @@ const AddAttendance = () => {
           class_id: value.class_id ?? "",
           page_size: "100",
         }),
+        disableCache: true,
       });
 
       // const { apiError: apiErrorForAttendance } =

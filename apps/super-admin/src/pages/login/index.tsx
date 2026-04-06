@@ -1,7 +1,50 @@
-import { Button, FieldGroup, LoginLayout, useAppForm } from "@core/ui";
+import {
+  CookieUtils,
+  FieldGroup,
+  getToken,
+  If,
+  LoadingButton,
+  LoginLayout,
+  Typography,
+  useApi,
+  useAPIContext,
+  useAppForm,
+} from "@core/ui";
 import { adminLoginSchema, type AdminLoginSchemaType } from "./utils";
+import { API_ROUTES } from "@/config/api-routes";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { PAGE_ROUTES } from "@/config/routes";
+
+type LoginPayloadProps = {
+  email: string;
+  password: string;
+  is_backend_admin: boolean;
+};
+
+type LoginResponseProps = {
+  access_token?: string;
+  message?: string;
+};
 
 const LoginForm = () => {
+  const navigate = useNavigate();
+  const { disableForceLogout, method, url } = API_ROUTES.AUTH.LOGIN;
+
+  const { tokenKey } = useAPIContext();
+
+  const token = getToken(tokenKey);
+
+  const {
+    apiCall: login,
+    loading,
+    error,
+  } = useApi<LoginResponseProps, LoginPayloadProps>({
+    url: url(),
+    method: method,
+    disableForceLogout: disableForceLogout,
+  });
+
   const form = useAppForm({
     defaultValues: {
       email: "",
@@ -11,9 +54,27 @@ const LoginForm = () => {
       onSubmit: adminLoginSchema,
     },
     onSubmit: async ({ value }) => {
-      console.log("first", value);
+      const payload = {
+        email: value.email,
+        password: value.password,
+        is_backend_admin: true,
+      };
+      const { apiData, apiError } = await login({
+        body: payload,
+      });
+      if (apiError) return;
+
+      CookieUtils.setCookie(tokenKey, apiData?.access_token as string);
+      navigate(PAGE_ROUTES.ORG);
     },
   });
+
+  useEffect(() => {
+    if (token) {
+      navigate(PAGE_ROUTES.ORG);
+    }
+  }, [token, navigate]);
+
   return (
     <form
       onSubmit={(e) => {
@@ -41,9 +102,12 @@ const LoginForm = () => {
             />
           )}
         </form.AppField>
-        <Button type="submit" className="mt-4">
+        <LoadingButton type="submit" className="mt-4" loading={loading}>
           Login
-        </Button>
+        </LoadingButton>
+        <If test={!!error}>
+          <Typography.error className="mt-2 mx-auto">{error}</Typography.error>
+        </If>
       </FieldGroup>
     </form>
   );

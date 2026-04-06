@@ -18,10 +18,15 @@ const adminSidebarConfig = {
         },
       ],
     },
+    {
+      title: "Admins",
+      url: PAGE_ROUTES.ADD_ADMIN,
+      icon: Users,
+    },
   ],
   user: {
-    name: "Susheel Kumar Binga",
-    email: "susheel@keboards.com",
+    name: "Susla Super Admin",
+    email: "superadmin@susla.op",
     avatar: "/avatars/shadcn.jpg",
   },
 };

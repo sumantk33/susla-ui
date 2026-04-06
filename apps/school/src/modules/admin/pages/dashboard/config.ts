@@ -37,6 +37,11 @@ const adminSidebarConfig = {
       url: PAGE_ROUTES.ADMIN.CORE_SUBJECTS,
       icon: BookOpen,
     },
+    {
+      title: "Exams",
+      url: PAGE_ROUTES.ADMIN.EXAMS,
+      icon: NotebookPen,
+    }
   ],
   office: [
     {
@@ -59,7 +64,8 @@ const adminSidebarConfig = {
       title: "Settings",
       url: PAGE_ROUTES.ADMIN.SETTINGS,
       icon: Cog
-    }
+    },
+
   ],
   user: {
     name: "Susheel Kumar Binga",

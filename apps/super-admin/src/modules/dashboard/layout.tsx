@@ -51,6 +51,12 @@ function QuickAccess() {
             Create Org
           </Link>
         </DropdownMenuItem>
+        <DropdownMenuItem>
+          <Link className="flex items-center" to={PAGE_ROUTES.ADD_ADMIN}>
+            <ExternalLink className="mr-2" />
+            Create Admin
+          </Link>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -19,16 +19,19 @@ import type { StudentType } from "@/types/student";
 const ViewStudents = () => {
   const { updateCrumbs } = useBreadCrumbs();
 
+  const { url } = API_ROUTES.ADMIN.STUDENTS.GET_STUDENTS;
+
   const {
     apiCall: getStudents,
     data: students,
     meta: studentsMeta,
   } = useApi<StudentType[]>({
-    url: API_ROUTES.ADMIN.STUDENTS.GET_STUDENTS.url({}),
+    url: url({}),
   });
 
-  const { total_pages } = studentsMeta ?? {};
+  const { total_pages, total } = studentsMeta ?? {};
   const pagination = usePaginationParams(total_pages);
+  const { pageSize, pageNumber } = pagination;
 
   useEffect(() => {
     updateCrumbs([
@@ -44,8 +47,13 @@ const ViewStudents = () => {
   }, [updateCrumbs]);
 
   useEffect(() => {
-    getStudents();
-  }, [getStudents]);
+    getStudents({
+      url: url({
+        page_size: pageSize.toString(),
+        page: pageNumber.toString(),
+      }),
+    });
+  }, [getStudents, pageSize, pageNumber, url]);
 
   return (
     <Card>
@@ -67,6 +75,7 @@ const ViewStudents = () => {
           columns={columns}
           data={students ?? []}
           pagination={pagination}
+          totalCount={total}
         />
       </div>
     </Card>

@@ -13,11 +13,13 @@ const TimeTable = lazy(() => import("./pages/dashboard/timetable"));
 const Classes = lazy(() => import("./pages/dashboard/my-classes/classes"));
 
 const Attendance = lazy(
-  () => import("./pages/dashboard/my-classes/attendance")
+  () => import("./pages/dashboard/my-classes/attendance"),
 );
 const AddAttendance = lazy(
-  () => import("./pages/dashboard/my-classes/attendance/add-attendance")
+  () => import("./pages/dashboard/my-classes/attendance/add-attendance"),
 );
+
+const Homework = lazy(() => import("./pages/dashboard/my-classes/homework"));
 
 const teachersRouter = {
   path: "/teacher",
@@ -54,6 +56,10 @@ const teachersRouter = {
         {
           path: "attendance/add",
           element: SuspenseWrap(AddAttendance, false),
+        },
+        {
+          path: "homework",
+          element: SuspenseWrap(Homework, false),
         },
       ],
     },

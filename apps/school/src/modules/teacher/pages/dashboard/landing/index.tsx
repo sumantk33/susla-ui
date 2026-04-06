@@ -1,3 +1,4 @@
+import { API_ROUTES } from "@/config/api-routes";
 import {
   Card,
   CardContent,
@@ -6,8 +7,11 @@ import {
   CardHeader,
   CardTitle,
   EventsCalendarDayView,
+  useApi,
+  WithHoc,
 } from "@core/ui";
 import { AlertCircle, CalendarIcon, Clock } from "lucide-react";
+import { useEffect } from "react";
 
 const sampleEvents = [
   {
@@ -177,4 +181,33 @@ const TeacherDashboardLanding = () => {
   );
 };
 
-export default TeacherDashboardLanding;
+const TeacherDashboardLandingHOC = () => {
+  const { url: dashboardUrl, method: dashboardMethod } =
+    API_ROUTES.TEACHER.DASHBOARD;
+
+  const {
+    apiCall: getDashboard,
+    // data: dashboard,
+    loading: getDashboardLoading,
+    error: getDashboardError,
+  } = useApi({
+    url: dashboardUrl(),
+    method: dashboardMethod,
+  });
+
+  useEffect(() => {
+    getDashboard();
+  }, [getDashboard]);
+
+  return (
+    <WithHoc
+      loading={getDashboardLoading}
+      error={!!getDashboardError}
+      errorMessage={getDashboardError}
+    >
+      <TeacherDashboardLanding />
+    </WithHoc>
+  );
+};
+
+export default TeacherDashboardLandingHOC;

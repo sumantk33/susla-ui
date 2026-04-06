@@ -28,14 +28,17 @@ const ViewTeachers = () => {
     apiCall: getTeachers,
     data: _teachers,
     meta: teachersMeta,
+    loading: getTeachersLoading,
+    error: getTeachersError,
   } = useApi<TeacherType[]>({
-    url: url(),
+    url: url({}),
     method: method,
   });
 
-  const { total_pages } = teachersMeta ?? {};
+  const { total_pages, total } = teachersMeta ?? {};
 
-  const pagination = usePaginationParams(total_pages);
+  const pagination = usePaginationParams(total_pages, 1);
+  const { pageSize, pageNumber } = pagination;
 
   const teachers = useMemo(
     () => formatTeachersData(_teachers ?? []),
@@ -51,8 +54,13 @@ const ViewTeachers = () => {
   };
 
   useEffect(() => {
-    getTeachers();
-  }, [getTeachers]);
+    getTeachers({
+      url: url({
+        page_size: pageSize.toString(),
+        page: pageNumber.toString(),
+      }),
+    });
+  }, [getTeachers, pageSize, pageNumber, url]);
 
   useEffect(() => {
     updateCrumbs([
@@ -88,6 +96,9 @@ const ViewTeachers = () => {
             columns={teachersColumns(handleUpdate, handleDelete, false)}
             data={teachers}
             pagination={pagination}
+            totalCount={total}
+            loading={getTeachersLoading}
+            error={getTeachersError}
           />
         </div>
       </Card>

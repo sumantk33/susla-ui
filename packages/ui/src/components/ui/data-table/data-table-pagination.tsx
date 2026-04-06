@@ -18,8 +18,10 @@ import type { PaginationProps } from "@/types/data-table-types";
 import { PAGINATION_ACTIONS } from "@/constants/pagination-constants";
 import type { ReactNode } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
+import { If } from "../If";
 
 interface DataTablePaginationProps<TData> {
+  totalCount: number;
   table: Table<TData>;
   pagination: PaginationProps;
 }
@@ -40,14 +42,23 @@ function PaginationTooltip({
 }
 
 export function DataTablePagination<TData>({
+  totalCount,
   table,
   pagination,
 }: DataTablePaginationProps<TData>) {
+  const totalPages = Math.ceil(totalCount / pagination.pageSize);
+
   return (
     <div className="flex items-center justify-between px-2 my-2">
       <div className="text-muted-foreground flex-1 text-sm">
-        {table.getFilteredSelectedRowModel().rows.length} of{" "}
-        {table.getFilteredRowModel().rows.length} row(s) selected.
+        <If test={!!totalCount}>
+          Showing{" "}
+          {pagination.pageNumber * pagination.pageSize -
+            pagination.pageSize +
+            1}{" "}
+          to {Math.min(pagination.pageNumber * pagination.pageSize, totalCount)}{" "}
+          of {totalCount} results.
+        </If>
       </div>
       <div className="flex items-center space-x-2 lg:space-x-4">
         <div className="flex items-center space-x-2">
@@ -69,8 +80,11 @@ export function DataTablePagination<TData>({
           </Select>
         </div>
         <div className="flex w-[100px] items-center justify-center text-sm font-medium">
-          Page {table.getPageCount() > 0 ? table.getState().pagination.pageIndex + 1 : 0} of{" "}
-          {table.getPageCount()}
+          Page{" "}
+          {table.getPageCount() > 0
+            ? table.getState().pagination.pageIndex + 1
+            : 0}{" "}
+          of {totalPages}
         </div>
         <div className="flex items-center space-x-2">
           <PaginationTooltip tooltip="Go to first page">
@@ -80,10 +94,10 @@ export function DataTablePagination<TData>({
               className="size-8 flex"
               onClick={() =>
                 pagination.pageNumberChangeHandler(
-                  PAGINATION_ACTIONS.FIRST_PAGE
+                  PAGINATION_ACTIONS.FIRST_PAGE,
                 )
               }
-              disabled={!table.getCanPreviousPage()}
+              disabled={pagination.pageNumber === 1}
             >
               <ChevronsLeft />
             </Button>
@@ -96,7 +110,7 @@ export function DataTablePagination<TData>({
               onClick={() =>
                 pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.PREV_PAGE)
               }
-              disabled={!table.getCanPreviousPage()}
+              disabled={pagination.pageNumber === 1}
             >
               <ChevronLeft />
             </Button>
@@ -109,7 +123,7 @@ export function DataTablePagination<TData>({
               onClick={() =>
                 pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.NEXT_PAGE)
               }
-              disabled={!table.getCanNextPage()}
+              disabled={pagination.pageNumber === totalPages}
             >
               <ChevronRight />
             </Button>
@@ -122,7 +136,7 @@ export function DataTablePagination<TData>({
               onClick={() =>
                 pagination.pageNumberChangeHandler(PAGINATION_ACTIONS.LAST_PAGE)
               }
-              disabled={!table.getCanNextPage()}
+              disabled={pagination.pageNumber === totalPages}
             >
               <ChevronsRight />
             </Button>

@@ -50,6 +50,7 @@ export function DataTable<TData, TValue>({
   disableViewOptions = false,
   loading = false,
   error = "",
+  totalCount = 0,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -82,7 +83,9 @@ export function DataTable<TData, TValue>({
         return value;
       },
     },
-
+    // ✅ Add these two
+    manualPagination: true,
+    rowCount: totalCount, // lets the table calculate pageCount correctly
     state: {
       sorting,
       columnFilters,
@@ -140,7 +143,7 @@ export function DataTable<TData, TValue>({
                         ? null
                         : flexRender(
                             header.column.columnDef.header,
-                            header.getContext()
+                            header.getContext(),
                           )}
                     </TableHead>
                   );
@@ -187,7 +190,7 @@ export function DataTable<TData, TValue>({
                     <TableCell key={cell.id} className="h-12">
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -209,7 +212,11 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <DataTablePagination table={table} pagination={pagination} />
+      <DataTablePagination
+        totalCount={totalCount}
+        table={table}
+        pagination={pagination}
+      />
     </div>
   );
 }

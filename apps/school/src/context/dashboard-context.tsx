@@ -22,7 +22,13 @@ function DashboardProvider({ children }: { children: ReactNode }) {
     getUserMe();
   }, [getUserMe]);
 
-  return <DashboardContext value={{ orgName: userMe?.schema_name ?? '', user: userMe }}>{children}</DashboardContext>;
+  return (
+    <DashboardContext
+      value={{ orgName: userMe?.schema_name ?? "", user: userMe }}
+    >
+      {children}
+    </DashboardContext>
+  );
 }
 
 export { DashboardProvider, DashboardContext };

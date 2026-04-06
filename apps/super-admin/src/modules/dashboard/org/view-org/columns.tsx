@@ -1,37 +1,11 @@
-import { Checkbox, DataTableColumnHeader, type ColumnDef } from "@core/ui";
-import type { OrgMockType } from "./mock";
+import { DataTableColumnHeader, type ColumnDef } from "@core/ui";
+import type { OrgType } from "@/types/org";
 
-export const orgsColumns: ColumnDef<OrgMockType>[] = [
+export const orgsColumns: ColumnDef<OrgType>[] = [
   {
     accessorKey: "name",
-    header: ({ table }) => {
-      return (
-        <div className="flex gap-4 items-center">
-          <Checkbox
-            checked={
-              table.getIsAllPageRowsSelected() ||
-              (table.getIsSomePageRowsSelected() && "indeterminate")
-            }
-            onCheckedChange={(value) =>
-              table.toggleAllPageRowsSelected(!!value)
-            }
-            aria-label="Select all"
-          />
-          Name
-        </div>
-      );
-    },
-    cell: ({ row }) => {
-      return (
-        <div className="flex gap-4 items-center">
-          <Checkbox
-            checked={row.getIsSelected()}
-            onCheckedChange={(value) => row.toggleSelected(!!value)}
-            aria-label="Select row"
-          />
-          {row.renderValue("name")}
-        </div>
-      );
+    header: ({ column }) => {
+      return <DataTableColumnHeader column={column} title="Name" />;
     },
     meta: {
       label: "Name",
@@ -44,7 +18,7 @@ export const orgsColumns: ColumnDef<OrgMockType>[] = [
     ),
   },
   {
-    accessorKey: "contactNumber",
+    accessorKey: "contact",
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Contact Number" />
     ),

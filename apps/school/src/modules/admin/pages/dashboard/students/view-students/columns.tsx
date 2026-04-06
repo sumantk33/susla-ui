@@ -26,7 +26,7 @@ export const columns: ColumnDef<StudentType>[] = [
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Class" />
     ),
-    enableColumnFilter: true,
+    // enableColumnFilter: true,
     enableSorting: true,
     meta: {
       label: "Class",

@@ -65,6 +65,20 @@ export const API_ROUTES = {
       method: REQ_TYPES.POST,
     },
   },
+  HOMEWORK: {
+    STUDENT_GET_HOMEWORK: {
+      url: () => "/api/homework",
+      method: REQ_TYPES.GET,
+    },
+    TEACHER_GET_HOMEWORK: {
+      url: () => "/api/homework/my-homework",
+      method: REQ_TYPES.GET,
+    },
+    CREATE_HOMEWORK: {
+      url: () => "/api/homework",
+      method: REQ_TYPES.POST,
+    },
+  },
   ADMIN: {
     STUDENTS: {
       GET_STUDENTS: {
@@ -134,7 +148,7 @@ export const API_ROUTES = {
         method: REQ_TYPES.GET,
       },
       GET_TEACHERS: {
-        url: () => "/api/teachers",
+        url: (queryParams: Record<string, string>) => `/api/teachers?${new URLSearchParams(queryParams).toString()}`,
         method: REQ_TYPES.GET,
       },
       CREATE_TEACHER: {
@@ -158,6 +172,10 @@ export const API_ROUTES = {
     }
   },
   TEACHER: {
+    DASHBOARD: {
+      url: () => "/api/teachers/dashboard",
+      method: REQ_TYPES.GET,
+    },
     MY_CLASSES: {
       url: () => "/api/teachers/my-classes",
       method: REQ_TYPES.GET,
@@ -165,6 +183,10 @@ export const API_ROUTES = {
     ASSIGNED_CLASSES: {
       url: () => "/api/teachers/assigned-classes",
       method: REQ_TYPES.GET,
+    },
+    CREATE_HOMEWORK: {
+      url: () => "/api/homework",
+      method: REQ_TYPES.POST,
     },
   }
 };

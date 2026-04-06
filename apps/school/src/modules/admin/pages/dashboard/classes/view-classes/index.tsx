@@ -84,6 +84,7 @@ const ViewClasses = () => {
             pagination={pagination}
             loading={getClassesLoading}
             error={getClassesError}
+            totalCount={classes.length}
           />
         </div>
       </Card>
